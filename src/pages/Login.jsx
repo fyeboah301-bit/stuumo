@@ -51,8 +51,8 @@ export default function Login() {
   const handleReset = async () => {
     setResetMsg('')
     if (!form.email) { setResetMsg('Enter your email above first.'); return }
-    const { error } = await supabase.auth.resetPasswordForEmail(form.email.trim(), { redirectTo: window.location.origin + '/reset-password' })
-    setResetMsg(error ? error.message : 'Check your email for a link to set your password.')
+    try { await supabase.functions.invoke('send-password-link', { body: { email: form.email.trim(), mode: 'reset' } }) } catch (e) { /* non-blocking */ }
+    setResetMsg("If that email has an account, we've emailed you a link to reset your password.")
   }
 
   const selectedRole = ROLES.find(r => r.id === role)
