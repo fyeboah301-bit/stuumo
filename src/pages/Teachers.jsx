@@ -225,7 +225,7 @@ export default function Teachers() {
       <div>
         <div style={sectionLabel}>Teacher type</div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-          {[['hasCerts', 'Has teaching license'], ['hasVideos', 'Has pitch video']].map(([key, label]) => (
+          {[['hasCerts', 'Has teaching license'], ['hasVideos', 'Has introductory video']].map(([key, label]) => (
             <label key={key} style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', padding: '8px 10px', borderRadius: '8px', background: filters[key] ? LIGHT_BLUE : 'transparent', transition: TRANSITION }}>
               <div style={{ width: '18px', height: '18px', borderRadius: '5px', border: `2px solid ${filters[key] ? BLUE : GREY_LIGHT}`, background: filters[key] ? '#6D28D9' : '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, transition: TRANSITION }}>
                 {filters[key] && <span style={{ color: '#0B0B0B', fontSize: '11px', fontWeight: '800', lineHeight: 1 }}>✓</span>}

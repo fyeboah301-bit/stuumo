@@ -63,8 +63,7 @@ const TEACHER_SECTIONS = [
   { key: 'availability', icon: '📅', label: 'Availability', group: 'Profile' },
   { key: 'documents', icon: '🪪', label: 'ID & Docs', group: 'Verification' },
   { key: 'qualifications', icon: '🎓', label: 'Qualifications', group: 'Verification' },
-  { key: 'portfolio', icon: '📁', label: 'Portfolio', group: 'Showcase' },
-  { key: 'videos', icon: '🎥', label: 'Pitch videos', group: 'Showcase' },
+  { key: 'videos', icon: '🎥', label: 'Introductory video', group: 'Showcase' },
   { key: 'earnings', icon: '💰', label: 'Earnings', group: 'Account' },
   { key: 'referrals', icon: '🎁', label: 'Refer & Earn', group: 'Account' },
   { key: 'profile', icon: '👤', label: 'Profile', group: 'Account' },
@@ -204,7 +203,6 @@ export default function Dashboard() {
               {activeSection === 'availability' && <AvailabilitySchedule userId={user.id} />}
               {activeSection === 'documents' && <TeacherDocuments userId={user.id} />}
               {activeSection === 'qualifications' && <Qualifications userId={user.id} />}
-              {activeSection === 'portfolio' && <PortfolioUploads userId={user.id} />}
               {activeSection === 'videos' && <PitchVideos userId={user.id} />}
               {activeSection === 'earnings' && <TeacherEarnings userId={user.id} />}
               {activeSection === 'referrals' && <ReferCard userId={user.id} profile={profile} />}
@@ -280,6 +278,7 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
   const [unreadMessages, setUnreadMessages] = useState(0)
   const [nextSession, setNextSession] = useState(null)
   const [setup, setSetup] = useState({ photo: false, bio: false, availability: false, id: false, verified: false })
+  const [hasVideo, setHasVideo] = useState(true)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => { fetchStats() }, [])
@@ -288,7 +287,7 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
     const today = new Date().toISOString().split('T')[0]
     const [
       { data: bookings }, { data: reviews }, { count: unread },
-      { data: sessions }, { data: teacherRow }, { count: availCount }, { count: docCount },
+      { data: sessions }, { data: teacherRow }, { count: availCount }, { count: docCount }, { count: videoCount },
     ] = await Promise.all([
       supabase.from('bookings').select('amount, teacher_payout, payout_status, payment_status, status, client_id, subject, created_at').eq('teacher_id', userId),
       supabase.from('reviews').select('rating').eq('teacher_id', userId),
@@ -297,6 +296,7 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
       supabase.from('teachers').select('bio, is_verified').eq('id', userId).single(),
       supabase.from('teacher_availability').select('*', { count: 'exact', head: true }).eq('teacher_id', userId),
       supabase.from('teacher_documents').select('*', { count: 'exact', head: true }).eq('teacher_id', userId),
+      supabase.from('pitch_videos').select('*', { count: 'exact', head: true }).eq('teacher_id', userId),
     ])
 
     const paid = (bookings || []).filter(b => b.payment_status === 'paid')
@@ -315,6 +315,7 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
       id: (docCount || 0) > 0,
       verified: !!teacherRow?.is_verified,
     })
+    setHasVideo((videoCount || 0) > 0)
     setLoading(false)
   }
 
@@ -378,6 +379,26 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
           </div>
         </div>
       </div>
+
+      {/* ── Introductory video nudge (until they add one) ─────────── */}
+      {!hasVideo && (
+        <div style={{ position: 'relative', overflow: 'hidden', background: 'linear-gradient(135deg, #6D28D9 0%, #5B21B6 100%)', borderRadius: '18px', padding: '1.5rem 1.6rem', marginBottom: '1.25rem', boxShadow: '0 10px 28px rgba(109,40,217,0.28)' }}>
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '16px', flexWrap: 'wrap' }}>
+            <div style={{ width: '52px', height: '52px', borderRadius: '14px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '26px', background: 'rgba(255,255,255,0.16)' }}>🎥</div>
+            <div style={{ flex: '1 1 280px', minWidth: 0 }}>
+              <div style={{ fontSize: '11px', fontWeight: '800', letterSpacing: '0.08em', textTransform: 'uppercase', color: YELLOW, marginBottom: '8px' }}>Boost your bookings</div>
+              <h3 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '19px', fontWeight: '700', color: '#fff', margin: '0 0 8px', lineHeight: 1.25 }}>Add a 30-second introductory video</h3>
+              <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.88)', margin: '0 0 16px', lineHeight: 1.6 }}>
+                Learners book people, not profiles. A short video lets them hear your voice, see your warmth and trust you before they pay &mdash; and teachers with an introductory video get noticeably more bookings than those without. Just 30 seconds: say hello, what you teach, and why learners enjoy your sessions.
+              </p>
+              <button onClick={() => setActiveSection?.('videos')}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '11px 22px', background: YELLOW, color: '#0B0B0B', border: 'none', borderRadius: '9999px', fontSize: '14px', fontWeight: '800', cursor: 'pointer', fontFamily: 'inherit', boxShadow: '0 6px 18px rgba(0,0,0,0.2)' }}>
+                Record my video <span style={{ fontSize: '15px' }}>&rarr;</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ── Setup checklist (only until complete) ──────────────────── */}
       {showChecklist && (
@@ -920,78 +941,6 @@ function Qualifications({ userId }) {
   )
 }
 
-function PortfolioUploads({ userId }) {
-  const [file, setFile] = useState(null)
-  const [title, setTitle] = useState('')
-  const [subject, setSubject] = useState('')
-  const [uploading, setUploading] = useState(false)
-  const [message, setMessage] = useState('')
-  const [items, setItems] = useState([])
-
-  const fetchItems = async () => {
-    const { data } = await supabase.from('teacher_portfolio').select('*').eq('teacher_id', userId).order('uploaded_at', { ascending: false })
-    setItems(data || [])
-  }
-
-  useEffect(() => { fetchItems() }, [])
-
-  const upload = async () => {
-    if (!file || !title) return setMessage('Please select a file and enter a title.')
-    setUploading(true); setMessage('')
-    try {
-      const fileName = `${userId}/portfolio/${Date.now()}.${file.name.split('.').pop()}`
-      const { error } = await supabase.storage.from('documents').upload(fileName, file)
-      if (error) throw error
-      const { data: urlData } = supabase.storage.from('documents').getPublicUrl(fileName)
-      await supabase.from('teacher_portfolio').insert({ teacher_id: userId, title, subject, file_url: urlData.publicUrl })
-      setMessage('✅ Uploaded!'); setFile(null); setTitle(''); setSubject(''); fetchItems()
-    } catch (err) { setMessage('Error: ' + err.message) }
-    finally { setUploading(false) }
-  }
-
-  return (
-    <SectionCard title="Teaching portfolio" icon="📁" color="linear-gradient(135deg, #4B5563 0%, #6B7280 100%)">
-      <p style={{ fontSize: '13px', color: TEXT_MUTED, margin: '0 0 14px', lineHeight: 1.5 }}>✨ Shown on your public profile as-is — this is your showcase, not a verified credential.</p>
-      <StatusMessage message={message} onClose={() => setMessage('')} />
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: '12px' }}>
-          <div>
-            <label style={lbl}>Title</label>
-            <input style={inp} placeholder="e.g. Grade 8 Algebra Lesson Plan" value={title} onChange={e => setTitle(e.target.value)} />
-          </div>
-          <div>
-            <label style={lbl}>Subject</label>
-            <input style={inp} placeholder="e.g. Mathematics" value={subject} onChange={e => setSubject(e.target.value)} />
-          </div>
-        </div>
-        <div>
-          <label style={lbl}>Upload file</label>
-          <div style={{ border: '2px dashed #E2E8F0', borderRadius: '10px', padding: '1.25rem', background: GREY_BG }}>
-            <input type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onChange={e => setFile(e.target.files[0])} style={{ fontSize: '13px', cursor: 'pointer', color: '#0B0B0B', width: '100%' }} />
-            {file && <p style={{ fontSize: '12px', color: '#0B0B0B', marginTop: '6px', fontWeight: '600', marginBottom: 0 }}>📎 {file.name}</p>}
-          </div>
-        </div>
-        <button onClick={upload} disabled={uploading} style={btnPrimary}>{uploading ? 'Uploading...' : 'Upload to portfolio'}</button>
-        {items.length > 0 && (
-          <div style={{ borderTop: '1px solid #E2E8F0', paddingTop: '14px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            {items.map(item => (
-              <div key={item.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 14px', background: GREY_BG, borderRadius: '10px', border: '1px solid #E2E8F0' }}>
-                <span style={{ fontSize: '22px' }}>📄</span>
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: '13px', fontWeight: '600', color: '#0B0B0B', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.title}</div>
-                  {item.subject && <div style={{ fontSize: '12px', color: TEXT_MUTED }}>{item.subject}</div>}
-                </div>
-                <a href={item.file_url} target="_blank" rel="noreferrer" style={{ fontSize: '12px', color: BLUE, fontWeight: '700', textDecoration: 'none', flexShrink: 0 }}>View →</a>
-                <button onClick={() => { supabase.from('teacher_portfolio').delete().eq('id', item.id).then(fetchItems) }} style={{ fontSize: '16px', color: '#6D28D9', background: 'none', border: 'none', cursor: 'pointer', flexShrink: 0, opacity: 0.7 }}>✕</button>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-    </SectionCard>
-  )
-}
-
 function PitchVideos({ userId }) {
   const [videoFile, setVideoFile] = useState(null)
   const [videoTitle, setVideoTitle] = useState('')
@@ -1008,7 +957,7 @@ function PitchVideos({ userId }) {
 
   const upload = async () => {
     if (!videoFile || !videoTitle) return setMessage('Please select a video and enter a title.')
-    if (videos.length >= 2) return setMessage('Maximum 2 pitch videos allowed.')
+    if (videos.length >= 1) return setMessage('You can only have one introductory video. Delete the current one to upload a new one.')
     setUploading(true); setMessage('')
     try {
       const fileName = `${userId}/${Date.now()}.${videoFile.name.split('.').pop()}`
@@ -1016,23 +965,36 @@ function PitchVideos({ userId }) {
       if (error) throw error
       const { data: urlData } = supabase.storage.from('pitch-videos').getPublicUrl(fileName)
       await supabase.from('pitch_videos').insert({ teacher_id: userId, video_url: urlData.publicUrl, title: videoTitle })
-      setMessage('✅ Video uploaded!'); setVideoFile(null); setVideoTitle(''); fetchVideos()
+      setMessage('✅ Introductory video uploaded!'); setVideoFile(null); setVideoTitle(''); fetchVideos()
     } catch (err) { setMessage('Error: ' + err.message) }
     finally { setUploading(false) }
   }
 
+  const removeVideo = async (vid) => {
+    try {
+      const marker = '/pitch-videos/'
+      const idx = vid.video_url.indexOf(marker)
+      if (idx !== -1) {
+        const path = vid.video_url.slice(idx + marker.length)
+        await supabase.storage.from('pitch-videos').remove([path])
+      }
+      await supabase.from('pitch_videos').delete().eq('id', vid.id)
+      setMessage('Introductory video removed.'); fetchVideos()
+    } catch (err) { setMessage('Error: ' + err.message) }
+  }
+
   return (
-    <SectionCard title="Pitch videos" icon="🎥">
+    <SectionCard title="Introductory video" icon="🎥">
       <p style={{ fontSize: '13px', color: TEXT_MUTED, margin: '0 0 14px', lineHeight: 1.5 }}>✨ Shown on your public profile as-is — a quick intro so learners can get a feel for you before booking.</p>
       <StatusMessage message={message} onClose={() => setMessage('')} />
       <div style={{ background: LIGHT_BLUE, borderRadius: '10px', padding: '10px 14px', marginBottom: '14px', fontSize: '13px', color: BLUE }}>
-        💡 Upload up to 2 short videos (30–60 seconds) showing your teaching style.
+        💡 Upload one short video of about 30 seconds introducing yourself and your teaching style. Teachers with an introductory video get noticeably more bookings.
       </div>
-      {videos.length < 2 ? (
+      {videos.length < 1 ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div>
             <label style={lbl}>Video title</label>
-            <input style={inp} placeholder="e.g. My Mathematics teaching approach" value={videoTitle} onChange={e => setVideoTitle(e.target.value)} />
+            <input style={inp} placeholder="e.g. Hi, I'm a Mathematics teacher" value={videoTitle} onChange={e => setVideoTitle(e.target.value)} />
           </div>
           <div>
             <label style={lbl}>Upload video (MP4, MOV)</label>
@@ -1041,15 +1003,15 @@ function PitchVideos({ userId }) {
               {videoFile && <p style={{ fontSize: '12px', color: '#0B0B0B', marginTop: '6px', fontWeight: '600', marginBottom: 0 }}>🎬 {videoFile.name}</p>}
             </div>
           </div>
-          <button onClick={upload} disabled={uploading} style={btnPrimary}>{uploading ? '⏳ Uploading...' : 'Upload video'}</button>
+          <button onClick={upload} disabled={uploading} style={btnPrimary}>{uploading ? '⏳ Uploading...' : 'Upload introductory video'}</button>
         </div>
       ) : (
         <div style={{ background: '#F5F5F5', borderRadius: '10px', padding: '12px 14px', fontSize: '13px', color: '#0B0B0B', fontWeight: '600', marginBottom: '14px' }}>
-          ✅ Both pitch videos uploaded.
+          ✅ Your introductory video is uploaded.
         </div>
       )}
       {videos.length > 0 && (
-        <div style={{ borderTop: videos.length < 2 ? '1px solid #E2E8F0' : 'none', paddingTop: videos.length < 2 ? '14px' : 0, display: 'flex', flexDirection: 'column', gap: '8px' }}>
+        <div style={{ borderTop: videos.length < 1 ? '1px solid #E2E8F0' : 'none', paddingTop: videos.length < 1 ? '14px' : 0, display: 'flex', flexDirection: 'column', gap: '8px' }}>
           {videos.map(vid => (
             <div key={vid.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 14px', background: GREY_BG, borderRadius: '10px', border: '1px solid #E2E8F0' }}>
               <span style={{ fontSize: '22px' }}>🎬</span>
@@ -1057,6 +1019,7 @@ function PitchVideos({ userId }) {
                 <div style={{ fontSize: '13px', fontWeight: '600', color: '#0B0B0B', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{vid.title}</div>
               </div>
               <a href={vid.video_url} target="_blank" rel="noreferrer" style={{ fontSize: '12px', color: BLUE, fontWeight: '700', textDecoration: 'none', flexShrink: 0 }}>Play →</a>
+              <button onClick={() => removeVideo(vid)} style={{ fontSize: '12px', color: '#DC2626', fontWeight: '700', background: 'none', border: 'none', cursor: 'pointer', flexShrink: 0, padding: 0 }}>Delete</button>
             </div>
           ))}
         </div>

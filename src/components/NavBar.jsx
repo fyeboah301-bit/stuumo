@@ -62,7 +62,6 @@ export default function NavBar() {
     { to: '/booking-requests', label: 'Booking Requests',  icon: '📋' },
     { to: '/messages',         label: 'Messages',          icon: '💬' },
     { to: '/assignments',      label: 'Assignments',       icon: '📝' },
-    { to: '/certificates',     label: 'Certificates',      icon: '📄' },
     { to: '/dashboard',        label: 'My Dashboard',      icon: '👤' },
   ]
 
@@ -177,7 +176,6 @@ export default function NavBar() {
                   <NavLink to="/booking-requests" label="Bookings"         isActive={isActive('/booking-requests')} />
                   <NavLink to="/messages"         label="Messages"         isActive={isActive('/messages')} />
                   <NavLink to="/assignments"      label="Assignments"      isActive={isActive('/assignments')} />
-                  <NavLink to="/certificates"     label="Certificates"     isActive={isActive('/certificates')} />
                   <NavLink to="/dashboard"        label="My Dashboard"     isActive={isActive('/dashboard')} />
                 </>
               ) : (

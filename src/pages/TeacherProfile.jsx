@@ -69,7 +69,6 @@ export default function TeacherProfile() {
   const isMobile = useIsMobile()
   const [teacher, setTeacher] = useState(null)
   const [availability, setAvailability] = useState([])
-  const [portfolio, setPortfolio] = useState([])
   const [documents, setDocuments] = useState([])
   const [upcomingSessions, setUpcomingSessions] = useState([])
   const [loading, setLoading] = useState(true)
@@ -86,14 +85,12 @@ export default function TeacherProfile() {
       .eq('id', id).single()
     setTeacher(data)
 
-    const [{ data: avail }, { data: port }, { data: docs }, { data: sessions }] = await Promise.all([
+    const [{ data: avail }, { data: docs }, { data: sessions }] = await Promise.all([
       supabase.from('teacher_availability').select('*').eq('teacher_id', id).order('day_of_week').order('start_time'),
-      supabase.from('teacher_portfolio').select('*').eq('teacher_id', id).order('uploaded_at', { ascending: false }),
       supabase.from('teacher_background_checked').select('teacher_id').eq('teacher_id', id),
       supabase.from('live_sessions').select('*').eq('teacher_id', id).gte('session_date', new Date().toISOString().split('T')[0]).is('deleted_at', null).order('session_date', { ascending: true }).limit(3),
     ])
     setAvailability(avail || [])
-    setPortfolio(port || [])
     setDocuments(docs || [])
     setUpcomingSessions(sessions || [])
     setLoading(false)
@@ -391,7 +388,7 @@ export default function TeacherProfile() {
           )}
 
           {teacher.pitch_videos?.length > 0 && (
-            <Section title="Teaching pitch videos" icon="🎬">
+            <Section title="Introductory video" icon="🎥">
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 {teacher.pitch_videos.map((vid, i) => (
                   <div key={i} style={{ borderRadius: '12px', overflow: 'hidden', border: BORDER }}>
@@ -425,23 +422,6 @@ export default function TeacherProfile() {
                     <span style={{ fontSize: '22px', flexShrink: 0 }}>🎓</span>
                     <div style={{ flex: 1, fontSize: '14px', fontWeight: '600', color: TEXT }}>{cert.certificate_name}</div>
                     <span style={{ fontSize: '11px', background: '#F5F5F5', color: '#0B0B0B', padding: '3px 10px', borderRadius: '50px', fontWeight: '700', flexShrink: 0 }}>✓ Verified</span>
-                  </div>
-                ))}
-              </div>
-            </Section>
-          )}
-
-          {portfolio.length > 0 && (
-            <Section title="Teaching portfolio" icon="📁" gradient="linear-gradient(135deg, #4B5563 0%, #6B7280 100%)">
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                {portfolio.map(item => (
-                  <div key={item.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 14px', background: GREY_BG, borderRadius: '12px', border: BORDER }}>
-                    <span style={{ fontSize: '22px', flexShrink: 0 }}>📄</span>
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontSize: '14px', fontWeight: '600', color: TEXT, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.title}</div>
-                      {item.subject && <div style={{ fontSize: '12px', color: TEXT_MUTED, marginTop: '2px' }}>{item.subject}</div>}
-                    </div>
-                    <a href={item.file_url} target="_blank" rel="noreferrer" style={{ fontSize: '13px', color: BLUE, fontWeight: '700', textDecoration: 'none', flexShrink: 0, background: LIGHT_BLUE, padding: '6px 12px', borderRadius: '50px' }}>View →</a>
                   </div>
                 ))}
               </div>

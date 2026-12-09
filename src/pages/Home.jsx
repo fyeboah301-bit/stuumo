@@ -481,7 +481,7 @@ export default function Home() {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, minmax(0, 1fr))', gap: isMobile ? '1rem' : '1.5rem' }}>
             {[
-              { num: '1', title: 'Create your profile',  desc: 'Teachers upload certificates and pitch videos. Parents and learners just need basic details to get started.', icon: '✏️' },
+              { num: '1', title: 'Create your profile',  desc: 'Teachers upload certificates and a short introductory video. Parents and learners just need basic details to get started.', icon: '✏️' },
               { num: '2', title: 'We verify teachers',   desc: 'Our team checks every certificate within 24–48 hours. Only approved teachers appear in search results.', icon: '🛡️' },
               { num: '3', title: 'Book or enroll',       desc: 'Book a private session with a teacher, or enroll in a live group class — all managed on the platform.', icon: '🎓' },
             ].map(({ num, title, desc, icon }) => (
@@ -524,9 +524,9 @@ export default function Home() {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, minmax(0, 1fr))', gap: isMobile ? '1.25rem' : '1.5rem' }}>
             {[
-              { role: 'Teachers', headerBg: GRADIENT_YELLOW,                                          headerColor: '#fff',  img: teacherImg, desc: 'Build your profile and grow your student base',         features: ['Upload certificates for verification', 'Two 30-second pitch videos', 'Schedule live online sessions', 'Receive private session bookings'],      ctaBg: GRADIENT_YELLOW,                                          ctaColor: '#fff' },
+              { role: 'Teachers', headerBg: GRADIENT_YELLOW,                                          headerColor: '#fff',  img: teacherImg, desc: 'Build your profile and grow your student base',         features: ['Upload certificates for verification', 'A 30-second introductory video', 'Schedule live online sessions', 'Receive private session bookings'],      ctaBg: GRADIENT_YELLOW,                                          ctaColor: '#fff' },
               { role: 'Parents',  headerBg: 'linear-gradient(135deg, #4B5563 0%, #6B7280 100%)',    headerColor: '#fff',  img: parentImg,  desc: 'Find trusted, verified teachers for your children',     features: ['Browse verified profiles', 'Watch teaching preview videos', 'Book private sessions for your ward', 'View teacher credentials and reviews'],   ctaBg: 'linear-gradient(135deg, #4B5563 0%, #6B7280 100%)',    ctaColor: '#fff' },
-              { role: 'Learners', headerBg: GRADIENT_YELLOW,                                        headerColor: '#fff',    img: learnerImg, desc: 'Take charge of your own education journey',             features: ['Search teachers by subject or level', 'Enroll in live online classes', 'Book private one-on-one sessions', 'Watch teacher pitch videos before booking'], ctaBg: GRADIENT_YELLOW, ctaColor: '#fff' },
+              { role: 'Learners', headerBg: GRADIENT_YELLOW,                                        headerColor: '#fff',    img: learnerImg, desc: 'Take charge of your own education journey',             features: ['Search teachers by subject or level', 'Enroll in live online classes', 'Book private one-on-one sessions', 'Watch teacher introductory videos before booking'], ctaBg: GRADIENT_YELLOW, ctaColor: '#fff' },
             ].map(({ role, headerBg, headerColor, img, desc, features, ctaBg, ctaColor }) => (
               <div key={role}
                 style={{ borderRadius: '20px', overflow: 'hidden', display: 'flex', flexDirection: 'column', border: `1px solid ${GREY_LIGHT}`, boxShadow: SHADOW_LG, transition: TRANSITION }}
