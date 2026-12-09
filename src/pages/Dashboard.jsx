@@ -964,8 +964,8 @@ function PitchVideos({ userId }) {
       const { error } = await supabase.storage.from('pitch-videos').upload(fileName, videoFile)
       if (error) throw error
       const { data: urlData } = supabase.storage.from('pitch-videos').getPublicUrl(fileName)
-      await supabase.from('pitch_videos').insert({ teacher_id: userId, video_url: urlData.publicUrl, title: videoTitle })
-      setMessage('✅ Introductory video uploaded!'); setVideoFile(null); setVideoTitle(''); fetchVideos()
+      await supabase.from('pitch_videos').insert({ teacher_id: userId, video_url: urlData.publicUrl, title: videoTitle, status: 'pending' })
+      setMessage('✅ Uploaded! Our team will review it shortly before it appears on your profile.'); setVideoFile(null); setVideoTitle(''); fetchVideos()
     } catch (err) { setMessage('Error: ' + err.message) }
     finally { setUploading(false) }
   }
@@ -985,7 +985,7 @@ function PitchVideos({ userId }) {
 
   return (
     <SectionCard title="Introductory video" icon="🎥">
-      <p style={{ fontSize: '13px', color: TEXT_MUTED, margin: '0 0 14px', lineHeight: 1.5 }}>✨ Shown on your public profile as-is — a quick intro so learners can get a feel for you before booking.</p>
+      <p style={{ fontSize: '13px', color: TEXT_MUTED, margin: '0 0 14px', lineHeight: 1.5 }}>✨ A quick intro so learners can get a feel for you before booking. Our team reviews each video before it goes live on your profile.</p>
       <StatusMessage message={message} onClose={() => setMessage('')} />
       <div style={{ background: LIGHT_BLUE, borderRadius: '10px', padding: '10px 14px', marginBottom: '14px', fontSize: '13px', color: BLUE }}>
         💡 Upload one short video of about 30 seconds introducing yourself and your teaching style. Teachers with an introductory video get noticeably more bookings.
@@ -1005,23 +1005,27 @@ function PitchVideos({ userId }) {
           </div>
           <button onClick={upload} disabled={uploading} style={btnPrimary}>{uploading ? '⏳ Uploading...' : 'Upload introductory video'}</button>
         </div>
-      ) : (
-        <div style={{ background: '#F5F5F5', borderRadius: '10px', padding: '12px 14px', fontSize: '13px', color: '#0B0B0B', fontWeight: '600', marginBottom: '14px' }}>
-          ✅ Your introductory video is uploaded.
-        </div>
-      )}
+      ) : null}
       {videos.length > 0 && (
         <div style={{ borderTop: videos.length < 1 ? '1px solid #E2E8F0' : 'none', paddingTop: videos.length < 1 ? '14px' : 0, display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          {videos.map(vid => (
-            <div key={vid.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 14px', background: GREY_BG, borderRadius: '10px', border: '1px solid #E2E8F0' }}>
+          {videos.map(vid => {
+            const st = vid.status || 'pending'
+            const badge = st === 'approved'
+              ? { bg: '#DCFCE7', color: '#166534', label: '✓ Approved · live on your profile' }
+              : st === 'declined'
+              ? { bg: '#FEE2E2', color: '#991B1B', label: '✗ Declined · please delete and upload a new one' }
+              : { bg: '#FEF9C3', color: '#854D0E', label: '⏳ Pending review' }
+            return (
+            <div key={vid.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 14px', background: GREY_BG, borderRadius: '10px', border: '1px solid #E2E8F0', flexWrap: 'wrap' }}>
               <span style={{ fontSize: '22px' }}>🎬</span>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontSize: '13px', fontWeight: '600', color: '#0B0B0B', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{vid.title}</div>
+                <span style={{ display: 'inline-block', marginTop: '5px', fontSize: '11px', fontWeight: '700', padding: '3px 10px', borderRadius: '50px', background: badge.bg, color: badge.color }}>{badge.label}</span>
               </div>
               <a href={vid.video_url} target="_blank" rel="noreferrer" style={{ fontSize: '12px', color: BLUE, fontWeight: '700', textDecoration: 'none', flexShrink: 0 }}>Play →</a>
               <button onClick={() => removeVideo(vid)} style={{ fontSize: '12px', color: '#DC2626', fontWeight: '700', background: 'none', border: 'none', cursor: 'pointer', flexShrink: 0, padding: 0 }}>Delete</button>
             </div>
-          ))}
+          )})}
         </div>
       )}
     </SectionCard>

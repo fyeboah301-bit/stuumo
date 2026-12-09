@@ -81,7 +81,7 @@ export default function Teachers() {
   const fetchTeachers = async () => {
     const { data } = await supabase
       .from('teachers')
-      .select(`*, profiles (full_name, city, country, avatar_url, status, created_at), certificates (certificate_name, status, certificate_type), pitch_videos (title, video_url), reviews (rating), teaching_levels`)
+      .select(`*, profiles (full_name, city, country, avatar_url, status, created_at), certificates (certificate_name, status, certificate_type), pitch_videos (title, video_url, status), reviews (rating), teaching_levels`)
     setTeachers(data || [])
     setLoading(false)
   }
@@ -120,7 +120,7 @@ export default function Teachers() {
           !t.subjects?.join(' ').toLowerCase().includes(q) &&
           !t.profiles?.city?.toLowerCase().includes(q)) return false
       }
-      if (filters.hasVideos && !(t.pitch_videos?.length > 0)) return false
+      if (filters.hasVideos && !(t.pitch_videos?.some(v => v.status === 'approved'))) return false
       if (filters.hasCerts && !(t.certificates?.some(c => c.status === 'approved' && c.certificate_type === 'teaching'))) return false
       if (filters.eduLevels.length && !filters.eduLevels.includes(t.education_level)) return false
       if (filters.minRating && avg < parseFloat(filters.minRating)) return false
@@ -489,7 +489,7 @@ function TeacherCard({ teacher, selectedSubject, setSelectedSubject }) {
                   <span style={{ fontSize: '12px', color: '#0B0B0B' }}>({teacher.reviews.length})</span>
                 </div>
                 {approvedCerts.length > 0 && <span style={{ fontSize: '12px', color: TEXT_MUTED }}>📋 {approvedCerts.length} cert{approvedCerts.length !== 1 ? 's' : ''}</span>}
-                {teacher.pitch_videos?.length > 0 && <span style={{ fontSize: '12px', color: TEXT_MUTED }}>🎬 Video</span>}
+                {teacher.pitch_videos?.some(v => v.status === 'approved') && <span style={{ fontSize: '12px', color: TEXT_MUTED }}>🎬 Video</span>}
                 {teacher.languages?.length > 0 && <span style={{ fontSize: '12px', color: TEXT_MUTED }}>🗣 {teacher.languages.slice(0, 2).join(', ')}</span>}
               </div>
             )}

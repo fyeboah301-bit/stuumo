@@ -81,7 +81,7 @@ export default function TeacherProfile() {
   const fetchTeacher = async () => {
     const { data } = await supabase
       .from('teachers')
-      .select(`*, profiles (full_name, city, country, avatar_url, created_at), certificates (certificate_name, status, certificate_type), pitch_videos (title, video_url), reviews (rating, comment, created_at, deleted_at, profiles:reviewer_id (full_name))`)
+      .select(`*, profiles (full_name, city, country, avatar_url, created_at), certificates (certificate_name, status, certificate_type), pitch_videos (title, video_url, status), reviews (rating, comment, created_at, deleted_at, profiles:reviewer_id (full_name))`)
       .eq('id', id).single()
     setTeacher(data)
 
@@ -131,6 +131,7 @@ export default function TeacherProfile() {
   const avgRating = visibleReviews.length > 0 ? (visibleReviews.reduce((sum, r) => sum + r.rating, 0) / visibleReviews.length).toFixed(1) : null
   const teachingCerts = (teacher.certificates || []).filter(c => c.status === 'approved' && c.certificate_type !== 'academic')
   const academicCerts = (teacher.certificates || []).filter(c => c.status === 'approved' && c.certificate_type === 'academic')
+  const approvedVideos = (teacher.pitch_videos || []).filter(v => v.status === 'approved')
   const memberSince = teacher.profiles?.created_at ? new Date(teacher.profiles.created_at) : null
   const isNewTeacher = memberSince && (new Date() - memberSince) < 60 * 24 * 60 * 60 * 1000
   const isTopRated = avgRating && parseFloat(avgRating) >= 4.5 && visibleReviews.length >= 3
@@ -248,6 +249,19 @@ export default function TeacherProfile() {
       <div style={{ maxWidth: '900px', margin: '0 auto', padding: isMobile ? '1.25rem' : '1.75rem 2rem', flex: 1, width: '100%', boxSizing: 'border-box', display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 280px', gap: '1.5rem', alignItems: 'start' }}>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+
+          {approvedVideos.length > 0 && (
+            <Section title="Introductory video" icon="🎥">
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                {approvedVideos.map((vid, i) => (
+                  <div key={i} style={{ borderRadius: '12px', overflow: 'hidden', border: BORDER }}>
+                    <video controls playsInline preload="metadata" style={{ width: '100%', display: 'block', background: '#000', maxHeight: '360px' }} src={vid.video_url} />
+                    <div style={{ padding: '10px 14px', fontSize: '14px', fontWeight: '600', color: TEXT, background: GREY_BG }}>{vid.title}</div>
+                  </div>
+                ))}
+              </div>
+            </Section>
+          )}
 
           {upcomingSessions.length > 0 && (
             <Section title="Upcoming live sessions" icon="🎥" gradient="linear-gradient(135deg, #4B5563 0%, #6B7280 100%)">
@@ -381,19 +395,6 @@ export default function TeacherProfile() {
                     ) : (
                       <span style={{ fontSize: '13px', color: TEXT_MUTED }}>Not available</span>
                     )}
-                  </div>
-                ))}
-              </div>
-            </Section>
-          )}
-
-          {teacher.pitch_videos?.length > 0 && (
-            <Section title="Introductory video" icon="🎥">
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                {teacher.pitch_videos.map((vid, i) => (
-                  <div key={i} style={{ borderRadius: '12px', overflow: 'hidden', border: BORDER }}>
-                    <video controls style={{ width: '100%', display: 'block', background: '#000', maxHeight: '240px' }} src={vid.video_url} />
-                    <div style={{ padding: '10px 14px', fontSize: '14px', fontWeight: '600', color: TEXT, background: GREY_BG }}>{vid.title}</div>
                   </div>
                 ))}
               </div>
