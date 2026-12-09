@@ -392,7 +392,7 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
                 Learners book people, not profiles. A short video lets them hear your voice, see your warmth and trust you before they pay &mdash; and teachers with an introductory video get noticeably more bookings than those without. Just 30 seconds: say hello, what you teach, and why learners enjoy your sessions.
               </p>
               <button onClick={() => setActiveSection?.('videos')}
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '11px 22px', background: YELLOW, color: '#0B0B0B', border: 'none', borderRadius: '9999px', fontSize: '14px', fontWeight: '800', cursor: 'pointer', fontFamily: 'inherit', boxShadow: '0 6px 18px rgba(0,0,0,0.2)' }}>
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '11px 22px', background: YELLOW, color: '#FFFFFF', border: 'none', borderRadius: '9999px', fontSize: '14px', fontWeight: '800', cursor: 'pointer', fontFamily: 'inherit', boxShadow: '0 6px 18px rgba(0,0,0,0.2)' }}>
                 Record my video <span style={{ fontSize: '15px' }}>&rarr;</span>
               </button>
             </div>
