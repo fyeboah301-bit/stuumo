@@ -611,6 +611,7 @@ export default function TeacherApplication() {
   const uploadCert = async (file, type, name) => {
     if (!name.trim()) return setUploadMsg('Enter a name first, then choose a file')
     if (!file) return
+    if (type === 'academic' && uploadedCerts.some(c => c.certificate_type === 'academic')) return setUploadMsg('Only one academic certificate is allowed — remove the current one to replace it.')
     setUploading(true); setUploadMsg('')
     try {
       const ext  = file.name.split('.').pop()
@@ -1044,11 +1045,17 @@ export default function TeacherApplication() {
                     <span style={{ fontSize: '11px', background: '#FEE2E2', color: '#991B1B', padding: '2px 8px', borderRadius: '20px', fontWeight: '700' }}>Required</span>
                   </div>
                   {educationLevel && <p style={{ fontSize: '12.5px', color: '#5B21B6', margin: '0 0 10px', fontWeight: '600' }}>For <strong>{educationLevel}</strong>, upload {EDU_CERT[educationLevel]}. Your category is confirmed once an admin approves it.</p>}
-                  <label style={lbl}>Certificate name</label>
-                  <input style={inp} placeholder={EDU_EXAMPLE[educationLevel] || 'e.g. BSc. Mathematics'} value={acadName} onChange={e => setAcadName(e.target.value)} />
-                  <div style={{ border: '2px dashed #FECACA', borderRadius: '8px', padding: '14px', background: '#fff', textAlign: 'center', marginTop: '10px' }}>
-                    <input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={e => uploadCert(e.target.files[0], 'academic', acadName)} style={{ fontSize: '13px', cursor: 'pointer' }} />
-                  </div>
+                  {uploadedCerts.some(c => c.certificate_type === 'academic') ? (
+                    <div style={{ fontSize: '13px', color: '#166534', fontWeight: '600', background: '#DCFCE7', border: '1px solid #BBF7D0', borderRadius: '8px', padding: '10px 12px' }}>✓ Academic certificate added. Only one is allowed — remove it above to replace.</div>
+                  ) : (
+                    <>
+                      <label style={lbl}>Certificate name</label>
+                      <input style={inp} placeholder={EDU_EXAMPLE[educationLevel] || 'e.g. BSc. Mathematics'} value={acadName} onChange={e => setAcadName(e.target.value)} />
+                      <div style={{ border: '2px dashed #FECACA', borderRadius: '8px', padding: '14px', background: '#fff', textAlign: 'center', marginTop: '10px' }}>
+                        <input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={e => uploadCert(e.target.files[0], 'academic', acadName)} style={{ fontSize: '13px', cursor: 'pointer' }} />
+                      </div>
+                    </>
+                  )}
                 </div>
 
                 <div style={{ border: '1.5px solid #E2E8F0', borderRadius: '12px', padding: '1.25rem', background: '#F5F5F5' }}>
