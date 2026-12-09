@@ -410,6 +410,33 @@ export default function Home() {
         </div>
       </section>
 
+      {/* UPCOMING LIVE SESSIONS */}
+      {upcomingSessions.length > 0 && (
+        <section style={{ padding: isMobile ? '4rem 0' : '6rem 0', background: '#fff', overflow: 'hidden' }}>
+          <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+
+            {/* Header */}
+            <div style={{ display: 'flex', alignItems: isMobile ? 'flex-start' : 'center', justifyContent: 'space-between', marginBottom: isMobile ? '1.75rem' : '2rem', flexDirection: isMobile ? 'column' : 'row', gap: '12px', paddingLeft: isMobile ? '1.25rem' : '2.5rem', paddingRight: isMobile ? '1.25rem' : '2.5rem' }}>
+              <div>
+                <p style={{ fontSize: '12px', fontWeight: '700', color: BLUE, textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '8px' }}>Live & upcoming</p>
+                <h2 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '28px' : '40px', fontWeight: '700', color: TEXT, margin: 0, letterSpacing: '-0.02em' }}>Upcoming live sessions</h2>
+              </div>
+              <Link to="/sessions"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '10px 22px', background: LIGHT_BLUE, color: BLUE, borderRadius: '50px', fontSize: '13px', textDecoration: 'none', fontWeight: '700', border: '1px solid rgba(0,0,0,0.2)', transition: TRANSITION, flexShrink: 0 }}
+                onMouseEnter={e => { e.currentTarget.style.background = GRADIENT_BLUE; e.currentTarget.style.color = '#fff' }}
+                onMouseLeave={e => { e.currentTarget.style.background = LIGHT_BLUE; e.currentTarget.style.color = BLUE }}
+              >
+                View all sessions →
+              </Link>
+            </div>
+
+            {/* Auto-rotating carousel */}
+            <SessionCarousel sessions={upcomingSessions} isMobile={isMobile} />
+
+          </div>
+        </section>
+      )}
+
       {/* TRUST */}
       <section style={{ padding: isMobile ? '4rem 1.25rem' : '5.5rem 2.5rem', background: '#F5F5F5' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
@@ -442,33 +469,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* UPCOMING LIVE SESSIONS */}
-      {upcomingSessions.length > 0 && (
-        <section style={{ padding: isMobile ? '4rem 0' : '6rem 0', background: '#fff', overflow: 'hidden' }}>
-          <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-
-            {/* Header */}
-            <div style={{ display: 'flex', alignItems: isMobile ? 'flex-start' : 'center', justifyContent: 'space-between', marginBottom: isMobile ? '1.75rem' : '2rem', flexDirection: isMobile ? 'column' : 'row', gap: '12px', paddingLeft: isMobile ? '1.25rem' : '2.5rem', paddingRight: isMobile ? '1.25rem' : '2.5rem' }}>
-              <div>
-                <p style={{ fontSize: '12px', fontWeight: '700', color: BLUE, textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '8px' }}>Live & upcoming</p>
-                <h2 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '28px' : '40px', fontWeight: '700', color: TEXT, margin: 0, letterSpacing: '-0.02em' }}>Upcoming live sessions</h2>
-              </div>
-              <Link to="/sessions"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '10px 22px', background: LIGHT_BLUE, color: BLUE, borderRadius: '50px', fontSize: '13px', textDecoration: 'none', fontWeight: '700', border: '1px solid rgba(0,0,0,0.2)', transition: TRANSITION, flexShrink: 0 }}
-                onMouseEnter={e => { e.currentTarget.style.background = GRADIENT_BLUE; e.currentTarget.style.color = '#fff' }}
-                onMouseLeave={e => { e.currentTarget.style.background = LIGHT_BLUE; e.currentTarget.style.color = BLUE }}
-              >
-                View all sessions →
-              </Link>
-            </div>
-
-            {/* Auto-rotating carousel */}
-            <SessionCarousel sessions={upcomingSessions} isMobile={isMobile} />
-
-          </div>
-        </section>
-      )}
 
       {/* HOW IT WORKS */}
       <section style={{ padding: isMobile ? '4rem 1.25rem' : '6rem 2.5rem', background: GREY_BG, position: 'relative' }}>

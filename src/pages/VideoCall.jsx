@@ -98,6 +98,7 @@ export default function VideoCall() {
   const [camOn, setCamOn] = useState(true)
   const [screenOn, setScreenOn] = useState(false)
   const [elapsed, setElapsed] = useState(0)
+  const [gateStart, setGateStart] = useState(null)
 
   const displayName = profile?.full_name || 'Guest'
 
@@ -121,6 +122,16 @@ export default function VideoCall() {
 
     async function connect() {
       try {
+        // Join-time gate: the teacher may join anytime; learners only from 1 hour before start.
+        let gTeacher = null, gStart = null
+        const { data: gbk } = await supabase.from('bookings').select('teacher_id, session_date, start_time').eq('room_id', roomId).maybeSingle()
+        if (gbk) { gTeacher = gbk.teacher_id; if (gbk.session_date) gStart = new Date(gbk.session_date + 'T' + (gbk.start_time || '00:00')) }
+        else { const { data: gls } = await supabase.from('live_sessions').select('teacher_id, session_date, start_time').eq('room_id', roomId).maybeSingle(); if (gls) { gTeacher = gls.teacher_id; if (gls.session_date) gStart = new Date(gls.session_date + 'T' + (gls.start_time || '00:00')) } }
+        const gIsTeacher = gTeacher && user.id === gTeacher
+        if (!gIsTeacher && gStart && !isNaN(gStart.getTime()) && Date.now() < gStart.getTime() - 60 * 60 * 1000) {
+          if (!cancelled) { setGateStart(gStart); setStatus('locked') }
+          return
+        }
         const { data, error } = await supabase.functions.invoke('livekit-token', {
           body: { room: roomId, displayName },
         })
@@ -278,6 +289,17 @@ export default function VideoCall() {
 
       {/* STAGE */}
       <div style={{ flex: 1, position: 'relative', background: '#0B0B0B', overflow: 'hidden' }}>
+
+        {status === 'locked' && (
+          <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1.5rem' }}>
+            <div style={{ background: '#111827', border: '1px solid #374151', borderRadius: '16px', padding: '1.75rem', maxWidth: '380px', textAlign: 'center' }}>
+              <div style={{ fontSize: '34px', marginBottom: '10px' }}>⏳</div>
+              <div style={{ fontSize: '17px', fontWeight: '700', color: '#fff', marginBottom: '8px' }}>The session isn’t open yet</div>
+              <div style={{ fontSize: '14px', color: '#9CA3AF', lineHeight: 1.6, marginBottom: '18px' }}>Learners can join from <strong style={{ color: '#fff' }}>{gateStart ? new Date(gateStart.getTime() - 60 * 60 * 1000).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : 'one hour before the start'}</strong> — that’s one hour before it begins. Please come back then.</div>
+              <button onClick={() => navigate(-1)} style={{ padding: '11px 22px', background: '#6D28D9', color: '#fff', border: 'none', borderRadius: '10px', fontSize: '14px', fontWeight: '700', cursor: 'pointer', fontFamily: 'inherit' }}>Go back</button>
+            </div>
+          </div>
+        )}
 
         {status === 'connecting' && (
           <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1.5rem' }}>
