@@ -17,6 +17,13 @@ const EDU_CERT = {
   'PhD': 'your PhD / doctorate certificate',
 }
 
+const EDU_EXAMPLE = {
+  'SHS Graduate': 'e.g. WASSCE Certificate',
+  'Bachelors Degree': 'e.g. BSc. Mathematics',
+  'Masters Degree': 'e.g. MPhil English Language',
+  'PhD': 'e.g. PhD Psychology',
+}
+
 // ── Curriculum by country & level ────────────────────────────────────────────
 const CURRICULUM = {
   Ghana: {
@@ -459,7 +466,7 @@ export default function TeacherApplication() {
   const [cardNumber, setCardNumber]     = useState('')
   const [certFile, setCertFile]     = useState(null)
   const [certName, setCertName]     = useState('')
-  const [certType, setCertType]     = useState('teaching')
+  const [certType, setCertType]     = useState('academic')
   const [uploadedCerts, setUploadedCerts] = useState([])
   const [uploading, setUploading]   = useState(false)
   const [payoutMethod, setPayoutMethod]   = useState('bank')
@@ -634,7 +641,7 @@ export default function TeacherApplication() {
   const submitApplication = async () => {
     if (!avatarUrl) return setError('Please add a profile photo before submitting')
     if (!uploadedDoc) return setError('Please upload your national ID before submitting')
-    if (!uploadedCerts.some(c => c.certificate_type === 'academic')) return setError(`Please upload ${educationLevel ? EDU_CERT[educationLevel] : 'your education certificate'} (type: Academic degree) for your selected level`)
+    if (!uploadedCerts.some(c => c.certificate_type === 'academic')) return setError(`Please upload ${educationLevel ? EDU_CERT[educationLevel] : 'your education certificate'} (type: Academic certificate) for your selected level`)
     if (!payoutValid) return setError('Please complete your payout details so we can pay you')
     setSaving(true); setError('')
     await supabase.from('teachers').update({
@@ -1033,20 +1040,20 @@ export default function TeacherApplication() {
                   {educationLevel && (
                     <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', background: '#EDE9FE', border: '1px solid #DDD6FE', borderRadius: '10px', padding: '10px 12px', marginBottom: '12px' }}>
                       <span style={{ fontSize: '15px' }}>🎓</span>
-                      <p style={{ fontSize: '12.5px', color: '#5B21B6', margin: 0, lineHeight: 1.5, fontWeight: '600' }}>For <strong>{educationLevel}</strong>, upload {EDU_CERT[educationLevel]} and set the type to <strong>Academic degree</strong>. Your category is confirmed once an admin approves it.</p>
+                      <p style={{ fontSize: '12.5px', color: '#5B21B6', margin: 0, lineHeight: 1.5, fontWeight: '600' }}>For <strong>{educationLevel}</strong>, upload {EDU_CERT[educationLevel]} and set the type to <strong>Academic certificate</strong>. Your category is confirmed once an admin approves it.</p>
                     </div>
                   )}
                   <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: '10px', marginBottom: '10px' }}>
                     <div>
-                      <label style={lbl}>Certificate name</label>
-                      <input style={inp} placeholder="e.g. PGDE — UEW" value={certName} onChange={e => setCertName(e.target.value)} />
-                    </div>
-                    <div>
                       <label style={lbl}>Type</label>
                       <select style={inp} value={certType} onChange={e => setCertType(e.target.value)}>
-                        <option value="teaching">Teaching certificate</option>
-                        <option value="academic">Academic degree</option>
+                        <option value="academic">Academic certificate</option>
+                        <option value="teaching">Teaching licence</option>
                       </select>
+                    </div>
+                    <div>
+                      <label style={lbl}>Certificate name</label>
+                      <input style={inp} placeholder={certType === 'academic' ? (EDU_EXAMPLE[educationLevel] || 'e.g. BSc. Mathematics') : 'e.g. NTC Teaching Licence'} value={certName} onChange={e => setCertName(e.target.value)} />
                     </div>
                   </div>
                   <div style={{ border: '2px dashed #E2E8F0', borderRadius: '8px', padding: '14px', background: '#fff', textAlign: 'center', marginBottom: '10px' }}>
@@ -1058,7 +1065,7 @@ export default function TeacherApplication() {
                 </div>
               </div>
 
-              <NavButtons onBack={() => { setError(''); setStep(2) }} onNext={async () => { setError(''); setUploadMsg(''); if (!avatarUrl) { setUploadMsg('Please add your profile photo before continuing'); return } if (!uploadedDoc) { setUploadMsg('Please upload your national ID before continuing'); return } try { await supabase.from('teachers').update({ application_stage: 'step_4' }).eq('id', user.id) } catch (e) {} setStep(4) }} nextLabel="Review application →" />
+              <NavButtons onBack={() => { setError(''); setStep(2) }} onNext={async () => { setError(''); setUploadMsg(''); if (!avatarUrl) { setUploadMsg('Please add your profile photo before continuing'); return } if (!uploadedDoc) { setUploadMsg('Please upload your national ID before continuing'); return } if (!uploadedCerts.some(c => c.certificate_type === 'academic')) { setUploadMsg('An academic certificate is required before continuing'); return } try { await supabase.from('teachers').update({ application_stage: 'step_4' }).eq('id', user.id) } catch (e) {} setStep(4) }} nextLabel="Review application →" />
             </div>
           )}
 
