@@ -2,7 +2,7 @@
 
 /* Global box model: padding/borders count inside the width (prevents horizontal overflow on phones) */
 *, *::before, *::after { box-sizing: border-box; }
-#root { overflow-x: hidden; }
+#root { overflow-x: clip; }
 html, body, #root { max-width: 100%; }
 
 :root {
@@ -48,9 +48,10 @@ p { margin: 0; }
 /* iOS/Capacitor horizontal-scroll fix: the clip must be on #root, NOT <html>.
    overflow-x on the root <html> element is propagated to the viewport and stops
    clipping absolutely-positioned bleed (e.g. decorative circles with negative
-   offsets). On #root it clips reliably on every iOS version, and the sticky
-   navbars keep working (#root grows with content, so the window still scrolls). */
-#root { overflow-x: hidden; }
+   offsets). Use overflow-x: clip (not hidden): clip contains the bleed WITHOUT
+   making #root a scroll container, so the window scrolls and position: sticky
+   headers stay locked to the top on every page. */
+#root { overflow-x: clip; }
 html, body, #root { max-width: 100%; }
 
 
