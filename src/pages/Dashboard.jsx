@@ -1180,7 +1180,7 @@ function GhanaCardRenewalBanner({ userId, expiry, onDone }) {
           {msg && <div style={{ fontSize: '13px', color: msg.startsWith('✅') ? '#166534' : '#991B1B', marginBottom: '10px', fontWeight: '600' }}>{msg}</div>}
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
             <input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={e => setFile(e.target.files[0])} style={{ fontSize: '13px' }} />
-            <input type="date" value={newExpiry} onChange={e => setNewExpiry(e.target.value)} style={{ padding: '8px 10px', border: '1px solid #FECACA', borderRadius: '8px', fontSize: '13px', fontFamily: 'inherit' }} />
+            <input type="date" value={newExpiry} min={new Date().toISOString().split('T')[0]} max="2100-12-31" onChange={e => setNewExpiry(e.target.value)} style={{ padding: '8px 10px', border: '1px solid #FECACA', borderRadius: '8px', fontSize: '13px', fontFamily: 'inherit' }} />
             <button onClick={submit} disabled={busy} style={{ padding: '9px 20px', background: '#DC2626', color: '#fff', border: 'none', borderRadius: '8px', fontSize: '13px', cursor: 'pointer', fontFamily: 'inherit', fontWeight: '700', opacity: busy ? 0.6 : 1 }}>{busy ? 'Uploading…' : 'Upload renewed card'}</button>
           </div>
         </div>

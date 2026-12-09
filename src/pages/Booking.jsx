@@ -869,7 +869,7 @@ export default function Booking() {
                         </div>
                       ) : (
                         <>
-                          <input type="date" min={todayStr} value={form.session_date} required
+                          <input type="date" min={todayStr} max="2100-12-31" value={form.session_date} required
                             onChange={e => setForm({ ...form, session_date: e.target.value, start_time: '' })}
                             style={{ ...inp, cursor: 'pointer' }} />
                           {form.session_date && dayWindows.length === 0 && (

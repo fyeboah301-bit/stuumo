@@ -553,6 +553,7 @@ export default function TeacherApplication() {
     if (!file) return
     if (!cardNumber) { setUploadMsg(`Please enter the ${docType} number first`) ; return }
     if (!cardExpiry) { setUploadMsg(`Please enter the ${docType} expiry date first`) ; return }
+    { const d = new Date(cardExpiry), y = d.getFullYear(); if (isNaN(d.getTime()) || y < 1900 || y > 2100) { setUploadMsg('Please enter a valid expiry date (4-digit year)'); return } }
     setUploading(true); setUploadMsg('')
     try {
       const ext  = file.name.split('.').pop()
@@ -995,7 +996,7 @@ export default function TeacherApplication() {
                     </div>
                     <div style={{ marginBottom: '10px' }}>
                       <label style={lbl}>{docType} expiry date</label>
-                      <input type="date" style={inp} value={cardExpiry} onChange={e => setCardExpiry(e.target.value)} />
+                      <input type="date" style={inp} value={cardExpiry} min={new Date().toISOString().split('T')[0]} max="2100-12-31" onChange={e => setCardExpiry(e.target.value)} />
                     </div>
                     <div style={{ border: '2px dashed #E2E8F0', borderRadius: '8px', padding: '16px', background: '#fff', textAlign: 'center', marginBottom: '10px' }}>
                       <div style={{ fontSize: '24px', marginBottom: '8px' }}>📎</div>

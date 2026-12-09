@@ -231,7 +231,7 @@ export default function Assignments() {
               <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: '12px' }}>
                 <div>
                   <label style={lbl}>Due date (optional)</label>
-                  <input style={inp} type="date" value={form.due_date} onChange={e => setForm({ ...form, due_date: e.target.value })} />
+                  <input style={inp} type="date" min={new Date().toISOString().split('T')[0]} max="2100-12-31" value={form.due_date} onChange={e => setForm({ ...form, due_date: e.target.value })} />
                 </div>
                 <div>
                   <label style={lbl}>Max score</label>

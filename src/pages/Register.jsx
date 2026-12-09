@@ -371,7 +371,7 @@ export default function Register() {
 
             <div>
               <label style={lbl}>Date of birth *</label>
-              <input type="date" style={inp} value={dob} max={new Date().toISOString().split('T')[0]} onChange={e => setDob(e.target.value)} required />
+              <input type="date" style={inp} value={dob} min="1900-01-01" max={new Date().toISOString().split('T')[0]} onChange={e => setDob(e.target.value)} required />
             </div>
 
             <div>

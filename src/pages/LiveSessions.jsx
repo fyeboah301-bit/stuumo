@@ -363,7 +363,7 @@ export default function LiveSessions() {
               </div>
               <div>
                 <label style={lbl}>Date</label>
-                <input style={inp} type="date" value={form.session_date} onChange={e => setForm({ ...form, session_date: e.target.value })} required />
+                <input style={inp} type="date" min={new Date().toISOString().split('T')[0]} max="2100-12-31" value={form.session_date} onChange={e => setForm({ ...form, session_date: e.target.value })} required />
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: '14px' }}>
                 <div>
