@@ -134,7 +134,7 @@ function SearchableDropdown({ options, value, onChange, placeholder = 'Select...
 
 // ── PhoneInput ────────────────────────────────────────────────────────────────
 
-function PhoneInput({ dialCode, onDialChange, number, onNumberChange }) {
+function PhoneInput({ dialCode, onDialChange, number, onNumberChange, locked }) {
   const [open, setOpen] = useState(false)
   const [search, setSearch] = useState('')
   const ref = useRef(null)
@@ -156,13 +156,13 @@ function PhoneInput({ dialCode, onDialChange, number, onNumberChange }) {
   return (
     <div style={{ display: 'flex', gap: '8px' }}>
       <div ref={ref} style={{ position: 'relative', flexShrink: 0 }}>
-        <div onClick={() => { setOpen(o => !o); setSearch('') }}
-          style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '12px 10px', border: `1.5px solid ${open ? '#0B0B0B' : '#E2E8F0'}`, borderRadius: '10px', background: '#fff', cursor: 'pointer', userSelect: 'none', minWidth: '90px' }}>
+        <div onClick={() => { if (locked) return; setOpen(o => !o); setSearch('') }}
+          style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '12px 10px', border: `1.5px solid ${open ? '#0B0B0B' : '#E2E8F0'}`, borderRadius: '10px', background: locked ? '#F5F5F5' : '#fff', cursor: locked ? 'default' : 'pointer', userSelect: 'none', minWidth: '90px' }}>
           <span style={{ fontSize: '18px' }}>{sel.flag}</span>
           <span style={{ fontSize: '14px', fontWeight: '600', color: '#0B0B0B' }}>{dialCode}</span>
-          <span style={{ fontSize: '10px', color: '#9CA3AF' }}>{open ? '▲' : '▼'}</span>
+          {!locked && <span style={{ fontSize: '10px', color: '#9CA3AF' }}>{open ? '▲' : '▼'}</span>}
         </div>
-        {open && (
+        {open && !locked && (
           <div style={{ position: 'absolute', top: 'calc(100% + 4px)', left: 0, zIndex: 200, background: '#fff', border: '1.5px solid #E2E8F0', borderRadius: '10px', boxShadow: '0 8px 32px rgba(0,0,0,0.12)', width: '240px', overflow: 'hidden', display: 'flex', flexDirection: 'column', maxHeight: '260px' }}>
             <div style={{ padding: '8px', borderBottom: '1px solid #F5F5F5' }}>
               <input autoFocus value={search} onChange={e => setSearch(e.target.value)} onClick={e => e.stopPropagation()} placeholder="Search country..."
@@ -192,6 +192,15 @@ function PhoneInput({ dialCode, onDialChange, number, onNumberChange }) {
 
 // ── Register ──────────────────────────────────────────────────────────────────
 
+// Validate a Ghana mobile number. Accepts local (0XX XXX XXXX) or NSN (9 digits).
+// Returns the normalized 9-digit national number, or null if invalid.
+function validateGhanaPhone(raw) {
+  let n = (raw || '').replace(/\D/g, '')
+  if (n.startsWith('233')) n = n.slice(3)
+  if (n.length === 10 && n.startsWith('0')) n = n.slice(1)
+  return /^[25]\d{8}$/.test(n) ? n : null
+}
+
 export default function Register() {
   usePageMeta({ title: 'Create Account — Stuumo', description: 'Join Stuumo as a learner, parent, or teacher' })
   const navigate = useNavigate()
@@ -207,6 +216,7 @@ export default function Register() {
   const [form, setForm]   = useState({ first_name: '', last_name: '', email: '', country: 'Ghana', city: '', password: '', confirm: '' })
   const [dialCode, setDialCode] = useState('+233')
   const [phone, setPhone] = useState('')
+  const [dob, setDob] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError]   = useState('')
 
@@ -224,6 +234,13 @@ export default function Register() {
     setError('')
     const full_name = `${form.first_name.trim()} ${form.last_name.trim()}`.trim()
     if (!form.first_name.trim() || !form.last_name.trim()) return setError('Please enter your first and last name')
+    const gPhone = validateGhanaPhone(phone)
+    if (!gPhone) return setError('Please enter a valid Ghana phone number, e.g. 024 123 4567.')
+    if (!dob) return setError('Please enter your date of birth.')
+    {
+      const d = new Date(dob), t = new Date(); t.setHours(0, 0, 0, 0)
+      if (isNaN(d.getTime()) || d.getFullYear() < 1900 || d > t) return setError('Please enter a valid date of birth (a real date, not in the future).')
+    }
     const isTeacher = role === 'teacher'
     if (!isTeacher) {
       if (form.password !== form.confirm) return setError('Passwords do not match')
@@ -246,11 +263,13 @@ export default function Register() {
       const referral_code = 'TM' + Math.random().toString(36).substring(2, 8).toUpperCase()
       const { error: pErr } = await supabase.from('profiles').upsert({
         id: uid, email: form.email.trim(), full_name,
-        phone: phone ? `${dialCode}${phone}` : '',
+        phone: `+233${gPhone}`,
         city: form.city, country: form.country,
         role, referral_code, status: 'active',
       })
       if (pErr) throw pErr
+      // Persists once profiles.date_of_birth exists (run the migration); harmless if not yet added.
+      await supabase.from('profiles').update({ date_of_birth: dob }).eq('id', uid)
       if (isTeacher) {
         await supabase.from('teachers').upsert({ id: uid, application_status: 'draft', is_verified: false, hourly_rate: 0 })
         navigate('/apply')
@@ -351,23 +370,24 @@ export default function Register() {
             </div>
 
             <div>
-              <label style={lbl}>Phone number</label>
+              <label style={lbl}>Date of birth *</label>
+              <input type="date" style={inp} value={dob} max={new Date().toISOString().split('T')[0]} onChange={e => setDob(e.target.value)} required />
+            </div>
+
+            <div>
+              <label style={lbl}>Phone number *</label>
               <PhoneInput
                 dialCode={dialCode}
                 onDialChange={setDialCode}
                 number={phone}
                 onNumberChange={setPhone}
+                locked
               />
             </div>
 
             <div>
               <label style={lbl}>Country *</label>
-              <SearchableDropdown
-                options={COUNTRIES}
-                value={form.country}
-                onChange={handleCountryChange}
-                placeholder="Select your country"
-              />
+              <div style={{ ...inp, display: 'flex', alignItems: 'center', gap: '8px', color: '#0B0B0B', fontWeight: '600', background: '#F5F5F5' }}>🇬🇭 Ghana</div>
             </div>
 
             <div>

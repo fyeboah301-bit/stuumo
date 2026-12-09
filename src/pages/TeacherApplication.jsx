@@ -419,7 +419,7 @@ const STEPS = [
 ]
 
 const LANGUAGES = ['English','Twi','Ga','Ewe','Hausa','French','Fante','Dagbani','Yoruba','Igbo','Kiswahili','Afrikaans','German','Spanish','Arabic','Other']
-const DOC_TYPES  = ["Ghana Card"]
+const DOC_TYPES  = ["Ghana Card", "Passport"]
 
 const inp = { width: '100%', padding: '12px 16px', border: '1.5px solid #E2E8F0', borderRadius: '10px', fontSize: '15px', color: '#0B0B0B', background: '#fff', outline: 'none', fontFamily: 'inherit', boxSizing: 'border-box' }
 const lbl = { fontSize: '13px', fontWeight: '600', color: '#0B0B0B', display: 'block', marginBottom: '6px' }
@@ -551,8 +551,8 @@ export default function TeacherApplication() {
 
   const uploadDoc = async (file) => {
     if (!file) return
-    if (!cardNumber) { setUploadMsg('Please enter the Ghana Card number first') ; return }
-    if (!cardExpiry) { setUploadMsg('Please enter the Ghana Card expiry date first') ; return }
+    if (!cardNumber) { setUploadMsg(`Please enter the ${docType} number first`) ; return }
+    if (!cardExpiry) { setUploadMsg(`Please enter the ${docType} expiry date first`) ; return }
     setUploading(true); setUploadMsg('')
     try {
       const ext  = file.name.split('.').pop()
@@ -565,7 +565,7 @@ export default function TeacherApplication() {
         teacher_id: user.id, document_type: docType, file_url: urlData.publicUrl, status: 'pending', expiry_date: cardExpiry || null, document_number: cardNumber || null
       }).select().single()
       setUploadedDoc(doc); setDocFile(null)
-      setUploadMsg('✅ Ghana Card uploaded')
+      setUploadMsg(`✅ ${docType} uploaded`)
     } catch (err) { setUploadMsg('Upload failed: ' + err.message) }
     finally { setUploading(false) }
   }
@@ -632,7 +632,7 @@ export default function TeacherApplication() {
 
   const submitApplication = async () => {
     if (!avatarUrl) return setError('Please add a profile photo before submitting')
-    if (!uploadedDoc) return setError('Please upload your Ghana Card before submitting')
+    if (!uploadedDoc) return setError('Please upload your national ID before submitting')
     if (!uploadedCerts.some(c => c.certificate_type === 'academic')) return setError(`Please upload ${educationLevel ? EDU_CERT[educationLevel] : 'your education certificate'} (type: Academic degree) for your selected level`)
     if (!payoutValid) return setError('Please complete your payout details so we can pay you')
     setSaving(true); setError('')
@@ -928,7 +928,7 @@ export default function TeacherApplication() {
           {/* ── STEP 3 ── */}
           {step === 3 && (
             <div>
-              <StepHeader icon="🪪" title="Verify your identity" sub="Add your profile photo, upload your Ghana Card, and any teaching certificates" />
+              <StepHeader icon="🪪" title="Verify your identity" sub="Add your profile photo, upload your national ID, and any teaching certificates" />
 
               {uploadMsg && (
                 <div style={{ background: uploadMsg.startsWith('✅') ? '#F5F5F5' : '#F5F5F5', color: uploadMsg.startsWith('✅') ? '#0B0B0B' : '#DC2626', padding: '10px 14px', borderRadius: '8px', fontSize: '13px', marginBottom: '1rem', display: 'flex', justifyContent: 'space-between', border: `1px solid ${uploadMsg.startsWith('✅') ? '#E2E8F0' : '#E2E8F0'}` }}>
@@ -984,15 +984,17 @@ export default function TeacherApplication() {
                       <div style={{ background: '#FEF2F2', border: '1px solid #FECACA', borderRadius: '8px', padding: '10px 12px', marginBottom: '10px', fontSize: '13px', color: '#991B1B', fontWeight: '600' }}>⚠️ Your previous document was declined. Please upload a corrected one.</div>
                     )}
                     <div style={{ marginBottom: '10px' }}>
-                      <label style={lbl}>Document type</label>
-                      <div style={{ ...inp, display: 'flex', alignItems: 'center', color: '#0B0B0B', fontWeight: '600' }}>Ghana Card</div>
+                      <label style={lbl}>National ID type</label>
+                      <select style={inp} value={docType} onChange={e => { setDocType(e.target.value); setCardNumber(''); setCardExpiry('') }}>
+                        {DOC_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
+                      </select>
                     </div>
                     <div style={{ marginBottom: '10px' }}>
-                      <label style={lbl}>Ghana Card number</label>
-                      <input style={inp} placeholder="GHA-XXXXXXXXX-X" value={cardNumber} onChange={e => setCardNumber(e.target.value)} />
+                      <label style={lbl}>{docType} number</label>
+                      <input style={inp} placeholder={docType === 'Passport' ? 'e.g. G1234567' : 'GHA-XXXXXXXXX-X'} value={cardNumber} onChange={e => setCardNumber(e.target.value)} />
                     </div>
                     <div style={{ marginBottom: '10px' }}>
-                      <label style={lbl}>Ghana Card expiry date</label>
+                      <label style={lbl}>{docType} expiry date</label>
                       <input type="date" style={inp} value={cardExpiry} onChange={e => setCardExpiry(e.target.value)} />
                     </div>
                     <div style={{ border: '2px dashed #E2E8F0', borderRadius: '8px', padding: '16px', background: '#fff', textAlign: 'center', marginBottom: '10px' }}>
@@ -1055,7 +1057,7 @@ export default function TeacherApplication() {
                 </div>
               </div>
 
-              <NavButtons onBack={() => { setError(''); setStep(2) }} onNext={async () => { setError(''); setUploadMsg(''); try { await supabase.from('teachers').update({ application_stage: 'step_4' }).eq('id', user.id) } catch (e) {} setStep(4) }} nextLabel="Review application →" />
+              <NavButtons onBack={() => { setError(''); setStep(2) }} onNext={async () => { setError(''); setUploadMsg(''); if (!avatarUrl) { setUploadMsg('Please add your profile photo before continuing'); return } if (!uploadedDoc) { setUploadMsg('Please upload your national ID before continuing'); return } try { await supabase.from('teachers').update({ application_stage: 'step_4' }).eq('id', user.id) } catch (e) {} setStep(4) }} nextLabel="Review application →" />
             </div>
           )}
 
@@ -1140,7 +1142,7 @@ export default function TeacherApplication() {
 
               {(!uploadedDoc || !avatarUrl) && (
                 <div style={{ background: '#F5F5F5', borderRadius: '10px', padding: '12px 14px', border: '1px solid #0B0B0B', fontSize: '13px', color: '#0B0B0B', marginBottom: '1rem' }}>
-                  ⚠️ Please add your profile photo and upload your Ghana Card before submitting.
+                  ⚠️ Please add your profile photo and upload your national ID before submitting.
                 </div>
               )}
 
