@@ -611,7 +611,8 @@ export default function TeacherApplication() {
   const uploadCert = async (file, type, name) => {
     if (!name.trim()) return setUploadMsg('Enter a name first, then choose a file')
     if (!file) return
-    if (type === 'academic' && uploadedCerts.some(c => c.certificate_type === 'academic')) return setUploadMsg('Only one academic certificate is allowed — remove the current one to replace it.')
+    if (type === 'academic' && uploadedCerts.some(c => c.certificate_type === 'academic')) return setUploadMsg('Only one academic certificate is allowed — use Replace to change it.')
+    if (type === 'teaching' && uploadedCerts.some(c => c.certificate_type === 'teaching')) return setUploadMsg('Only one teaching licence is allowed — use Replace to change it.')
     setUploading(true); setUploadMsg('')
     try {
       const ext  = file.name.split('.').pop()
@@ -628,6 +629,38 @@ export default function TeacherApplication() {
       if (type === 'academic') setAcadName(''); else setTeachName('')
       setUploadMsg('✅ ' + (type === 'academic' ? 'Academic certificate' : 'Teaching licence') + ' uploaded')
     } catch (err) { setUploadMsg('Upload failed: ' + err.message) }
+    finally { setUploading(false) }
+  }
+
+  const replaceDoc = async (file) => {
+    if (!file || !uploadedDoc) return
+    setUploading(true); setUploadMsg('')
+    try {
+      const ext = file.name.split('.').pop()
+      const path = `${user.id}/${Date.now()}.${ext}`
+      const { error } = await supabase.storage.from('documents').upload(path, file)
+      if (error) throw error
+      const { data: urlData } = supabase.storage.from('documents').getPublicUrl(path)
+      await supabase.from('teacher_documents').update({ file_url: urlData.publicUrl, status: 'pending' }).eq('id', uploadedDoc.id)
+      setUploadedDoc(prev => ({ ...prev, file_url: urlData.publicUrl, status: 'pending' }))
+      setUploadMsg(`✅ ${uploadedDoc.document_type} replaced`)
+    } catch (err) { setUploadMsg('Replace failed: ' + err.message) }
+    finally { setUploading(false) }
+  }
+
+  const replaceCert = async (cert, file) => {
+    if (!file) return
+    setUploading(true); setUploadMsg('')
+    try {
+      const ext = file.name.split('.').pop()
+      const path = `${user.id}/${Date.now()}.${ext}`
+      const { error } = await supabase.storage.from('certificates').upload(path, file)
+      if (error) throw error
+      const { data: urlData } = supabase.storage.from('certificates').getPublicUrl(path)
+      await supabase.from('certificates').update({ file_url: urlData.publicUrl, status: 'pending' }).eq('id', cert.id)
+      setUploadedCerts(prev => prev.map(c => c.id === cert.id ? { ...c, file_url: urlData.publicUrl, status: 'pending' } : c))
+      setUploadMsg('✅ ' + (cert.certificate_type === 'academic' ? 'Academic certificate' : 'Teaching licence') + ' replaced')
+    } catch (err) { setUploadMsg('Replace failed: ' + err.message) }
     finally { setUploading(false) }
   }
 
@@ -957,11 +990,10 @@ export default function TeacherApplication() {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '12px 16px', background: '#F5F5F5', borderRadius: '10px', border: '1.5px solid #E2E8F0' }}>
                     <img src={avatarUrl} alt="" style={{ width: '56px', height: '56px', borderRadius: '50%', objectFit: 'cover', border: '2px solid #6D28D9' }} />
                     <div style={{ flex: 1, fontSize: '14px', fontWeight: '600', color: '#0B0B0B' }}>Photo added</div>
-                    <label style={{ fontSize: '12px', color: '#6B7280', cursor: 'pointer', fontWeight: '600' }}>
-                      Change
-                      <input type="file" accept=".jpg,.jpeg,.png" onChange={e => uploadAvatar(e.target.files[0])} style={{ display: 'none' }} />
+                    <label style={{ fontSize: '12px', color: '#6D28D9', cursor: 'pointer', fontWeight: '700' }}>
+                      Replace
+                      <input type="file" accept=".jpg,.jpeg,.png" onChange={e => { const f = e.target.files[0]; e.target.value = ''; uploadAvatar(f) }} style={{ display: 'none' }} />
                     </label>
-                    <button onClick={removeAvatar} style={{ fontSize: '12px', color: '#DC2626', background: 'none', border: 'none', cursor: 'pointer' }}>Remove</button>
                   </div>
                 ) : (
                   <div style={{ border: '2px dashed #E2E8F0', borderRadius: '12px', padding: '1.25rem', background: '#F5F5F5', textAlign: 'center' }}>
@@ -986,7 +1018,7 @@ export default function TeacherApplication() {
                       <div style={{ fontSize: '14px', fontWeight: '600', color: '#0B0B0B' }}>{uploadedDoc.document_type}</div>
                       <div style={{ fontSize: '12px', color: '#0B0B0B' }}>Uploaded · Pending review</div>
                     </div>
-                    <button onClick={removeDoc} style={{ fontSize: '12px', color: '#DC2626', background: 'none', border: 'none', cursor: 'pointer' }}>Remove</button>
+                    <label style={{ fontSize: '12px', color: '#6D28D9', cursor: 'pointer', fontWeight: '700' }}>Replace<input type="file" accept=".pdf,.jpg,.jpeg,.png" style={{ display: 'none' }} onChange={e => { const f = e.target.files[0]; e.target.value = ''; replaceDoc(f) }} /></label>
                   </div>
                 ) : (
                   <div style={{ border: '1.5px solid #E2E8F0', borderRadius: '12px', padding: '1.25rem', background: '#F5F5F5' }}>
@@ -1033,7 +1065,7 @@ export default function TeacherApplication() {
                           <div style={{ fontSize: '14px', fontWeight: '600', color: '#0B0B0B' }}>{c.certificate_name}</div>
                           <div style={{ fontSize: '12px', color: '#0B0B0B' }}>Uploaded · Pending review</div>
                         </div>
-                        <button onClick={() => removeCert(c)} style={{ fontSize: '12px', color: '#DC2626', background: 'none', border: 'none', cursor: 'pointer' }}>Remove</button>
+                        <label style={{ fontSize: '12px', color: '#6D28D9', cursor: 'pointer', fontWeight: '700' }}>Replace<input type="file" accept=".pdf,.jpg,.jpeg,.png" style={{ display: 'none' }} onChange={e => { const f = e.target.files[0]; e.target.value = ''; replaceCert(c, f) }} /></label>
                       </div>
                     ))}
                   </div>
@@ -1046,7 +1078,7 @@ export default function TeacherApplication() {
                   </div>
                   {educationLevel && <p style={{ fontSize: '12.5px', color: '#5B21B6', margin: '0 0 10px', fontWeight: '600' }}>For <strong>{educationLevel}</strong>, upload {EDU_CERT[educationLevel]}. Your category is confirmed once an admin approves it.</p>}
                   {uploadedCerts.some(c => c.certificate_type === 'academic') ? (
-                    <div style={{ fontSize: '13px', color: '#166534', fontWeight: '600', background: '#DCFCE7', border: '1px solid #BBF7D0', borderRadius: '8px', padding: '10px 12px' }}>✓ Academic certificate added. Only one is allowed — remove it above to replace.</div>
+                    <div style={{ fontSize: '13px', color: '#166534', fontWeight: '600', background: '#DCFCE7', border: '1px solid #BBF7D0', borderRadius: '8px', padding: '10px 12px' }}>✓ Academic certificate added. Only one is allowed — use Replace above to change it.</div>
                   ) : (
                     <>
                       <label style={lbl}>Certificate name</label>
@@ -1064,11 +1096,17 @@ export default function TeacherApplication() {
                     <h4 style={{ fontSize: '14px', fontWeight: '700', margin: 0, color: '#0B0B0B' }}>Teaching licence</h4>
                     <span style={{ fontSize: '11px', background: '#fff', color: '#6B7280', padding: '2px 8px', borderRadius: '20px', fontWeight: '700', border: '1px solid #E2E8F0' }}>Optional</span>
                   </div>
-                  <label style={lbl}>Licence name</label>
-                  <input style={inp} placeholder="e.g. NTC Teaching Licence" value={teachName} onChange={e => setTeachName(e.target.value)} />
-                  <div style={{ border: '2px dashed #E2E8F0', borderRadius: '8px', padding: '14px', background: '#fff', textAlign: 'center', marginTop: '10px' }}>
-                    <input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={e => uploadCert(e.target.files[0], 'teaching', teachName)} style={{ fontSize: '13px', cursor: 'pointer' }} />
-                  </div>
+                  {uploadedCerts.some(c => c.certificate_type === 'teaching') ? (
+                    <div style={{ fontSize: '13px', color: '#166534', fontWeight: '600', background: '#DCFCE7', border: '1px solid #BBF7D0', borderRadius: '8px', padding: '10px 12px' }}>✓ Teaching licence added. Only one is allowed — use Replace above to change it.</div>
+                  ) : (
+                    <>
+                      <label style={lbl}>Licence name</label>
+                      <input style={inp} placeholder="e.g. NTC Teaching Licence" value={teachName} onChange={e => setTeachName(e.target.value)} />
+                      <div style={{ border: '2px dashed #E2E8F0', borderRadius: '8px', padding: '14px', background: '#fff', textAlign: 'center', marginTop: '10px' }}>
+                        <input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={e => uploadCert(e.target.files[0], 'teaching', teachName)} style={{ fontSize: '13px', cursor: 'pointer' }} />
+                      </div>
+                    </>
+                  )}
                 </div>
                 {uploading && <div style={{ fontSize: '13px', color: '#6B7280', textAlign: 'center', marginTop: '8px' }}>⏳ Uploading...</div>}
               </div>
