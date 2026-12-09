@@ -465,8 +465,8 @@ export default function TeacherApplication() {
   const [cardExpiry, setCardExpiry]     = useState('')
   const [cardNumber, setCardNumber]     = useState('')
   const [certFile, setCertFile]     = useState(null)
-  const [certName, setCertName]     = useState('')
-  const [certType, setCertType]     = useState('academic')
+  const [acadName, setAcadName]     = useState('')
+  const [teachName, setTeachName]   = useState('')
   const [uploadedCerts, setUploadedCerts] = useState([])
   const [uploading, setUploading]   = useState(false)
   const [payoutMethod, setPayoutMethod]   = useState('bank')
@@ -608,8 +608,8 @@ export default function TeacherApplication() {
     setAvatarUrl(null)
   }
 
-  const uploadCert = async (file) => {
-    if (!certName.trim()) return setUploadMsg('Enter a certificate name first, then choose a file')
+  const uploadCert = async (file, type, name) => {
+    if (!name.trim()) return setUploadMsg('Enter a name first, then choose a file')
     if (!file) return
     setUploading(true); setUploadMsg('')
     try {
@@ -619,12 +619,13 @@ export default function TeacherApplication() {
       if (error) throw error
       const { data: urlData } = supabase.storage.from('certificates').getPublicUrl(path)
       const { data: cert } = await supabase.from('certificates').insert({
-        teacher_id: user.id, certificate_name: certName.trim(), file_url: urlData.publicUrl,
-        status: 'pending', certificate_type: certType,
-        education_level: certType === 'academic' ? (educationLevel || null) : null
+        teacher_id: user.id, certificate_name: name.trim(), file_url: urlData.publicUrl,
+        status: 'pending', certificate_type: type,
+        education_level: type === 'academic' ? (educationLevel || null) : null
       }).select().single()
-      setUploadedCerts(prev => [...prev, cert]); setCertFile(null); setCertName('')
-      setUploadMsg('✅ Certificate uploaded')
+      setUploadedCerts(prev => [...prev, cert])
+      if (type === 'academic') setAcadName(''); else setTeachName('')
+      setUploadMsg('✅ ' + (type === 'academic' ? 'Academic certificate' : 'Teaching licence') + ' uploaded')
     } catch (err) { setUploadMsg('Upload failed: ' + err.message) }
     finally { setUploading(false) }
   }
@@ -1019,8 +1020,8 @@ export default function TeacherApplication() {
               {/* Certificates */}
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-                  <h3 style={{ fontSize: '15px', fontWeight: '700', color: '#0B0B0B', margin: 0 }}>Teaching Certificates</h3>
-                  <span style={{ fontSize: '11px', background: '#F5F5F5', color: '#0B0B0B', padding: '2px 8px', borderRadius: '20px', fontWeight: '700' }}>Recommended</span>
+                  <h3 style={{ fontSize: '15px', fontWeight: '700', color: '#0B0B0B', margin: 0 }}>Certificates</h3>
+                  <span style={{ fontSize: '11px', background: '#FEE2E2', color: '#991B1B', padding: '2px 8px', borderRadius: '20px', fontWeight: '700' }}>Academic required</span>
                 </div>
                 {uploadedCerts.length > 0 && (
                   <div style={{ marginBottom: '12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -1036,33 +1037,33 @@ export default function TeacherApplication() {
                     ))}
                   </div>
                 )}
-                <div style={{ border: '1.5px solid #E2E8F0', borderRadius: '12px', padding: '1.25rem', background: '#F5F5F5' }}>
-                  {educationLevel && (
-                    <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', background: '#EDE9FE', border: '1px solid #DDD6FE', borderRadius: '10px', padding: '10px 12px', marginBottom: '12px' }}>
-                      <span style={{ fontSize: '15px' }}>🎓</span>
-                      <p style={{ fontSize: '12.5px', color: '#5B21B6', margin: 0, lineHeight: 1.5, fontWeight: '600' }}>For <strong>{educationLevel}</strong>, upload {EDU_CERT[educationLevel]} and set the type to <strong>Academic certificate</strong>. Your category is confirmed once an admin approves it.</p>
-                    </div>
-                  )}
-                  <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: '10px', marginBottom: '10px' }}>
-                    <div>
-                      <label style={lbl}>Type</label>
-                      <select style={inp} value={certType} onChange={e => setCertType(e.target.value)}>
-                        <option value="academic">Academic certificate</option>
-                        <option value="teaching">Teaching licence</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label style={lbl}>Certificate name</label>
-                      <input style={inp} placeholder={certType === 'academic' ? (EDU_EXAMPLE[educationLevel] || 'e.g. BSc. Mathematics') : 'e.g. NTC Teaching Licence'} value={certName} onChange={e => setCertName(e.target.value)} />
-                    </div>
+                <div style={{ border: '1.5px solid #FECACA', borderRadius: '12px', padding: '1.25rem', background: '#FFF7F7', marginBottom: '12px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
+                    <span style={{ fontSize: '18px' }}>🎓</span>
+                    <h4 style={{ fontSize: '14px', fontWeight: '700', margin: 0, color: '#0B0B0B' }}>Academic certificate</h4>
+                    <span style={{ fontSize: '11px', background: '#FEE2E2', color: '#991B1B', padding: '2px 8px', borderRadius: '20px', fontWeight: '700' }}>Required</span>
                   </div>
-                  <div style={{ border: '2px dashed #E2E8F0', borderRadius: '8px', padding: '14px', background: '#fff', textAlign: 'center', marginBottom: '10px' }}>
-                    <input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={e => uploadCert(e.target.files[0])} style={{ fontSize: '13px', cursor: 'pointer' }} />
-                    {certFile && <div style={{ fontSize: '13px', color: '#0B0B0B', fontWeight: '600', marginTop: '6px' }}>📎 {certFile.name}</div>}
+                  {educationLevel && <p style={{ fontSize: '12.5px', color: '#5B21B6', margin: '0 0 10px', fontWeight: '600' }}>For <strong>{educationLevel}</strong>, upload {EDU_CERT[educationLevel]}. Your category is confirmed once an admin approves it.</p>}
+                  <label style={lbl}>Certificate name</label>
+                  <input style={inp} placeholder={EDU_EXAMPLE[educationLevel] || 'e.g. BSc. Mathematics'} value={acadName} onChange={e => setAcadName(e.target.value)} />
+                  <div style={{ border: '2px dashed #FECACA', borderRadius: '8px', padding: '14px', background: '#fff', textAlign: 'center', marginTop: '10px' }}>
+                    <input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={e => uploadCert(e.target.files[0], 'academic', acadName)} style={{ fontSize: '13px', cursor: 'pointer' }} />
                   </div>
-                  {uploading && <div style={{ fontSize: '13px', color: '#6B7280', textAlign: 'center' }}>⏳ Uploading...</div>}
-                  <p style={{ fontSize: '12px', color: '#9CA3AF', textAlign: 'center', marginTop: '8px', marginBottom: 0 }}>You can add multiple certificates</p>
                 </div>
+
+                <div style={{ border: '1.5px solid #E2E8F0', borderRadius: '12px', padding: '1.25rem', background: '#F5F5F5' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
+                    <span style={{ fontSize: '18px' }}>📋</span>
+                    <h4 style={{ fontSize: '14px', fontWeight: '700', margin: 0, color: '#0B0B0B' }}>Teaching licence</h4>
+                    <span style={{ fontSize: '11px', background: '#fff', color: '#6B7280', padding: '2px 8px', borderRadius: '20px', fontWeight: '700', border: '1px solid #E2E8F0' }}>Optional</span>
+                  </div>
+                  <label style={lbl}>Licence name</label>
+                  <input style={inp} placeholder="e.g. NTC Teaching Licence" value={teachName} onChange={e => setTeachName(e.target.value)} />
+                  <div style={{ border: '2px dashed #E2E8F0', borderRadius: '8px', padding: '14px', background: '#fff', textAlign: 'center', marginTop: '10px' }}>
+                    <input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={e => uploadCert(e.target.files[0], 'teaching', teachName)} style={{ fontSize: '13px', cursor: 'pointer' }} />
+                  </div>
+                </div>
+                {uploading && <div style={{ fontSize: '13px', color: '#6B7280', textAlign: 'center', marginTop: '8px' }}>⏳ Uploading...</div>}
               </div>
 
               <NavButtons onBack={() => { setError(''); setStep(2) }} onNext={async () => { setError(''); setUploadMsg(''); if (!avatarUrl) { setUploadMsg('Please add your profile photo before continuing'); return } if (!uploadedDoc) { setUploadMsg('Please upload your national ID before continuing'); return } if (!uploadedCerts.some(c => c.certificate_type === 'academic')) { setUploadMsg('An academic certificate is required before continuing'); return } try { await supabase.from('teachers').update({ application_stage: 'step_4' }).eq('id', user.id) } catch (e) {} setStep(4) }} nextLabel="Review application →" />
