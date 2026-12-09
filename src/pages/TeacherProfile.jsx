@@ -165,8 +165,6 @@ export default function TeacherProfile() {
       {user ? <NavBar /> : <PublicNav />}
 
       <div style={{ background: GRADIENT_HERO, position: 'relative', overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', top: '-60px', right: '-60px', width: '240px', height: '240px', borderRadius: '50%', border: '1px solid rgba(0,0,0,0.06)', pointerEvents: 'none' }} />
-        <div style={{ position: 'absolute', bottom: '-40px', left: '-40px', width: '180px', height: '180px', borderRadius: '50%', border: '1px solid rgba(0,0,0,0.06)', pointerEvents: 'none' }} />
 
         <div style={{ maxWidth: '900px', margin: '0 auto', padding: isMobile ? '2rem 1.25rem' : '2.5rem 2rem', position: 'relative', zIndex: 1 }}>
           <Link to="/teachers" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: 'rgba(0,0,0,0.7)', textDecoration: 'none', marginBottom: '1.5rem', fontWeight: '500', transition: TRANSITION }}>

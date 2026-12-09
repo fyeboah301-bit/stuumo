@@ -60,8 +60,6 @@ export default function Login() {
   return (
     <div style={{ minHeight: '100vh', position: 'relative', overflow: 'hidden', display: 'flex', flexDirection: 'column', fontFamily: 'Tahoma, Geneva, sans-serif', background: GRADIENT_HERO }}>
 
-      <div style={{ position: 'absolute', top: '-80px', right: '-80px', width: '320px', height: '320px', borderRadius: '50%', border: '1px solid rgba(0,0,0,0.06)', zIndex: 1, pointerEvents: 'none' }} />
-      <div style={{ position: 'absolute', bottom: '-60px', left: '-60px', width: '240px', height: '240px', borderRadius: '50%', border: '1px solid rgba(0,0,0,0.06)', zIndex: 1, pointerEvents: 'none' }} />
 
       <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1.5rem', position: 'relative', zIndex: 2 }}>
         <div style={{ width: '100%', maxWidth: '400px' }}>
@@ -78,7 +76,6 @@ export default function Login() {
           <div style={{ background: '#fff', borderRadius: '24px', overflow: 'hidden', boxShadow: '0 24px 64px rgba(0,0,0,0.25)' }}>
 
             <div style={{ background: GRADIENT_HERO, padding: '1.5rem', position: 'relative', overflow: 'hidden' }}>
-              <div style={{ position: 'absolute', top: '-30px', right: '-30px', width: '100px', height: '100px', borderRadius: '50%', border: '1px solid rgba(0,0,0,0.1)', pointerEvents: 'none' }} />
               <div style={{ fontSize: '13px', color: 'rgba(0,0,0,0.65)', fontWeight: '500', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.07em' }}>
                 Signing in as
               </div>

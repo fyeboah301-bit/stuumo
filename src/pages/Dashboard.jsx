@@ -358,7 +358,6 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
     <div>
       {/* ── Attention hero ─────────────────────────────────────────── */}
       <div style={{ position: 'relative', overflow: 'hidden', background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '20px', padding: '1.75rem', marginBottom: '1.25rem', boxShadow: '0 12px 32px rgba(0,0,0,0.22)' }}>
-        <div style={{ position: 'absolute', top: '-60px', right: '-40px', width: '200px', height: '200px', borderRadius: '50%', background: 'rgba(0,0,0,0.06)' }} />
         <div style={{ position: 'relative' }}>
           <div style={{ fontSize: '11px', fontWeight: '800', letterSpacing: '0.08em', textTransform: 'uppercase', color: YELLOW, marginBottom: '10px' }}>{hero.eyebrow}</div>
           <h2 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '24px', fontWeight: '700', color: '#0B0B0B', margin: '0 0 8px', lineHeight: 1.2, letterSpacing: '-0.01em', maxWidth: '520px' }}>{hero.title}</h2>
@@ -413,7 +412,6 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
           { icon: '⭐', label: 'Average rating', value: stats.avgRating || '—', sub: `${stats.reviewCount} review${stats.reviewCount !== 1 ? 's' : ''}`, color: '#0B0B0B', bg: '#F5F5F5' },
         ].map(({ icon, label, value, sub, color, bg }) => (
           <div key={label} style={{ position: 'relative', overflow: 'hidden', background: '#fff', borderRadius: '18px', border: '1px solid #F5F5F5', padding: '1.4rem', boxShadow: '0 3px 14px rgba(0,0,0,0.06)' }}>
-            <div style={{ position: 'absolute', top: '-24px', right: '-24px', width: '80px', height: '80px', borderRadius: '50%', background: 'rgba(0,0,0,0.04)' }} />
             <div style={{ position: 'relative' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
                 <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', flexShrink: 0 }}>{icon}</div>
@@ -573,7 +571,6 @@ function LearnerOverview({ userId, profile }) {
           { icon: '🔔', label: 'Unread alerts', value: unreadCount, hero: false },
         ].map(({ icon, label, value, hero }) => (
           <div key={label} style={{ position: 'relative', overflow: 'hidden', borderRadius: '18px', padding: '1.4rem 1.25rem', border: hero ? 'none' : '1px solid #F5F5F5', background: hero ? '#FFFFFF' : '#fff', boxShadow: hero ? '0 10px 26px rgba(0,0,0,0.28)' : '0 3px 14px rgba(0,0,0,0.06)' }}>
-            <div style={{ position: 'absolute', top: '-24px', right: '-24px', width: '90px', height: '90px', borderRadius: '50%', background: hero ? 'rgba(109,40,217,0.18)' : 'rgba(0,0,0,0.05)' }} />
             <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '14px' }}>
               <div style={{ width: '50px', height: '50px', borderRadius: '14px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '24px', background: hero ? 'rgba(0,0,0,0.18)' : '#F5F5F5', boxShadow: hero ? 'none' : '0 6px 15px rgba(0,0,0,0.25)' }}>{icon}</div>
               <div>
