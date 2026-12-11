@@ -7,7 +7,7 @@ import { useLoginPrompt } from '../context/LoginPrompt'
 import PublicNav from '../components/PublicNav'
 import {
   BLUE, YELLOW, DARK_BLUE, LIGHT_BLUE, GREY_BG, GREY_LIGHT,
-  TEXT, TEXT_MUTED, GRADIENT_BLUE, GRADIENT_HERO,
+  TEXT, TEXT_MUTED, GRADIENT_BLUE, GRADIENT_YELLOW, GRADIENT_HERO,
   SHADOW_LG, SHADOW_XL, SHADOW_BLUE, SHADOW_YELLOW,
   TRANSITION, BORDER,
 } from '../styles/colors'
@@ -53,9 +53,9 @@ function SessionCountdown({ session }) {
 function Section({ title, icon, gradient, children }) {
   return (
     <div style={{ background: '#fff', borderRadius: '20px', border: BORDER, overflow: 'hidden', boxShadow: SHADOW_LG }}>
-      <div style={{ background: gradient || GRADIENT_BLUE, padding: '1rem 1.5rem', display: 'flex', alignItems: 'center', gap: '10px' }}>
+      <div style={{ background: gradient || GRADIENT_YELLOW, padding: '1rem 1.5rem', display: 'flex', alignItems: 'center', gap: '10px' }}>
         <span style={{ fontSize: '18px' }}>{icon}</span>
-        <h3 style={{ color: '#0B0B0B', fontSize: '15px', fontWeight: '700', margin: 0, letterSpacing: '-0.01em' }}>{title}</h3>
+        <h3 style={{ color: '#FFFFFF', fontSize: '15px', fontWeight: '700', margin: 0, letterSpacing: '-0.01em' }}>{title}</h3>
       </div>
       <div style={{ padding: '1.5rem' }}>{children}</div>
     </div>
@@ -264,7 +264,7 @@ export default function TeacherProfile() {
           )}
 
           {upcomingSessions.length > 0 && (
-            <Section title="Upcoming live sessions" icon="🎥" gradient="linear-gradient(135deg, #4B5563 0%, #6B7280 100%)">
+            <Section title="Upcoming live sessions" icon="🎥">
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {upcomingSessions.map(session => (
                   <div key={session.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 14px', background: GREY_BG, borderRadius: '12px', border: BORDER }}>
@@ -321,7 +321,7 @@ export default function TeacherProfile() {
           )}
 
           {visibleReviews.length > 0 && (
-            <Section title={`Reviews (${visibleReviews.length})`} icon="⭐" gradient="linear-gradient(135deg, #4B5563 0%, #6B7280 100%)">
+            <Section title={`Reviews (${visibleReviews.length})`} icon="⭐">
               <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center', marginBottom: '1.5rem', paddingBottom: '1.5rem', borderBottom: BORDER, flexWrap: 'wrap' }}>
                 <div style={{ textAlign: 'center', flexShrink: 0 }}>
                   <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '56px', fontWeight: '700', color: TEXT, lineHeight: 1, letterSpacing: '-0.03em' }}>{avgRating}</div>
@@ -379,7 +379,7 @@ export default function TeacherProfile() {
           )}
 
           {hasAvailability && (
-            <Section title="Weekly availability" icon="📅" gradient="linear-gradient(135deg, #4B5563 0%, #6B7280 100%)">
+            <Section title="Weekly availability" icon="📅">
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 {days.map(day => (
                   <div key={day} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 14px', background: slotsByDay[day].length > 0 ? LIGHT_BLUE : GREY_BG, borderRadius: '10px', border: `1px solid ${slotsByDay[day].length > 0 ? 'rgba(0,0,0,0.15)' : GREY_LIGHT}` }}>
@@ -416,7 +416,7 @@ export default function TeacherProfile() {
           )}
 
           {academicCerts.length > 0 && (
-            <Section title="Academic degrees" icon="🎓" gradient="linear-gradient(135deg, #4B5563 0%, #6B7280 100%)">
+            <Section title="Academic degrees" icon="🎓">
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 {academicCerts.map((cert, i) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 14px', background: GREY_BG, borderRadius: '12px', border: BORDER }}>
