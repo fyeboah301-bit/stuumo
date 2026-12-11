@@ -203,7 +203,7 @@ export default function Dashboard() {
               {activeSection === 'availability' && <AvailabilitySchedule userId={user.id} />}
               {activeSection === 'documents' && <TeacherDocuments userId={user.id} />}
               {activeSection === 'qualifications' && <Qualifications userId={user.id} />}
-              {activeSection === 'videos' && <PitchVideos userId={user.id} />}
+              {activeSection === 'videos' && <PitchVideos userId={user.id} profile={profile} />}
               {activeSection === 'earnings' && <TeacherEarnings userId={user.id} />}
               {activeSection === 'referrals' && <ReferCard userId={user.id} profile={profile} />}
               {activeSection === 'profile' && <ProfileEditor />}
@@ -699,7 +699,11 @@ function TeacherBioSection({ userId }) {
       })
   }, [])
 
+  const bioWords = bio.trim() ? bio.trim().split(/\s+/).length : 0
+  const BIO_MAX = 60
+
   const save = async () => {
+    if (bioWords > BIO_MAX) return setMessage(`Your bio is ${bioWords} words. Please shorten it to ${BIO_MAX} words or fewer.`)
     setSaving(true); setMessage('')
     try {
       const { error } = await supabase.from('teachers').update({ bio, years_experience: yearsExperience ? parseInt(yearsExperience) : null, languages: languages ? languages.split(',').map(l => l.trim()).filter(Boolean) : [], teaching_levels: teachingLevels, hourly_rate: rate ? parseFloat(rate) : 0 }).eq('id', userId)
@@ -715,7 +719,8 @@ function TeacherBioSection({ userId }) {
       <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
         <div>
           <label style={lbl}>Bio</label>
-          <textarea style={{ ...inp, height: '110px', resize: 'vertical' }} placeholder="Tell parents and learners about yourself..." value={bio} onChange={e => setBio(e.target.value)} />
+          <textarea style={{ ...inp, height: '110px', resize: 'vertical' }} placeholder="Tell parents and learners about yourself (max 60 words)..." value={bio} onChange={e => setBio(e.target.value)} />
+          <div style={{ fontSize: '12px', marginTop: '4px', color: bioWords > BIO_MAX ? '#DC2626' : TEXT_MUTED, fontWeight: bioWords > BIO_MAX ? '700' : '400' }}>{bioWords}/{BIO_MAX} words{bioWords > BIO_MAX ? ' — please shorten' : ''}</div>
         </div>
         <div>
           <label style={lbl}>Hourly rate (GH₵)</label>
@@ -746,7 +751,7 @@ function TeacherBioSection({ userId }) {
             })}
           </div>
         </div>
-        <button onClick={save} disabled={saving} style={btnPrimary}>{saving ? 'Saving...' : 'Save changes'}</button>
+        <button onClick={save} disabled={saving || bioWords > BIO_MAX} style={{ ...btnPrimary, ...(bioWords > BIO_MAX ? { opacity: 0.5, cursor: 'not-allowed' } : {}) }}>{saving ? 'Saving...' : 'Save changes'}</button>
       </div>
     </SectionCard>
   )
@@ -941,9 +946,10 @@ function Qualifications({ userId }) {
   )
 }
 
-function PitchVideos({ userId }) {
+function PitchVideos({ userId, profile }) {
+  const firstName = (profile?.full_name || '').trim().split(/\s+/)[0] || 'me'
+  const videoTitle = `Meet ${firstName}`
   const [videoFile, setVideoFile] = useState(null)
-  const [videoTitle, setVideoTitle] = useState('')
   const [uploading, setUploading] = useState(false)
   const [message, setMessage] = useState('')
   const [videos, setVideos] = useState([])
@@ -956,7 +962,7 @@ function PitchVideos({ userId }) {
   useEffect(() => { fetchVideos() }, [])
 
   const upload = async () => {
-    if (!videoFile || !videoTitle) return setMessage('Please select a video and enter a title.')
+    if (!videoFile) return setMessage('Please select a video to upload.')
     if (videos.length >= 1) return setMessage('You can only have one introductory video. Delete the current one to upload a new one.')
     setUploading(true); setMessage('')
     try {
@@ -965,7 +971,7 @@ function PitchVideos({ userId }) {
       if (error) throw error
       const { data: urlData } = supabase.storage.from('pitch-videos').getPublicUrl(fileName)
       await supabase.from('pitch_videos').insert({ teacher_id: userId, video_url: urlData.publicUrl, title: videoTitle, status: 'pending' })
-      setMessage('✅ Uploaded! Our team will review it shortly before it appears on your profile.'); setVideoFile(null); setVideoTitle(''); fetchVideos()
+      setMessage('✅ Uploaded! Our team will review it shortly before it appears on your profile.'); setVideoFile(null); fetchVideos()
     } catch (err) { setMessage('Error: ' + err.message) }
     finally { setUploading(false) }
   }
@@ -994,7 +1000,8 @@ function PitchVideos({ userId }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div>
             <label style={lbl}>Video title</label>
-            <input style={inp} placeholder="e.g. Hi, I'm a Mathematics teacher" value={videoTitle} onChange={e => setVideoTitle(e.target.value)} />
+            <div style={{ ...inp, display: 'flex', alignItems: 'center', background: GREY_BG, color: '#0B0B0B', fontWeight: '600' }}>{videoTitle}</div>
+            <div style={{ fontSize: '12px', color: TEXT_MUTED, marginTop: '4px' }}>The title is set automatically from your name.</div>
           </div>
           <div>
             <label style={lbl}>Upload video (MP4, MOV)</label>
