@@ -296,7 +296,7 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
       supabase.from('teachers').select('bio, is_verified').eq('id', userId).single(),
       supabase.from('teacher_availability').select('*', { count: 'exact', head: true }).eq('teacher_id', userId),
       supabase.from('teacher_documents').select('*', { count: 'exact', head: true }).eq('teacher_id', userId),
-      supabase.from('pitch_videos').select('*', { count: 'exact', head: true }).eq('teacher_id', userId),
+      supabase.from('pitch_videos').select('*', { count: 'exact', head: true }).eq('teacher_id', userId).is('deleted_at', null),
     ])
 
     const paid = (bookings || []).filter(b => b.payment_status === 'paid')
@@ -955,7 +955,7 @@ function PitchVideos({ userId, profile }) {
   const [videos, setVideos] = useState([])
 
   const fetchVideos = async () => {
-    const { data } = await supabase.from('pitch_videos').select('*').eq('teacher_id', userId)
+    const { data } = await supabase.from('pitch_videos').select('*').eq('teacher_id', userId).is('deleted_at', null)
     setVideos(data || [])
   }
 
@@ -963,7 +963,7 @@ function PitchVideos({ userId, profile }) {
 
   const upload = async () => {
     if (!videoFile) return setMessage('Please select a video to upload.')
-    if (videos.length >= 1) return setMessage('You can only have one introductory video. Delete the current one to upload a new one.')
+    if (videos.length >= 1) return setMessage('You already have an introductory video. Delete it first to upload a replacement.')
     setUploading(true); setMessage('')
     try {
       const fileName = `${userId}/${Date.now()}.${videoFile.name.split('.').pop()}`
@@ -977,15 +977,11 @@ function PitchVideos({ userId, profile }) {
   }
 
   const removeVideo = async (vid) => {
+    if (!window.confirm('Delete this introductory video? It will be removed from your profile. You can upload a new one, which an admin will review before it goes live.')) return
     try {
-      const marker = '/pitch-videos/'
-      const idx = vid.video_url.indexOf(marker)
-      if (idx !== -1) {
-        const path = vid.video_url.slice(idx + marker.length)
-        await supabase.storage.from('pitch-videos').remove([path])
-      }
-      await supabase.from('pitch_videos').delete().eq('id', vid.id)
-      setMessage('Introductory video removed.'); fetchVideos()
+      const { error } = await supabase.rpc('soft_delete_pitch_video', { p_id: vid.id })
+      if (error) throw error
+      setMessage('Video removed from your profile. You can upload a new one below.'); fetchVideos()
     } catch (err) { setMessage('Error: ' + err.message) }
   }
 

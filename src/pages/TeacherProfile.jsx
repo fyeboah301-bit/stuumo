@@ -81,7 +81,7 @@ export default function TeacherProfile() {
   const fetchTeacher = async () => {
     const { data } = await supabase
       .from('teachers')
-      .select(`*, profiles (full_name, city, country, avatar_url, created_at), certificates (certificate_name, status, certificate_type), pitch_videos (title, video_url, status), reviews (rating, comment, created_at, deleted_at, profiles:reviewer_id (full_name))`)
+      .select(`*, profiles (full_name, city, country, avatar_url, created_at), certificates (certificate_name, status, certificate_type), pitch_videos (title, video_url, status, deleted_at), reviews (rating, comment, created_at, deleted_at, profiles:reviewer_id (full_name))`)
       .eq('id', id).single()
     setTeacher(data)
 
@@ -131,7 +131,7 @@ export default function TeacherProfile() {
   const avgRating = visibleReviews.length > 0 ? (visibleReviews.reduce((sum, r) => sum + r.rating, 0) / visibleReviews.length).toFixed(1) : null
   const teachingCerts = (teacher.certificates || []).filter(c => c.status === 'approved' && c.certificate_type !== 'academic')
   const academicCerts = (teacher.certificates || []).filter(c => c.status === 'approved' && c.certificate_type === 'academic')
-  const approvedVideos = (teacher.pitch_videos || []).filter(v => v.status === 'approved')
+  const approvedVideos = (teacher.pitch_videos || []).filter(v => v.status === 'approved' && !v.deleted_at)
   const memberSince = teacher.profiles?.created_at ? new Date(teacher.profiles.created_at) : null
   const isNewTeacher = memberSince && (new Date() - memberSince) < 60 * 24 * 60 * 60 * 1000
   const isTopRated = avgRating && parseFloat(avgRating) >= 4.5 && visibleReviews.length >= 3
