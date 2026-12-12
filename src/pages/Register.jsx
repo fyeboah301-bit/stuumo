@@ -202,7 +202,7 @@ function validateGhanaPhone(raw) {
 }
 
 export default function Register() {
-  usePageMeta({ title: 'Create Account — Stuumo', description: 'Join Stuumo as a learner, parent, or teacher' })
+  usePageMeta('Create Account', 'Join Stuumo as a learner, parent, or teacher')
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const next = searchParams.get('next')

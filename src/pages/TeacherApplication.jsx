@@ -432,7 +432,7 @@ const inp = { width: '100%', padding: '12px 16px', border: '1.5px solid #E2E8F0'
 const lbl = { fontSize: '13px', fontWeight: '600', color: '#0B0B0B', display: 'block', marginBottom: '6px' }
 
 export default function TeacherApplication() {
-  usePageMeta({ title: 'Teacher Application — Stuumo', description: 'Complete your teaching profile and apply to teach on Stuumo' })
+  usePageMeta('Teacher Application', 'Complete your teaching profile and apply to teach on Stuumo')
   const navigate = useNavigate()
 
   const [user, setUser]         = useState(null)
