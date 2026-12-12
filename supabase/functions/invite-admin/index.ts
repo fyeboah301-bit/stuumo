@@ -40,7 +40,7 @@ serve(async (req) => {
   try {
     const SB_URL = Deno.env.get('SUPABASE_URL')!
     const SB_SERVICE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
-    const ADMIN_APP_URL = Deno.env.get('ADMIN_APP_URL') || 'https://stuumo-khaki.vercel.app'
+    const ADMIN_APP_URL = Deno.env.get('ADMIN_APP_URL') || 'https://stuumo-admin.vercel.app'
     const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY')
     const admin = createClient(SB_URL, SB_SERVICE)
 
