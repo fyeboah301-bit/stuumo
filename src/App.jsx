@@ -9,6 +9,7 @@ import NotFound from './pages/NotFound'
 import AppWelcome from './pages/AppWelcome'
 import BottomTabBar from './components/BottomTabBar'
 import { isNativeApp } from './lib/platform'
+import { Analytics } from '@vercel/analytics/react'
 
 // ─── LAZY LOADED PAGES ───────────────────────────────────────────
 const Home = lazy(() => import('./pages/Home'))
@@ -157,6 +158,7 @@ export default function App() {
         <LoginPromptProvider>
           <AppRoutes />
           <BottomTabBar />
+          {!isNativeApp() && <Analytics />}
         </LoginPromptProvider>
       </AuthProvider>
     </BrowserRouter>
