@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import Logo from '../components/Logo'
 import { supabase } from '../lib/supabase'
+import { capture } from '../lib/analytics'
 import { useNavigate, Link, useSearchParams } from 'react-router-dom'
 import usePageMeta from '../hooks/usePageMeta'
 import teacherImg from '../assets/images/teacher.png'
@@ -270,6 +271,7 @@ export default function Register() {
       if (pErr) throw pErr
       // Persists once profiles.date_of_birth exists (run the migration); harmless if not yet added.
       await supabase.from('profiles').update({ date_of_birth: dob }).eq('id', uid)
+      capture('signup_completed', { role })
       if (isTeacher) {
         await supabase.from('teachers').upsert({ id: uid, application_status: 'draft', is_verified: false, hourly_rate: 0 })
         navigate('/apply')

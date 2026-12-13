@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { supabase } from '../lib/supabase'
+import { capture } from '../lib/analytics'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import {
@@ -418,6 +419,7 @@ export default function Booking() {
         session_date: form.session_date || null, start_time: form.start_time || null,
       })
       if (error) throw error
+      capture('booking_created', { subject: form.subject, amount: totalAmount, scheduled: !!form.session_date })
       const whenText = form.session_date ? ` on ${prettyDate(form.session_date)}${form.start_time ? ` at ${form.start_time}` : ''}` : ''
       await sendEmail({
         type: 'new_booking_teacher',

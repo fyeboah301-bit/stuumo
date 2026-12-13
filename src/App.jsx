@@ -10,6 +10,7 @@ import AppWelcome from './pages/AppWelcome'
 import BottomTabBar from './components/BottomTabBar'
 import { isNativeApp } from './lib/platform'
 import { Analytics } from '@vercel/analytics/react'
+import { capturePageview } from './lib/analytics'
 
 // ─── LAZY LOADED PAGES ───────────────────────────────────────────
 const Home = lazy(() => import('./pages/Home'))
@@ -150,12 +151,20 @@ function AppRoutes() {
   )
 }
 
+// Captures a PostHog pageview on every SPA route change (no-op without a key).
+function RouteTracker() {
+  const location = useLocation()
+  useEffect(() => { capturePageview(window.location.href) }, [location.pathname, location.search])
+  return null
+}
+
 // ─── APP ──────────────────────────────────────────────────────────
 export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
         <LoginPromptProvider>
+          <RouteTracker />
           <AppRoutes />
           <BottomTabBar />
           {!isNativeApp() && <Analytics />}
