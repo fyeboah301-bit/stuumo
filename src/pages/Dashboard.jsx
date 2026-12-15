@@ -192,7 +192,7 @@ export default function Dashboard() {
                 </div>
               </div>
             ) : (
-              <div style={{ background: '#fff', borderRadius: '12px', border: '1px solid #E2E8F0', padding: '6px', display: 'flex', flexWrap: 'wrap', gap: '4px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+              <div className="hide-scroll" style={{ background: '#fff', borderRadius: '12px', border: '1px solid #ECEAF1', padding: '6px', display: 'flex', flexWrap: 'nowrap', gap: '4px', boxShadow: '0 2px 8px rgba(23,16,40,0.05)', overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
                 {TEACHER_SECTIONS.map(({ key, icon, label }) => (
                   <button key={key} onClick={() => setActiveSection(key)}
                     style={{ padding: '8px 14px', border: 'none', borderRadius: '8px', background: activeSection === key ? '#6D28D9' : 'transparent', color: activeSection === key ? '#fff' : TEXT_MUTED, fontSize: '12px', cursor: 'pointer', fontFamily: 'inherit', fontWeight: activeSection === key ? '700' : '400', whiteSpace: 'nowrap', flexShrink: 0, display: 'flex', alignItems: 'center', gap: '5px' }}>

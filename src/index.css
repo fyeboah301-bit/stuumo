@@ -81,3 +81,6 @@ html.native-app #root {
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: none;   /* no horizontal/vertical rubber-band bounce */
 }
+
+.hide-scroll { scrollbar-width: none; -ms-overflow-style: none; }
+.hide-scroll::-webkit-scrollbar { display: none; }

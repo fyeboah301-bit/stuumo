@@ -13,6 +13,7 @@ import {
   SHADOW_BLUE, SHADOW_YELLOW, TRANSITION, BORDER,
 } from '../styles/colors'
 import Icon from '../components/Icon'
+import MultiSelectFilter from '../components/MultiSelectFilter'
 import teacherImg from '../assets/images/teacher.png'
 
 const SUBJECTS = ['Mathematics', 'English', 'Physics', 'Chemistry', 'Biology', 'ICT', 'French', 'Economics', 'History', 'Geography']
@@ -40,7 +41,7 @@ export default function Teachers() {
   const [showMobileFilters, setShowMobileFilters] = useState(false)
 
   // Read initial state from URL
-  const [selectedSubject, setSelectedSubject] = useState(searchParams.get('subject') || 'All')
+  const [selectedSubjects, setSelectedSubjects] = useState((searchParams.get('subject') || '').split(',').filter(Boolean))
   const [search, setSearch] = useState(searchParams.get('q') || '')
   const [filters, setFilters] = useState({
     hasVideos: searchParams.get('videos') === '1',
@@ -49,7 +50,7 @@ export default function Teachers() {
     minRating: searchParams.get('minRating') || '',
     maxPrice: searchParams.get('maxPrice') || '',
     minPrice: searchParams.get('minPrice') || '',
-    city: searchParams.get('city') || '',
+    city: (searchParams.get('city') || '').split(',').filter(Boolean),
     country: searchParams.get('country') || '',
     teachingLevel: searchParams.get('level') || '',
     sortBy: searchParams.get('sort') || 'default',
@@ -59,19 +60,19 @@ export default function Teachers() {
   useEffect(() => {
     const params = {}
     if (search) params.q = search
-    if (selectedSubject !== 'All') params.subject = selectedSubject
+    if (selectedSubjects.length) params.subject = selectedSubjects.join(',')
     if (filters.hasVideos) params.videos = '1'
     if (filters.hasCerts) params.certs = '1'
     if (filters.eduLevels.length) params.edu = filters.eduLevels.join(',')
     if (filters.minRating) params.minRating = filters.minRating
     if (filters.minPrice) params.minPrice = filters.minPrice
     if (filters.maxPrice) params.maxPrice = filters.maxPrice
-    if (filters.city) params.city = filters.city
+    if (filters.city.length) params.city = filters.city.join(',')
     if (filters.country) params.country = filters.country
     if (filters.teachingLevel) params.level = filters.teachingLevel
     if (filters.sortBy !== 'default') params.sort = filters.sortBy
     setSearchParams(params, { replace: true })
-  }, [search, selectedSubject, filters])
+  }, [search, selectedSubjects, filters])
 
   useEffect(() => {
     if (profile?.role === 'teacher') navigate('/dashboard')
@@ -93,18 +94,19 @@ export default function Teachers() {
     setFilters({
       hasVideos: false, hasCerts: false, eduLevels: [],
       minRating: '', maxPrice: '', minPrice: '',
-      city: '', country: '', teachingLevel: '', sortBy: 'default'
+      city: [], country: '', teachingLevel: '', sortBy: 'default'
     })
     setSearch('')
-    setSelectedSubject('All')
+    setSelectedSubjects([])
   }
 
   const cities = [...new Set(teachers.map(t => t.profiles?.city).filter(Boolean))].sort()
+  const allSubjects = [...new Set(teachers.flatMap(t => t.subjects || []))].sort()
 
   const activeFilterCount = [
     filters.hasVideos, filters.hasCerts, filters.eduLevels.length,
     filters.minRating, filters.maxPrice, filters.minPrice,
-    filters.city, filters.country, filters.teachingLevel,
+    filters.city.length, filters.country, filters.teachingLevel,
     filters.sortBy !== 'default'
   ].filter(Boolean).length
 
@@ -113,7 +115,7 @@ export default function Teachers() {
       if (t.profiles?.status === 'suspended') return false
       if (t.ghana_card_expiry && new Date(t.ghana_card_expiry) < new Date()) return false
       const avg = t.reviews?.length > 0 ? t.reviews.reduce((s, r) => s + r.rating, 0) / t.reviews.length : 0
-      if (selectedSubject !== 'All' && !(t.subjects?.includes(selectedSubject))) return false
+      if (selectedSubjects.length && !selectedSubjects.some(ss => t.subjects?.includes(ss))) return false
       if (search) {
         const q = search.toLowerCase()
         if (!t.profiles?.full_name?.toLowerCase().includes(q) &&
@@ -126,7 +128,7 @@ export default function Teachers() {
       if (filters.minRating && avg < parseFloat(filters.minRating)) return false
       if (filters.minPrice && (t.hourly_rate || 0) < parseFloat(filters.minPrice)) return false
       if (filters.maxPrice && (t.hourly_rate || 0) > parseFloat(filters.maxPrice)) return false
-      if (filters.city && t.profiles?.city !== filters.city) return false
+      if (filters.city.length && !filters.city.includes(t.profiles?.city)) return false
       if (filters.country && t.profiles?.country !== filters.country) return false
       if (filters.teachingLevel && !(t.teaching_levels || []).includes(filters.teachingLevel)) return false
       return true
@@ -209,10 +211,7 @@ export default function Teachers() {
       <div>
         <div style={sectionLabel}>Location</div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <select value={filters.city} onChange={e => setFilter('city', e.target.value)} style={{ ...filterInput, cursor: 'pointer' }}>
-            <option value="">All cities</option>
-            {cities.map(c => <option key={c} value={c}>{c}</option>)}
-          </select>
+          <MultiSelectFilter label="All cities" options={cities} value={filters.city} onChange={v => setFilter('city', v)} minWidth={'100%'} />
         </div>
       </div>
 
@@ -296,7 +295,7 @@ export default function Teachers() {
       <div style={{ background: '#fff', borderBottom: `1px solid ${GREY_LIGHT}`, boxShadow: '0 1px 4px rgba(0,0,0,0.04)' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 1.25rem' }}>
           <div style={{ padding: '12px 0' }}>
-            <SubjectSelect value={selectedSubject} onChange={setSelectedSubject} />
+            <div style={{ maxWidth: '320px' }}><MultiSelectFilter label="All subjects" options={allSubjects} value={selectedSubjects} onChange={setSelectedSubjects} minWidth={'100%'} /></div>
           </div>
         </div>
       </div>
@@ -319,7 +318,7 @@ export default function Teachers() {
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', flexWrap: 'wrap', gap: '8px' }}>
               <div style={{ fontSize: '14px', color: TEXT_MUTED }}>
                 <strong style={{ color: TEXT, fontWeight: '700' }}>{loading ? '...' : filtered.length}</strong> teacher{filtered.length !== 1 ? 's' : ''} found
-                {selectedSubject !== 'All' && <span style={{ color: BLUE, fontWeight: '600' }}> · {selectedSubject}</span>}
+                {selectedSubjects.length > 0 && <span style={{ color: BLUE, fontWeight: '600' }}> · {selectedSubjects.length === 1 ? selectedSubjects[0] : `${selectedSubjects.length} subjects`}</span>}
               </div>
               {isMobile && (
                 <button onClick={() => setShowMobileFilters(true)}
@@ -335,7 +334,7 @@ export default function Teachers() {
                 {filters.eduLevels.map(lvl => <FilterChip key={lvl} label={lvl} onRemove={() => setFilter('eduLevels', filters.eduLevels.filter(x => x !== lvl))} />)}
                 {filters.hasVideos && <FilterChip label="Has video" onRemove={() => setFilter('hasVideos', false)} />}
                 {filters.minRating && <FilterChip label={`⭐ ${filters.minRating}+`} onRemove={() => setFilter('minRating', '')} />}
-                {filters.city && <FilterChip label={filters.city} onRemove={() => setFilter('city', '')} />}
+                {filters.city.map(c => <FilterChip key={c} label={c} onRemove={() => setFilter('city', filters.city.filter(x => x !== c))} />)}
                 {filters.teachingLevel && <FilterChip label={filters.teachingLevel} onRemove={() => setFilter('teachingLevel', '')} />}
                 {(filters.minPrice || filters.maxPrice) && <FilterChip label={`GH₵ ${filters.minPrice || '0'}–${filters.maxPrice || '∞'}`} onRemove={() => { setFilter('minPrice', ''); setFilter('maxPrice', '') }} />}
                 {filters.sortBy !== 'default' && <FilterChip label={`Sort: ${filters.sortBy.replace('_', ' ')}`} onRemove={() => setFilter('sortBy', 'default')} />}
@@ -359,7 +358,7 @@ export default function Teachers() {
               </div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                {filtered.map(teacher => <TeacherCard key={teacher.id} teacher={teacher} selectedSubject={selectedSubject} setSelectedSubject={setSelectedSubject} />)}
+                {filtered.map(teacher => <TeacherCard key={teacher.id} teacher={teacher} selectedSubjects={selectedSubjects} setSelectedSubjects={setSelectedSubjects} />)}
               </div>
             )}
           </div>
@@ -455,7 +454,7 @@ function SkeletonCard() {
   )
 }
 
-function TeacherCard({ teacher, selectedSubject, setSelectedSubject }) {
+function TeacherCard({ teacher, selectedSubjects, setSelectedSubjects }) {
   const [hovered, setHovered] = useState(false)
   const avgRating = teacher.reviews?.length > 0
     ? (teacher.reviews.reduce((sum, r) => sum + r.rating, 0) / teacher.reviews.length).toFixed(1)
@@ -536,8 +535,8 @@ function TeacherCard({ teacher, selectedSubject, setSelectedSubject }) {
         {teacher.subjects?.length > 0 && (
           <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap', marginBottom: '8px' }}>
             {teacher.subjects.slice(0, 5).map(s => (
-              <span key={s} onClick={() => setSelectedSubject(s)}
-                style={{ fontSize: '12px', background: selectedSubject === s ? '#6D28D9' : GREY_BG, color: selectedSubject === s ? '#fff' : TEXT_MUTED, padding: '4px 11px', borderRadius: '50px', cursor: 'pointer', fontWeight: selectedSubject === s ? '700' : '500', border: `1px solid ${selectedSubject === s ? '#6D28D9' : GREY_LIGHT}`, transition: TRANSITION }}>
+              <span key={s} onClick={() => setSelectedSubjects(selectedSubjects.includes(s) ? selectedSubjects.filter(x => x !== s) : [...selectedSubjects, s])}
+                style={{ fontSize: '12px', background: selectedSubjects.includes(s) ? '#6D28D9' : GREY_BG, color: selectedSubjects.includes(s) ? '#fff' : TEXT_MUTED, padding: '4px 11px', borderRadius: '50px', cursor: 'pointer', fontWeight: selectedSubjects.includes(s) ? '700' : '500', border: `1px solid ${selectedSubjects.includes(s) ? '#6D28D9' : GREY_LIGHT}`, transition: TRANSITION }}>
                 {s}
               </span>
             ))}
