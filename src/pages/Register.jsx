@@ -428,7 +428,7 @@ export default function Register() {
 
           {role === 'teacher' && (
             <div style={{ marginTop: '1rem', padding: '12px 14px', background: '#F5F5F5', borderRadius: '10px', border: '1px solid #E2E8F0', fontSize: '13px', color: '#0B0B0B' }}>
-              📋 Next you'll complete your teaching profile and submit your application. You'll set your password after your account is approved.
+              Next you'll complete your teaching profile and submit your application. You'll set your password after your account is approved.
             </div>
           )}
 

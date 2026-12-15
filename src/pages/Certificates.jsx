@@ -8,6 +8,7 @@ import {
   SHADOW_LG, SHADOW_XL, SHADOW_BLUE, SHADOW_YELLOW,
   TRANSITION, BORDER,
 } from '../styles/colors'
+import Icon from '../components/Icon'
 import NavBar from '../components/NavBar'
 import Footer from '../components/Footer'
 import certificatesImg from '../assets/images/certificates.png'
@@ -143,7 +144,7 @@ export default function Certificates() {
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem', marginBottom: '1.75rem', flexWrap: 'wrap' }}>
             <div>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#F5F5F5', border: '1px solid #E2E8F0', color: YELLOW, fontSize: '11px', fontWeight: '700', letterSpacing: '0.08em', textTransform: 'uppercase', padding: '4px 14px', borderRadius: '50px', marginBottom: '12px' }}>
-                🏆 {isTeacher ? 'Certificate management' : 'My certificates'}
+                <Icon name="trophy" size={16} style={{marginRight:7,verticalAlign:'-2px'}} />{isTeacher ? 'Certificate management' : 'My certificates'}
               </div>
               <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '28px' : '42px', color: '#0B0B0B', marginBottom: '8px', fontWeight: '700', letterSpacing: '-0.02em', lineHeight: '1.15' }}>
                 Certificates of Completion
@@ -157,13 +158,13 @@ export default function Certificates() {
           <div style={{ display: 'grid', gridTemplateColumns: isTeacher ? 'repeat(2, 1fr)' : '200px', gap: '10px' }}>
             {isTeacher && (
               <div style={{ background: '#F5F5F5', borderRadius: '14px', padding: isMobile ? '1rem' : '1.25rem', textAlign: 'center', border: '1px solid #E2E8F0' }}>
-                <div style={{ fontSize: isMobile ? '22px' : '26px', marginBottom: '6px' }}>🎯</div>
+                <div style={{ marginBottom: '6px', color: '#6D28D9', display: 'flex' }}><Icon name={isMobile ? 'star' : 'star'} size={isMobile ? 22 : 26} /></div>
                 <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '28px' : '36px', fontWeight: '700', color: '#0B0B0B', lineHeight: 1 }}>{eligible.length}</div>
                 <div style={{ fontSize: '11px', color: 'rgba(0,0,0,0.65)', marginTop: '5px', textTransform: 'uppercase', letterSpacing: '0.07em', fontWeight: '600' }}>Eligible</div>
               </div>
             )}
             <div style={{ background: '#F5F5F5', borderRadius: '14px', padding: isMobile ? '1rem' : '1.25rem', textAlign: 'center', border: '1px solid #E2E8F0' }}>
-              <div style={{ fontSize: isMobile ? '22px' : '26px', marginBottom: '6px' }}>🏆</div>
+              <div style={{ marginBottom: '6px', color: '#6D28D9', display: 'flex' }}><Icon name="trophy" size={isMobile ? 22 : 26} /></div>
               <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '28px' : '36px', fontWeight: '700', color: '#0B0B0B', lineHeight: 1 }}>{certificates.length}</div>
               <div style={{ fontSize: '11px', color: 'rgba(0,0,0,0.65)', marginTop: '5px', textTransform: 'uppercase', letterSpacing: '0.07em', fontWeight: '600' }}>
                 {isTeacher ? 'Issued' : 'Earned'}
@@ -200,7 +201,7 @@ export default function Certificates() {
               </div>
             ) : eligible.length === 0 ? (
               <div style={{ background: '#fff', borderRadius: '20px', border: BORDER, padding: '3rem 2rem', textAlign: 'center', boxShadow: SHADOW_LG }}>
-                <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px', margin: '0 auto 1rem' }}>🎯</div>
+                <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem', color: '#6D28D9' }}><Icon name="star" size={30} /></div>
                 <h3 style={{ fontSize: '17px', fontWeight: '700', color: TEXT, marginBottom: '8px', letterSpacing: '-0.01em' }}>No eligible students yet</h3>
                 <p style={{ fontSize: '14px', color: TEXT_MUTED, maxWidth: '380px', margin: '0 auto', lineHeight: '1.7' }}>
                   A certificate becomes available once a student averages 60% or higher across graded assignments in a subject.
@@ -217,7 +218,7 @@ export default function Certificates() {
                       onMouseEnter={e => { e.currentTarget.style.boxShadow = SHADOW_BLUE; e.currentTarget.style.borderColor = 'rgba(0,0,0,0.2)' }}
                       onMouseLeave={e => { e.currentTarget.style.boxShadow = SHADOW_LG; e.currentTarget.style.borderColor = GREY_LIGHT }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flex: 1, minWidth: 0 }}>
-                        <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: gc.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '24px', flexShrink: 0 }}>🏆</div>
+                        <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: gc.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: '#6D28D9' }}><Icon name="trophy" size={24} /></div>
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <div style={{ fontSize: '16px', fontWeight: '800', color: TEXT, marginBottom: '4px', letterSpacing: '-0.01em' }}>
                             {item.learner_name}
@@ -235,7 +236,7 @@ export default function Certificates() {
                       </div>
                       <button onClick={() => issueCertificate(item)} disabled={issuing === key}
                         style={{ padding: '11px 22px', background: issuing === key ? GREY_BG : GRADIENT_BLUE, color: issuing === key ? TEXT_MUTED : '#fff', border: 'none', borderRadius: '50px', fontSize: '13px', cursor: issuing === key ? 'not-allowed' : 'pointer', fontFamily: 'inherit', fontWeight: '800', boxShadow: issuing === key ? 'none' : SHADOW_BLUE, transition: TRANSITION, flexShrink: 0 }}>
-                        {issuing === key ? '⏳ Issuing...' : '🏆 Issue certificate'}
+                        {issuing === key ? 'Issuing…' : 'Issue certificate'}
                       </button>
                     </div>
                   )
@@ -265,7 +266,7 @@ export default function Certificates() {
             </div>
           ) : certificates.length === 0 ? (
             <div style={{ background: '#fff', borderRadius: '20px', border: BORDER, padding: '5rem 2rem', textAlign: 'center', boxShadow: SHADOW_LG }}>
-              <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '38px', margin: '0 auto 1.25rem' }}>🏆</div>
+              <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem', color: '#6D28D9' }}><Icon name="trophy" size={38} /></div>
               <h3 style={{ fontSize: '20px', fontWeight: '700', color: TEXT, marginBottom: '8px', letterSpacing: '-0.01em' }}>No certificates yet</h3>
               <p style={{ fontSize: '14px', color: TEXT_MUTED, lineHeight: '1.7', maxWidth: '320px', margin: '0 auto' }}>
                 {isTeacher ? 'Issue your first certificate to a student who has earned it.' : 'Complete assignments and earn a 60% average to unlock your first certificate.'}
@@ -291,7 +292,7 @@ export default function Certificates() {
                         </div>
                       </div>
                       <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'rgba(109,40,217,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '26px', flexShrink: 0, border: '1px solid rgba(109,40,217,0.3)' }}>
-                        🏆
+                        <Icon name="trophy" size={34} color="#6D28D9" />
                       </div>
                     </div>
 
@@ -349,15 +350,15 @@ export default function Certificates() {
 
         {!isTeacher && certificates.length === 0 && !loading && (
           <div style={{ background: '#fff', borderRadius: '20px', border: BORDER, padding: isMobile ? '1.5rem' : '2rem', marginTop: '1.5rem', boxShadow: SHADOW_LG }}>
-            <h3 style={{ fontSize: '16px', fontWeight: '800', color: TEXT, marginBottom: '1.25rem', letterSpacing: '-0.01em' }}>💡 How to earn a certificate</h3>
+            <h3 style={{ fontSize: '16px', fontWeight: '800', color: TEXT, marginBottom: '1.25rem', letterSpacing: '-0.01em' }}>How to earn a certificate</h3>
             <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, minmax(0, 1fr))', gap: '1rem' }}>
               {[
-                { step: '1', icon: '📝', title: 'Complete assignments', desc: 'Your teacher assigns graded work across sessions' },
-                { step: '2', icon: '⭐', title: 'Score 60% or above', desc: 'Average 60%+ across all graded assignments in a subject' },
-                { step: '3', icon: '🏆', title: 'Receive your certificate', desc: 'Your teacher issues a verified digital certificate' },
+                { step: '1', icon: 'doc', title: 'Complete assignments', desc: 'Your teacher assigns graded work across sessions' },
+                { step: '2', icon: 'star', title: 'Score 60% or above', desc: 'Average 60%+ across all graded assignments in a subject' },
+                { step: '3', icon: 'trophy', title: 'Receive your certificate', desc: 'Your teacher issues a verified digital certificate' },
               ].map(({ step, icon, title, desc }) => (
                 <div key={step} style={{ display: 'flex', gap: '14px', alignItems: 'flex-start', padding: '1rem', background: GREY_BG, borderRadius: '14px', border: BORDER }}>
-                  <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', flexShrink: 0 }}>{icon}</div>
+                  <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: '#F2ECFD', color: '#6D28D9', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Icon name={icon} size={22} /></div>
                   <div>
                     <div style={{ fontSize: '14px', fontWeight: '700', color: TEXT, marginBottom: '4px', letterSpacing: '-0.01em' }}>{title}</div>
                     <div style={{ fontSize: '13px', color: TEXT_MUTED, lineHeight: '1.6' }}>{desc}</div>

@@ -11,6 +11,7 @@ import {
   SHADOW_LG, SHADOW_XL, SHADOW_BLUE, SHADOW_YELLOW,
   TRANSITION, BORDER,
 } from '../styles/colors'
+import Icon from '../components/Icon'
 import NavBar from '../components/NavBar'
 import Footer from '../components/Footer'
 import usePageMeta from '../hooks/usePageMeta'
@@ -53,8 +54,8 @@ function SessionCountdown({ session }) {
 function Section({ title, icon, gradient, children }) {
   return (
     <div style={{ background: '#fff', borderRadius: '20px', border: BORDER, overflow: 'hidden', boxShadow: SHADOW_LG }}>
-      <div style={{ background: gradient || GRADIENT_YELLOW, padding: '1rem 1.5rem', display: 'flex', alignItems: 'center', gap: '10px' }}>
-        <span style={{ fontSize: '18px' }}>{icon}</span>
+      <div style={{ background: gradient || GRADIENT_YELLOW, padding: '0.95rem 1.4rem', display: 'flex', alignItems: 'center', gap: '11px' }}>
+        <div style={{ width: '32px', height: '32px', borderRadius: '9px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(255,255,255,0.18)', color: '#fff' }}><Icon name={icon} size={17} /></div>
         <h3 style={{ color: '#FFFFFF', fontSize: '15px', fontWeight: '700', margin: 0, letterSpacing: '-0.01em' }}>{title}</h3>
       </div>
       <div style={{ padding: '1.5rem' }}>{children}</div>
@@ -114,7 +115,7 @@ export default function TeacherProfile() {
       {user ? <NavBar /> : <PublicNav />}
       <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4rem', textAlign: 'center' }}>
         <div>
-          <div style={{ fontSize: '52px', marginBottom: '1rem' }}>😕</div>
+          <div style={{ marginBottom: '1rem', color: '#C4B5FD', display: 'flex', justifyContent: 'center' }}><Icon name="search" size={46} strokeWidth={1.5} /></div>
           <h2 style={{ fontSize: '22px', fontWeight: '700', color: TEXT, marginBottom: '8px' }}>Teacher not found</h2>
           <p style={{ fontSize: '14px', color: TEXT_MUTED, marginBottom: '1.5rem' }}>This profile may have been removed or the link is incorrect.</p>
           <Link to="/teachers" style={{ padding: '12px 28px', background: GRADIENT_BLUE, color: '#fff', borderRadius: '50px', fontSize: '14px', textDecoration: 'none', fontWeight: '700', boxShadow: SHADOW_BLUE }}>Browse teachers</Link>
@@ -171,10 +172,10 @@ export default function TeacherProfile() {
 
           {(isVerifiedPro || isTopRated || isBackgroundChecked || isNewTeacher) && (
             <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '1.25rem' }}>
-              {isVerifiedPro && <Badge label="Verified Pro" icon="🏅" bg="#F5F5F5" color="#0B0B0B" />}
-              {isTopRated && <Badge label="Top Rated" icon="⭐" bg="#F5F5F5" color="#0B0B0B" />}
-              {isBackgroundChecked && <Badge label="Background Checked" icon="🛡️" bg="#F5F5F5" color="#0B0B0B" />}
-              {isNewTeacher && <Badge label="New Teacher" icon="✨" bg="#F5F5F5" color="#0B0B0B" />}
+              {isVerifiedPro && <Badge label="Verified Pro" icon="shield" bg="#F5F5F5" color="#0B0B0B" />}
+              {isTopRated && <Badge label="Top Rated" icon="star" bg="#F5F5F5" color="#0B0B0B" />}
+              {isBackgroundChecked && <Badge label="Background Checked" icon="shield" bg="#F5F5F5" color="#0B0B0B" />}
+              {isNewTeacher && <Badge label="New Teacher" icon="plus" bg="#F5F5F5" color="#0B0B0B" />}
             </div>
           )}
 
@@ -188,7 +189,7 @@ export default function TeacherProfile() {
                 </div>
               )}
               {teacher.is_verified && (
-                <div style={{ position: 'absolute', bottom: '4px', right: '4px', background: '#6D28D9', borderRadius: '50%', width: '26px', height: '26px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', border: '3px solid #fff', color: '#FFFFFF', fontWeight: '800' }}>✓</div>
+                <div style={{ position: 'absolute', bottom: '4px', right: '4px', background: '#6D28D9', borderRadius: '50%', width: '26px', height: '26px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', border: '3px solid #fff', color: '#FFFFFF' }}><Icon name="check" size={13} strokeWidth={3} /></div>
               )}
               {teacher.years_experience > 0 && (
                 <div style={{ position: 'absolute', top: '-4px', right: '-8px', background: YELLOW, borderRadius: '50px', padding: '3px 8px', fontSize: '10px', fontWeight: '800', color: '#FFFFFF', border: '2px solid #fff', whiteSpace: 'nowrap' }}>
@@ -202,11 +203,11 @@ export default function TeacherProfile() {
                 {teacher.profiles?.full_name}
               </h1>
               <p style={{ fontSize: '14px', color: 'rgba(0,0,0,0.7)', margin: '0 0 10px' }}>
-                📍 {teacher.profiles?.city}, {teacher.profiles?.country}
+                <Icon name="pin" size={13} style={{marginRight:5,verticalAlign:'-2px'}} />{teacher.profiles?.city}, {teacher.profiles?.country}
               </p>
               {avgRating && (
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(109,40,217,0.12)', border: '1px solid rgba(109,40,217,0.25)', borderRadius: '50px', padding: '4px 14px', marginBottom: '10px' }}>
-                  <span style={{ fontSize: '15px' }}>⭐</span>
+                  <Icon name="star" size={15} color="#6D28D9" />
                   <span style={{ fontSize: '15px', fontWeight: '800', color: YELLOW }}>{avgRating}</span>
                   <span style={{ fontSize: '13px', color: 'rgba(0,0,0,0.6)' }}>({visibleReviews.length} review{visibleReviews.length !== 1 ? 's' : ''})</span>
                 </div>
@@ -236,12 +237,12 @@ export default function TeacherProfile() {
           </div>
 
           <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginTop: '1.25rem', paddingTop: '1.25rem', borderTop: '1px solid rgba(0,0,0,0.12)' }}>
-            {teacher.is_verified && <TrustPill label="Verified teacher" icon="✓" bg="rgba(109,40,217,0.15)" />}
-            {isBackgroundChecked && <TrustPill label="Background checked" icon="🛡️" />}
-            {teacher.years_experience > 0 && <TrustPill label={`${teacher.years_experience} yrs experience`} icon="🏆" />}
-            {teacher.languages?.length > 0 && <TrustPill label={teacher.languages.join(', ')} icon="🗣️" />}
-            {memberSince && <TrustPill label={`Member since ${memberSince.getFullYear()}`} icon="📅" />}
-            <TrustPill label="Responds within 24hrs" icon="⚡" />
+            {teacher.is_verified && <TrustPill label="Verified teacher" icon="check" bg="rgba(109,40,217,0.15)" />}
+            {isBackgroundChecked && <TrustPill label="Background checked" icon="shield" />}
+            {teacher.years_experience > 0 && <TrustPill label={`${teacher.years_experience} yrs experience`} icon="trophy" />}
+            {teacher.languages?.length > 0 && <TrustPill label={teacher.languages.join(', ')} icon="chat" />}
+            {memberSince && <TrustPill label={`Member since ${memberSince.getFullYear()}`} icon="calendar" />}
+            <TrustPill label="Responds within 24hrs" icon="clock" />
           </div>
         </div>
       </div>
@@ -251,7 +252,7 @@ export default function TeacherProfile() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
 
           {approvedVideos.length > 0 && (
-            <Section title="Introductory video" icon="🎥">
+            <Section title="Introductory video" icon="video">
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 {approvedVideos.map((vid, i) => (
                   <div key={i} style={{ borderRadius: '12px', overflow: 'hidden', border: BORDER }}>
@@ -264,7 +265,7 @@ export default function TeacherProfile() {
           )}
 
           {upcomingSessions.length > 0 && (
-            <Section title="Upcoming live sessions" icon="🎥">
+            <Section title="Upcoming live sessions" icon="video">
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {upcomingSessions.map(session => (
                   <div key={session.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 14px', background: GREY_BG, borderRadius: '12px', border: BORDER }}>
@@ -274,7 +275,7 @@ export default function TeacherProfile() {
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontSize: '14px', fontWeight: '700', color: TEXT, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', marginBottom: '2px' }}>{session.title}</div>
-                      <div style={{ fontSize: '12px', color: TEXT_MUTED }}>🕐 {session.start_time} – {session.end_time} · {session.max_spots} spots</div>
+                      <div style={{ fontSize: '12px', color: TEXT_MUTED }}>{session.start_time} – {session.end_time} · {session.max_spots} spots</div>
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '4px', flexShrink: 0 }}>
                       <SessionCountdown session={session} />
@@ -295,12 +296,12 @@ export default function TeacherProfile() {
           )}
 
           {(teacher.bio || teacher.years_experience || teacher.languages?.length > 0) && (
-            <Section title="About" icon="✏️">
+            <Section title="About" icon="edit">
               {teacher.bio && <p style={{ fontSize: '15px', color: '#0B0B0B', lineHeight: '1.8', margin: '0 0 16px', letterSpacing: '0.01em' }}>{teacher.bio}</p>}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
                 {teacher.years_experience > 0 && (
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: GREY_BG, borderRadius: '10px', padding: '10px 14px', border: BORDER }}>
-                    <span style={{ fontSize: '20px' }}>🏆</span>
+                    <Icon name="trophy" size={20} color="#6D28D9" />
                     <div>
                       <div style={{ fontSize: '16px', fontWeight: '800', color: TEXT, letterSpacing: '-0.01em' }}>{teacher.years_experience} yr{teacher.years_experience !== 1 ? 's' : ''}</div>
                       <div style={{ fontSize: '11px', color: TEXT_MUTED, textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: '600' }}>Experience</div>
@@ -309,7 +310,7 @@ export default function TeacherProfile() {
                 )}
                 {teacher.languages?.length > 0 && (
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: GREY_BG, borderRadius: '10px', padding: '10px 14px', border: BORDER }}>
-                    <span style={{ fontSize: '20px' }}>🗣️</span>
+                    <Icon name="chat" size={20} color="#6D28D9" />
                     <div>
                       <div style={{ fontSize: '14px', fontWeight: '700', color: TEXT }}>{teacher.languages.join(', ')}</div>
                       <div style={{ fontSize: '11px', color: TEXT_MUTED, textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: '600' }}>Languages</div>
@@ -321,7 +322,7 @@ export default function TeacherProfile() {
           )}
 
           {visibleReviews.length > 0 && (
-            <Section title={`Reviews (${visibleReviews.length})`} icon="⭐">
+            <Section title={`Reviews (${visibleReviews.length})`} icon="star">
               <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center', marginBottom: '1.5rem', paddingBottom: '1.5rem', borderBottom: BORDER, flexWrap: 'wrap' }}>
                 <div style={{ textAlign: 'center', flexShrink: 0 }}>
                   <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '56px', fontWeight: '700', color: TEXT, lineHeight: 1, letterSpacing: '-0.03em' }}>{avgRating}</div>
@@ -345,7 +346,7 @@ export default function TeacherProfile() {
 
               {featuredReview && (
                 <div style={{ background: '#F5F5F5', borderRadius: '12px', padding: '1.25rem', marginBottom: '1rem', border: '1px solid #E2E8F0' }}>
-                  <div style={{ fontSize: '11px', fontWeight: '800', color: '#0B0B0B', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '10px' }}>⭐ Featured review</div>
+                  <div style={{ fontSize: '11px', fontWeight: '800', color: '#0B0B0B', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '10px' }}>Featured review</div>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
                     <span style={{ fontSize: '14px', fontWeight: '700', color: TEXT }}>{featuredReview.profiles?.full_name}</span>
                     <div style={{ display: 'flex', gap: '1px' }}>
@@ -379,7 +380,7 @@ export default function TeacherProfile() {
           )}
 
           {hasAvailability && (
-            <Section title="Weekly availability" icon="📅">
+            <Section title="Weekly availability" icon="calendar">
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 {days.map(day => (
                   <div key={day} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 14px', background: slotsByDay[day].length > 0 ? LIGHT_BLUE : GREY_BG, borderRadius: '10px', border: `1px solid ${slotsByDay[day].length > 0 ? 'rgba(0,0,0,0.15)' : GREY_LIGHT}` }}>
@@ -402,13 +403,13 @@ export default function TeacherProfile() {
           )}
 
           {teachingCerts.length > 0 && (
-            <Section title="Teaching certificates" icon="📋">
+            <Section title="Teaching certificates" icon="clipboard">
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 {teachingCerts.map((cert, i) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 14px', background: GREY_BG, borderRadius: '12px', border: BORDER }}>
-                    <span style={{ fontSize: '22px', flexShrink: 0 }}>📄</span>
+                    <Icon name="doc" size={20} color="#6D28D9" style={{ flexShrink: 0 }} />
                     <div style={{ flex: 1, fontSize: '14px', fontWeight: '600', color: TEXT }}>{cert.certificate_name}</div>
-                    <span style={{ fontSize: '11px', background: '#F5F5F5', color: '#0B0B0B', padding: '3px 10px', borderRadius: '50px', fontWeight: '700', flexShrink: 0 }}>✓ Verified</span>
+                    <span style={{ fontSize: '11px', background: '#F5F5F5', color: '#0B0B0B', padding: '3px 10px', borderRadius: '50px', fontWeight: '700', flexShrink: 0 }}><Icon name="check" size={10} strokeWidth={3} style={{marginRight:3,verticalAlign:'-1px'}} />Verified</span>
                   </div>
                 ))}
               </div>
@@ -416,13 +417,13 @@ export default function TeacherProfile() {
           )}
 
           {academicCerts.length > 0 && (
-            <Section title="Academic degrees" icon="🎓">
+            <Section title="Academic degrees" icon="cap">
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 {academicCerts.map((cert, i) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 14px', background: GREY_BG, borderRadius: '12px', border: BORDER }}>
-                    <span style={{ fontSize: '22px', flexShrink: 0 }}>🎓</span>
+                    <Icon name="cap" size={20} color="#6D28D9" style={{ flexShrink: 0 }} />
                     <div style={{ flex: 1, fontSize: '14px', fontWeight: '600', color: TEXT }}>{cert.certificate_name}</div>
-                    <span style={{ fontSize: '11px', background: '#F5F5F5', color: '#0B0B0B', padding: '3px 10px', borderRadius: '50px', fontWeight: '700', flexShrink: 0 }}>✓ Verified</span>
+                    <span style={{ fontSize: '11px', background: '#F5F5F5', color: '#0B0B0B', padding: '3px 10px', borderRadius: '50px', fontWeight: '700', flexShrink: 0 }}><Icon name="check" size={10} strokeWidth={3} style={{marginRight:3,verticalAlign:'-1px'}} />Verified</span>
                   </div>
                 ))}
               </div>
@@ -447,7 +448,7 @@ export default function TeacherProfile() {
               {canBook ? (
                 <Link to={`/booking?teacher=${teacher.id}`}
                   style={{ display: 'block', padding: '14px', background: YELLOW, color: '#FFFFFF', borderRadius: '50px', fontSize: '15px', textDecoration: 'none', textAlign: 'center', fontWeight: '800', boxShadow: SHADOW_YELLOW, transition: TRANSITION }}>
-                  📅 Send booking request
+                  <Icon name="calendar" size={16} color="#fff" style={{marginRight:7,verticalAlign:'-2px'}} />Send booking request
                 </Link>
               ) : !user ? (
                 <button onClick={() => promptLogin('Log in or sign up to book a session with this teacher.')}
@@ -457,40 +458,40 @@ export default function TeacherProfile() {
               ) : null}
               <Link to="/sessions"
                 style={{ display: 'block', padding: '12px', background: GREY_BG, color: BLUE, borderRadius: '50px', fontSize: '14px', textDecoration: 'none', textAlign: 'center', fontWeight: '700', border: BORDER, transition: TRANSITION }}>
-                🎥 View live sessions
+                <Icon name="video" size={16} style={{marginRight:7,verticalAlign:'-2px'}} />View live sessions
               </Link>
             </div>
           </div>
 
           {upcomingSessions.length === 0 && (
             <div style={{ background: '#fff', borderRadius: '16px', border: BORDER, padding: '1.25rem', textAlign: 'center', boxShadow: SHADOW_LG }}>
-              <div style={{ fontSize: '32px', marginBottom: '8px' }}>🎥</div>
+              <div style={{ marginBottom: '8px', color: '#6D28D9', display: 'flex', justifyContent: 'center' }}><Icon name="video" size={30} /></div>
               <p style={{ fontSize: '13px', color: TEXT_MUTED, marginBottom: '10px', lineHeight: '1.6' }}>No upcoming sessions right now — check back soon.</p>
               <Link to="/sessions" style={{ fontSize: '13px', color: BLUE, fontWeight: '700', textDecoration: 'none', background: LIGHT_BLUE, padding: '8px 16px', borderRadius: '50px', display: 'inline-block' }}>Browse all sessions →</Link>
             </div>
           )}
 
           <div style={{ background: LIGHT_BLUE, borderRadius: '16px', padding: '1.25rem', border: '1px solid rgba(0,0,0,0.12)' }}>
-            <h4 style={{ fontSize: '13px', fontWeight: '800', color: BLUE, marginBottom: '10px', marginTop: 0, textTransform: 'uppercase', letterSpacing: '0.06em' }}>🔒 Privacy guaranteed</h4>
+            <h4 style={{ fontSize: '13px', fontWeight: '800', color: BLUE, marginBottom: '10px', marginTop: 0, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Privacy guaranteed</h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '7px' }}>
               {['Personal contact details never shared', 'All communication stays on Stuumo', 'Payments processed securely'].map((item, i) => (
                 <div key={i} style={{ fontSize: '13px', color: BLUE, display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
-                  <span style={{ fontWeight: '700', flexShrink: 0 }}>✓</span> {item}
+                  <Icon name="check" size={13} color="#6D28D9" strokeWidth={3} style={{ flexShrink: 0, marginTop: '2px' }} /> {item}
                 </div>
               ))}
             </div>
           </div>
 
           <div style={{ background: '#fff', borderRadius: '16px', border: BORDER, padding: '1.25rem', boxShadow: SHADOW_LG }}>
-            <h4 style={{ fontSize: '13px', fontWeight: '800', color: TEXT, marginBottom: '12px', marginTop: 0, textTransform: 'uppercase', letterSpacing: '0.06em' }}>📤 Share this teacher</h4>
+            <h4 style={{ fontSize: '13px', fontWeight: '800', color: TEXT, marginBottom: '12px', marginTop: 0, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Share this teacher</h4>
             <div style={{ display: 'flex', gap: '8px' }}>
               <button onClick={shareWhatsApp}
                 style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '10px', background: '#6D28D9', color: '#FFFFFF', border: 'none', borderRadius: '10px', fontSize: '13px', cursor: 'pointer', fontFamily: 'inherit', fontWeight: '700' }}>
-                💬 WhatsApp
+                <Icon name="chat" size={15} color="#fff" style={{marginRight:6,verticalAlign:'-2px'}} />WhatsApp
               </button>
               <button onClick={copyLink}
                 style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '10px', background: copied ? '#F5F5F5' : GREY_BG, color: copied ? '#0B0B0B' : TEXT, border: BORDER, borderRadius: '10px', fontSize: '13px', cursor: 'pointer', fontFamily: 'inherit', fontWeight: '700', transition: TRANSITION }}>
-                {copied ? '✓ Copied' : '🔗 Copy link'}
+                {copied ? 'Copied' : 'Copy link'}
               </button>
             </div>
           </div>
@@ -508,7 +509,7 @@ export default function TeacherProfile() {
                 </div>
               )}
               <Link to={`/booking?teacher=${teacher.id}`} style={{ flex: 1, padding: '14px', background: YELLOW, color: '#FFFFFF', borderRadius: '50px', fontSize: '15px', textDecoration: 'none', textAlign: 'center', fontWeight: '800', boxShadow: SHADOW_YELLOW }}>
-                📅 Book now
+                <Icon name="calendar" size={16} color="#fff" style={{marginRight:7,verticalAlign:'-2px'}} />Book now
               </Link>
             </div>
           ) : !user ? (
@@ -525,13 +526,13 @@ export default function TeacherProfile() {
 }
 
 function Badge({ label, icon, bg, color }) {
-  return <span style={{ fontSize: '12px', background: bg, color, padding: '4px 12px', borderRadius: '50px', fontWeight: '800', display: 'inline-flex', alignItems: 'center', gap: '4px', letterSpacing: '0.02em' }}>{icon} {label}</span>
+  return <span style={{ fontSize: '12px', background: bg, color, padding: '4px 12px', borderRadius: '50px', fontWeight: '800', display: 'inline-flex', alignItems: 'center', gap: '5px', letterSpacing: '0.02em' }}><Icon name={icon} size={12} />{label}</span>
 }
 
 function TrustPill({ label, icon, bg }) {
   return (
     <span style={{ fontSize: '12px', background: bg || 'rgba(0,0,0,0.1)', color: 'rgba(0,0,0,0.85)', padding: '4px 12px', borderRadius: '50px', fontWeight: '500', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-      {icon} {label}
+      <Icon name={icon} size={13} />{label}
     </span>
   )
 }
@@ -554,7 +555,7 @@ function ReportButton({ reporterId, targetType, targetId }) {
         <button onClick={() => setOpen(true)} style={{ fontSize: '12px', color: TEXT_MUTED, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}>Report this profile</button>
       ) : (
         <div style={{ background: '#F5F5F5', border: '1px solid #E2E8F0', borderRadius: '16px', padding: '1.25rem', textAlign: 'left' }}>
-          <div style={{ fontSize: '14px', fontWeight: '700', color: '#6D28D9', marginBottom: '10px' }}>🚩 Report this profile</div>
+          <div style={{ fontSize: '14px', fontWeight: '700', color: '#6D28D9', marginBottom: '10px' }}>Report this profile</div>
           <textarea style={{ width: '100%', padding: '10px 14px', border: BORDER, borderRadius: '10px', fontSize: '14px', fontFamily: 'inherit', outline: 'none', height: '80px', resize: 'vertical', boxSizing: 'border-box', background: '#fff', color: TEXT }} placeholder="Describe the issue..." value={reason} onChange={e => setReason(e.target.value)} />
           <div style={{ display: 'flex', gap: '8px', marginTop: '10px' }}>
             <button onClick={submit} disabled={submitting || !reason.trim()} style={{ flex: 1, padding: '10px', background: reason.trim() ? '#6D28D9' : GREY_BG, color: reason.trim() ? '#fff' : TEXT_MUTED, border: 'none', borderRadius: '50px', fontSize: '14px', cursor: reason.trim() ? 'pointer' : 'not-allowed', fontFamily: 'inherit', fontWeight: '700' }}>

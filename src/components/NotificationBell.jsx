@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 import { BLUE, YELLOW, GREY_BG, GREY_LIGHT, TEXT_MUTED } from '../styles/colors'
+import Icon from './Icon'
 import { useNavigate } from 'react-router-dom'
 
 export default function NotificationBell() {
@@ -79,14 +80,14 @@ export default function NotificationBell() {
   const unreadCount = notifications.filter(n => !n.read).length
 
   const typeIcon = (type) => {
-    if (type === 'booking_new' || type === 'new_booking_teacher') return '📅'
-    if (type === 'booking_confirmed') return '✅'
-    if (type === 'booking_declined') return '❌'
-    if (type === 'enrollment') return '🎥'
-    if (type === 'message') return '💬'
-    if (type === 'application') return '🚀'
-    if (type === 'profile') return '🖼️'
-    return '🔔'
+    if (type === 'booking_new' || type === 'new_booking_teacher') return 'calendar'
+    if (type === 'booking_confirmed') return 'checkCircle'
+    if (type === 'booking_declined') return 'x'
+    if (type === 'enrollment') return 'video'
+    if (type === 'message') return 'chat'
+    if (type === 'application') return 'upload'
+    if (type === 'profile') return 'user'
+    return 'bell'
   }
 
   const timeAgo = (dateStr) => {
@@ -107,7 +108,7 @@ export default function NotificationBell() {
         onClick={() => { setOpen(o => !o); if (!open && unreadCount > 0) {} }}
         style={{ position: 'relative', background: 'none', border: 'none', cursor: 'pointer', padding: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
       >
-        <span style={{ fontSize: '22px' }}>🔔</span>
+        <Icon name="bell" size={21} />
         {unreadCount > 0 && (
           <span style={{ position: 'absolute', top: '0px', right: '0px', background: '#6D28D9', color: '#FFFFFF', borderRadius: '50%', width: '18px', height: '18px', fontSize: '10px', fontWeight: '700', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px solid #fff' }}>
             {unreadCount > 9 ? '9+' : unreadCount}
@@ -129,7 +130,7 @@ export default function NotificationBell() {
           <div style={{ maxHeight: '380px', overflowY: 'auto' }}>
             {notifications.length === 0 ? (
               <div style={{ padding: '2rem', textAlign: 'center', color: TEXT_MUTED }}>
-                <div style={{ fontSize: '32px', marginBottom: '8px' }}>🔔</div>
+                <div style={{ marginBottom: '8px', color: '#C4B5FD', display: 'flex', justifyContent: 'center' }}><Icon name="bell" size={30} strokeWidth={1.5} /></div>
                 <p style={{ fontSize: '13px' }}>No notifications yet</p>
               </div>
             ) : notifications.map(n => (
@@ -138,7 +139,7 @@ export default function NotificationBell() {
                 onClick={() => handleClick(n)}
                 style={{ padding: '12px 16px', borderBottom: `1px solid ${GREY_LIGHT}`, cursor: n.link ? 'pointer' : 'default', background: n.read ? '#fff' : '#F5F5F5', display: 'flex', gap: '12px', alignItems: 'flex-start' }}
               >
-                <span style={{ fontSize: '20px', flexShrink: 0, marginTop: '2px' }}>{typeIcon(n.type)}</span>
+                <span style={{ flexShrink: 0, marginTop: '2px', color: '#6D28D9', display: 'flex' }}><Icon name={typeIcon(n.type)} size={19} /></span>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: '13px', fontWeight: n.read ? '500' : '700', color: '#0B0B0B', marginBottom: '2px' }}>{n.title}</div>
                   <div style={{ fontSize: '12px', color: TEXT_MUTED, lineHeight: '1.4' }}>{n.message}</div>

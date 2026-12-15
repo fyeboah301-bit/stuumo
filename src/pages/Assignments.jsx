@@ -3,6 +3,7 @@ import { supabase } from '../lib/supabase'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { BLUE, YELLOW, LIGHT_BLUE, GREY_BG, GREY_LIGHT, TEXT_MUTED, DARK_BLUE } from '../styles/colors'
+import Icon from '../components/Icon'
 import NavBar from '../components/NavBar'
 import Footer from '../components/Footer'
 import assignmentsImg from '../assets/images/assignments.png'
@@ -19,10 +20,10 @@ function useIsMobile() {
 }
 
 const STATUS_CONFIG = {
-  graded:    { bg: '#F5F5F5', color: '#0B0B0B', icon: '✅', label: 'Graded' },
-  submitted: { bg: '#F5F5F5', color: '#0B0B0B', icon: '📨', label: 'Submitted' },
-  pending:   { bg: '#F5F5F5', color: '#0B0B0B', icon: '⏳', label: 'Pending' },
-  overdue:   { bg: '#F5F5F5', color: '#6D28D9', icon: '🔴', label: 'Overdue' },
+  graded:    { bg: '#F5F5F5', color: '#0B0B0B', icon: 'checkCircle', label: 'Graded' },
+  submitted: { bg: '#F5F5F5', color: '#0B0B0B', icon: 'upload', label: 'Submitted' },
+  pending:   { bg: '#F5F5F5', color: '#0B0B0B', icon: 'clock', label: 'Pending' },
+  overdue:   { bg: '#F5F5F5', color: '#6D28D9', icon: 'clock', label: 'Overdue' },
 }
 
 export default function Assignments() {
@@ -155,7 +156,7 @@ export default function Assignments() {
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
             <div>
               <div style={{ display: 'inline-block', background: '#F5F5F5', color: YELLOW, fontSize: '11px', fontWeight: '700', letterSpacing: '1px', textTransform: 'uppercase', padding: '4px 12px', borderRadius: '20px', marginBottom: '10px' }}>
-                📝 {isTeacher ? 'Teacher view' : 'My assignments'}
+                <Icon name="doc" size={16} style={{marginRight:7,verticalAlign:'-2px'}} />{isTeacher ? 'Teacher view' : 'My assignments'}
               </div>
               <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '24px' : '32px', color: '#0B0B0B', marginBottom: '6px', fontWeight: '700' }}>Assignments</h1>
               <p style={{ fontSize: '14px', color: 'rgba(0,0,0,0.75)', margin: 0 }}>
@@ -171,14 +172,14 @@ export default function Assignments() {
 
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(4, 1fr)', gap: '10px' }}>
             {[
-              ['Total', counts.all, '📋', 'all'],
+              ['Total', counts.all, 'clipboard', 'all'],
               ['Pending', counts.pending, '⏳', 'pending'],
-              ['Submitted', counts.submitted, '📨', 'submitted'],
-              ['Graded', counts.graded, '✅', 'graded'],
+              ['Submitted', counts.submitted, 'upload', 'submitted'],
+              ['Graded', counts.graded, 'checkCircle', 'graded'],
             ].map(([label, value, icon, key]) => (
               <button key={label} onClick={() => setTab(key)}
                 style={{ background: tab === key ? '#FFFFFF' : '#F5F5F5', border: tab === key ? '2px solid #6D28D9' : '2px solid #E2E8F0', borderRadius: '12px', padding: '1rem', textAlign: 'center', cursor: 'pointer', transition: 'all 0.15s', fontFamily: 'inherit' }}>
-                <div style={{ fontSize: '22px', marginBottom: '4px' }}>{icon}</div>
+                <div style={{ marginBottom: '4px', color: '#6D28D9', display: 'flex', justifyContent: 'center' }}><Icon name={icon} size={22} /></div>
                 <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '22px' : '28px', fontWeight: '700', color: '#0B0B0B', lineHeight: 1 }}>{value}</div>
                 <div style={{ fontSize: '11px', color: 'rgba(0,0,0,0.7)', marginTop: '4px', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: '600' }}>{label}</div>
               </button>
@@ -199,7 +200,7 @@ export default function Assignments() {
         {showForm && (
           <div style={{ background: '#fff', borderRadius: '14px', border: `1px solid ${GREY_LIGHT}`, overflow: 'hidden', marginBottom: '1.5rem', boxShadow: '0 4px 16px rgba(0,0,0,0.08)' }}>
             <div style={{ background: '#F5F5F5', padding: '1rem 1.5rem', display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <span style={{ fontSize: '20px' }}>📝</span>
+              <Icon name="doc" size={19} color="#6D28D9" />
               <div>
                 <h3 style={{ color: '#0B0B0B', fontSize: '15px', fontWeight: '700', margin: 0 }}>Create new assignment</h3>
                 <p style={{ color: 'rgba(0,0,0,0.7)', fontSize: '12px', margin: 0 }}>Fill in the details and assign to a student</p>
@@ -273,7 +274,7 @@ export default function Assignments() {
           </div>
         ) : displayed.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '4rem 2rem', background: '#fff', borderRadius: '14px', border: `1px solid ${GREY_LIGHT}` }}>
-            <div style={{ fontSize: '52px', marginBottom: '1rem' }}>📝</div>
+            <div style={{ marginBottom: '1rem', color: '#C4B5FD', display: 'flex', justifyContent: 'center' }}><Icon name="doc" size={46} strokeWidth={1.5} /></div>
             <h3 style={{ fontSize: '18px', fontWeight: '700', color: '#0B0B0B', marginBottom: '8px' }}>
               {tab === 'all' ? 'No assignments yet' : `No ${tab} assignments`}
             </h3>
@@ -305,7 +306,7 @@ export default function Assignments() {
                 >
                   {(isOverdue || status === 'graded') && (
                     <div style={{ background: isOverdue ? '#F5F5F5' : '#F5F5F5', padding: '5px 16px', fontSize: '12px', fontWeight: '700', color: isOverdue ? '#6D28D9' : '#0B0B0B' }}>
-                      {isOverdue ? '🔴 This assignment is overdue' : `✅ Graded — ${sub?.score} / ${a.max_score} (${scorePercent}%)`}
+                      {isOverdue ? 'This assignment is overdue' : `Graded — ${sub?.score} / ${a.max_score} (${scorePercent}%)`}
                     </div>
                   )}
 
@@ -315,10 +316,10 @@ export default function Assignments() {
                         <h4 style={{ fontSize: '16px', fontWeight: '700', color: '#0B0B0B', margin: '0 0 6px 0', lineHeight: '1.3' }}>{a.title}</h4>
                         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
                           {a.subject && <span style={{ fontSize: '12px', background: LIGHT_BLUE, color: BLUE, padding: '3px 10px', borderRadius: '20px', fontWeight: '600' }}>{a.subject}</span>}
-                          {isTeacher && a.profiles?.full_name && <span style={{ fontSize: '12px', color: TEXT_MUTED }}>👤 {a.profiles.full_name}</span>}
+                          {isTeacher && a.profiles?.full_name && <span style={{ fontSize: '12px', color: TEXT_MUTED, display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="user" size={12} color={TEXT_MUTED} />{a.profiles.full_name}</span>}
                           {a.due_date && (
                             <span style={{ fontSize: '12px', color: isOverdue ? '#6D28D9' : daysUntilDue <= 2 ? '#0B0B0B' : TEXT_MUTED, fontWeight: isOverdue || daysUntilDue <= 2 ? '600' : '400' }}>
-                              📅 {isOverdue ? 'Was due' : daysUntilDue === 0 ? 'Due today' : daysUntilDue === 1 ? 'Due tomorrow' : 'Due'} {new Date(a.due_date).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}
+                              <Icon name="calendar" size={12} color={TEXT_MUTED} style={{marginRight:5,verticalAlign:'-2px'}} />{isOverdue ? 'Was due' : daysUntilDue === 0 ? 'Due today' : daysUntilDue === 1 ? 'Due tomorrow' : 'Due'} {new Date(a.due_date).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}
                             </span>
                           )}
                           <span style={{ fontSize: '12px', color: TEXT_MUTED }}>Max score: {a.max_score}</span>
@@ -332,7 +333,7 @@ export default function Assignments() {
                           </div>
                         )}
                         <span style={{ fontSize: '12px', fontWeight: '700', color: sc.color, background: sc.bg, padding: '5px 12px', borderRadius: '20px', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                          {sc.icon} {sc.label}
+                          <Icon name={sc.icon} size={13} />{sc.label}
                         </span>
                         <span style={{ fontSize: '14px', color: TEXT_MUTED, transition: 'transform 0.2s', display: 'inline-block', transform: isExpanded ? 'rotate(180deg)' : 'none' }}>▾</span>
                       </div>
@@ -355,7 +356,7 @@ export default function Assignments() {
 
                       {!isTeacher && !sub && (
                         <div style={{ padding: '1.25rem 1.5rem', background: GREY_BG }}>
-                          <div style={{ fontSize: '13px', fontWeight: '700', color: '#0B0B0B', marginBottom: '12px' }}>📤 Submit your work</div>
+                          <div style={{ fontSize: '13px', fontWeight: '700', color: '#0B0B0B', marginBottom: '12px' }}>Submit your work</div>
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                             <div>
                               <label style={lbl}>Your answer</label>
@@ -365,12 +366,12 @@ export default function Assignments() {
                               <label style={lbl}>Or attach a file</label>
                               <div style={{ border: `2px dashed ${GREY_LIGHT}`, borderRadius: '10px', padding: '1rem', textAlign: 'center', background: '#fff' }}>
                                 <input type="file" style={{ fontSize: '13px', cursor: 'pointer' }} onChange={e => setSubmitForm({ ...submitForm, [a.id]: { ...submitForm[a.id], file: e.target.files[0] } })} />
-                                {submitForm[a.id]?.file && <p style={{ fontSize: '12px', color: '#0B0B0B', marginTop: '6px', fontWeight: '600' }}>📎 {submitForm[a.id].file.name}</p>}
+                                {submitForm[a.id]?.file && <p style={{ fontSize: '12px', color: '#0B0B0B', marginTop: '6px', fontWeight: '600' }}><Icon name="clipboard" size={12} style={{marginRight:4,verticalAlign:'-1px'}} />{submitForm[a.id].file.name}</p>}
                               </div>
                             </div>
                             <button onClick={() => submitAssignment(a.id)} disabled={submittingId === a.id}
                               style={{ padding: '12px', background: YELLOW, color: '#FFFFFF', border: 'none', borderRadius: '10px', fontSize: '14px', cursor: 'pointer', fontFamily: 'inherit', fontWeight: '700' }}>
-                              {submittingId === a.id ? '⏳ Submitting...' : '📤 Submit assignment'}
+                              {submittingId === a.id ? 'Submitting…' : 'Submit assignment'}
                             </button>
                           </div>
                         </div>
@@ -379,7 +380,7 @@ export default function Assignments() {
                       {sub && (
                         <div style={{ padding: '1.25rem 1.5rem', background: GREY_BG }}>
                           <div style={{ fontSize: '13px', fontWeight: '700', color: '#0B0B0B', marginBottom: '12px' }}>
-                            📨 Submission
+                            Submission
                             <span style={{ fontSize: '12px', color: TEXT_MUTED, fontWeight: '400', marginLeft: '4px' }}>
                               — {new Date(sub.submitted_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
                             </span>
@@ -391,7 +392,7 @@ export default function Assignments() {
                           )}
                           {sub.file_url && (
                             <a href={sub.file_url} target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: BLUE, fontWeight: '600', textDecoration: 'none', background: LIGHT_BLUE, padding: '7px 14px', borderRadius: '8px', marginBottom: '10px' }}>
-                              📎 View attached file ↗
+                              <Icon name="doc" size={13} style={{marginRight:5,verticalAlign:'-2px'}} />View attached file ↗
                             </a>
                           )}
                           {sub.feedback && (
@@ -405,7 +406,7 @@ export default function Assignments() {
                             <div style={{ marginTop: '12px', paddingTop: '12px', borderTop: `1px solid ${GREY_LIGHT}` }}>
                               {gradingId === sub.id ? (
                                 <div>
-                                  <div style={{ fontSize: '13px', fontWeight: '700', color: '#0B0B0B', marginBottom: '10px' }}>✏️ Grade this submission</div>
+                                  <div style={{ fontSize: '13px', fontWeight: '700', color: '#0B0B0B', marginBottom: '10px' }}>Grade this submission</div>
                                   <div style={{ display: 'grid', gridTemplateColumns: '140px 1fr', gap: '10px', marginBottom: '10px' }}>
                                     <div>
                                       <label style={lbl}>Score (max {a.max_score})</label>
@@ -418,7 +419,7 @@ export default function Assignments() {
                                   </div>
                                   <div style={{ display: 'flex', gap: '8px' }}>
                                     <button onClick={() => submitGrade(sub.id)} style={{ padding: '10px 22px', background: '#6D28D9', color: '#FFFFFF', border: 'none', borderRadius: '8px', fontSize: '13px', cursor: 'pointer', fontFamily: 'inherit', fontWeight: '700' }}>
-                                      ✅ Submit grade
+                                      Submit grade
                                     </button>
                                     <button onClick={() => setGradingId(null)} style={{ padding: '10px 18px', background: '#fff', color: TEXT_MUTED, border: `1px solid ${GREY_LIGHT}`, borderRadius: '8px', fontSize: '13px', cursor: 'pointer', fontFamily: 'inherit' }}>
                                       Cancel
@@ -427,7 +428,7 @@ export default function Assignments() {
                                 </div>
                               ) : (
                                 <button onClick={() => setGradingId(sub.id)} style={{ padding: '10px 22px', background: '#6D28D9', color: '#fff', border: 'none', borderRadius: '8px', fontSize: '13px', cursor: 'pointer', fontFamily: 'inherit', fontWeight: '700' }}>
-                                  ✏️ Grade this submission
+                                  Grade this submission
                                 </button>
                               )}
                             </div>

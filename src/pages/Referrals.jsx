@@ -3,6 +3,7 @@ import { supabase } from '../lib/supabase'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { BLUE, YELLOW, LIGHT_BLUE, GREY_BG, GREY_LIGHT, TEXT_MUTED, DARK_BLUE } from '../styles/colors'
+import Icon from '../components/Icon'
 import NavBar from '../components/NavBar'
 import Footer from '../components/Footer'
 import referralsImg from '../assets/images/referrals.png'
@@ -109,7 +110,7 @@ export default function Referrals() {
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem', marginBottom: '1.75rem', flexWrap: 'wrap' }}>
             <div>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#F5F5F5', color: YELLOW, fontSize: '11px', fontWeight: '700', letterSpacing: '1px', textTransform: 'uppercase', padding: '4px 12px', borderRadius: '20px', marginBottom: '10px' }}>
-                🎁 Refer & Earn
+                <Icon name="gift" size={13} style={{verticalAlign:'-2px'}} /> Refer & Earn
               </div>
               <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '26px' : '34px', color: '#0B0B0B', marginBottom: '8px', fontWeight: '700', lineHeight: '1.2' }}>
                 Invite friends,<br />earn rewards together
@@ -124,12 +125,12 @@ export default function Referrals() {
 
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'repeat(3, 1fr)' : 'repeat(3, 200px)', gap: '10px' }}>
             {[
-              ['🤝', rewards.length, 'Total referrals'],
-              ['⏳', pendingCount, 'Pending rewards'],
-              ['✅', earnedCount, 'Rewards earned'],
+              ['users', rewards.length, 'Total referrals'],
+              ['clock', pendingCount, 'Pending rewards'],
+              ['checkCircle', earnedCount, 'Rewards earned'],
             ].map(([icon, value, label]) => (
               <div key={label} style={{ background: '#F5F5F5', border: '1px solid #E2E8F0', borderRadius: '12px', padding: isMobile ? '1rem' : '1.25rem', textAlign: 'center' }}>
-                <div style={{ fontSize: isMobile ? '20px' : '24px', marginBottom: '6px' }}>{icon}</div>
+                <div style={{ marginBottom: '6px', color: '#6D28D9', display: 'flex', justifyContent: 'center' }}><Icon name={icon} size={isMobile ? 20 : 24} /></div>
                 <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '24px' : '32px', fontWeight: '700', color: '#0B0B0B', lineHeight: 1 }}>{value}</div>
                 <div style={{ fontSize: '11px', color: 'rgba(0,0,0,0.7)', marginTop: '5px', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: '600' }}>{label}</div>
               </div>
@@ -142,7 +143,7 @@ export default function Referrals() {
 
         <div style={{ background: '#fff', borderRadius: '16px', border: '1px solid #E2E8F0', padding: isMobile ? '1.25rem' : '2rem', marginBottom: '1.5rem', boxShadow: '0 4px 20px rgba(0,0,0,0.06)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
-            <span style={{ fontSize: '22px' }}>🔗</span>
+            <Icon name="gift" size={20} color="#6D28D9" />
             <h3 style={{ fontSize: '17px', fontWeight: '700', color: '#0B0B0B', margin: 0 }}>Your referral link</h3>
           </div>
           <p style={{ fontSize: '13px', color: TEXT_MUTED, marginBottom: '16px', marginTop: '4px' }}>
@@ -156,7 +157,7 @@ export default function Referrals() {
             />
             <button onClick={copyLink}
               style={{ padding: '10px 20px', background: copied ? '#0B0B0B' : '#DC2626', color: '#FFFFFF', border: 'none', borderRadius: '8px', fontSize: '13px', cursor: 'pointer', fontFamily: 'inherit', fontWeight: '700', whiteSpace: 'nowrap', flexShrink: 0, transition: 'background 0.2s', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              {copied ? '✓ Copied!' : '📋 Copy link'}
+              {copied ? 'Copied!' : 'Copy link'}
             </button>
           </div>
 
@@ -164,7 +165,7 @@ export default function Referrals() {
             <div onClick={copyCode} title="Tap to copy your code" style={{ display: 'flex', alignItems: 'center', gap: '8px', background: LIGHT_BLUE, borderRadius: '10px', padding: '10px 16px', border: `1px solid #E2E8F0`, cursor: 'pointer' }}>
               <span style={{ fontSize: '12px', color: TEXT_MUTED, fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Your code</span>
               <span style={{ fontSize: '18px', fontWeight: '700', color: BLUE, letterSpacing: '3px', fontFamily: 'monospace' }}>{referralCode}</span>
-              <span style={{ fontSize: '12px', color: codeCopied ? '#0B0B0B' : TEXT_MUTED, fontWeight: '700' }}>{codeCopied ? '✓ Copied' : '📋'}</span>
+              <span style={{ fontSize: '12px', color: codeCopied ? '#0B0B0B' : TEXT_MUTED, fontWeight: '700' }}>{codeCopied ? 'Copied' : 'Copy'}</span>
             </div>
             <p style={{ fontSize: '12px', color: TEXT_MUTED, margin: 0 }}>Friends can also type this code manually at signup</p>
           </div>
@@ -176,7 +177,7 @@ export default function Referrals() {
                 <button onClick={nativeShare}
                   style={{ display: 'flex', alignItems: 'center', gap: '7px', padding: isMobile ? '10px 14px' : '11px 20px', background: '#6D28D9', color: '#FFFFFF', border: 'none', borderRadius: '10px', fontSize: isMobile ? '13px' : '14px', cursor: 'pointer', fontFamily: 'inherit', fontWeight: '700', boxShadow: '0 2px 8px rgba(0,0,0,0.35)' }}
                 >
-                  <span style={{ fontSize: '17px' }}>📤</span>
+                  <Icon name="upload" size={17} color="#6D28D9" />
                   Share…
                 </button>
               )}
@@ -201,20 +202,20 @@ export default function Referrals() {
 
         <div style={{ background: '#fff', borderRadius: '16px', border: `1px solid ${GREY_LIGHT}`, padding: isMobile ? '1.25rem' : '1.75rem', marginBottom: '1.5rem', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
           <h3 style={{ fontSize: '16px', fontWeight: '700', color: '#0B0B0B', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            💡 How it works
+            How it works
           </h3>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, minmax(0, 1fr))', gap: isMobile ? '0' : '1rem', position: 'relative' }}>
             {[
-              { icon: '🔗', step: '1', title: 'Share your link', desc: 'Send your unique link to friends via WhatsApp, Facebook, or email — any channel works.' },
-              { icon: '📝', step: '2', title: 'They sign up', desc: 'Your friend registers on Stuumo using your link. Your code is automatically applied.' },
-              { icon: '🎁', step: '3', title: 'You both earn', desc: 'Once they complete their first booking, you earn a reward automatically.' },
+              { icon: 'gift', step: '1', title: 'Share your link', desc: 'Send your unique link to friends via WhatsApp, Facebook, or email — any channel works.' },
+              { icon: 'edit', step: '2', title: 'They sign up', desc: 'Your friend registers on Stuumo using your link. Your code is automatically applied.' },
+              { icon: 'gift', step: '3', title: 'You both earn', desc: 'Once they complete their first booking, you earn a reward automatically.' },
             ].map(({ icon, step, title, desc }, i) => (
               <div key={title} style={{ display: 'flex', flexDirection: isMobile ? 'row' : 'column', gap: isMobile ? '14px' : '10px', alignItems: isMobile ? 'flex-start' : 'center', textAlign: isMobile ? 'left' : 'center', padding: isMobile ? '1rem 0' : '1.25rem', borderBottom: isMobile && i < 2 ? `1px solid ${GREY_LIGHT}` : 'none', position: 'relative' }}>
                 {!isMobile && i < 2 && (
                   <div style={{ position: 'absolute', right: '-0.5rem', top: '50%', transform: 'translateY(-50%)', fontSize: '20px', color: GREY_LIGHT, zIndex: 1 }}>→</div>
                 )}
                 <div style={{ width: isMobile ? '48px' : '60px', height: isMobile ? '48px' : '60px', borderRadius: '50%', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: isMobile ? '22px' : '28px', flexShrink: 0, position: 'relative' }}>
-                  {icon}
+                  <Icon name={icon} size={20} color="#6D28D9" />
                   <div style={{ position: 'absolute', top: '-4px', right: '-4px', width: '20px', height: '20px', borderRadius: '50%', background: '#6D28D9', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', fontWeight: '700', color: '#fff', border: '2px solid #fff' }}>{step}</div>
                 </div>
                 <div>
@@ -229,7 +230,7 @@ export default function Referrals() {
         <div style={{ background: '#fff', borderRadius: '16px', border: `1px solid ${GREY_LIGHT}`, overflow: 'hidden', boxShadow: '0 2px 8px rgba(0,0,0,0.04)', marginBottom: '1.5rem' }}>
           <div style={{ background: '#F5F5F5', padding: '1rem 1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ fontSize: '18px' }}>👥</span>
+              <Icon name="users" size={18} color="#6D28D9" />
               <h3 style={{ color: '#0B0B0B', fontSize: '15px', fontWeight: '700', margin: 0 }}>Your referrals</h3>
             </div>
             {rewards.length > 0 && (
@@ -246,14 +247,14 @@ export default function Referrals() {
             </div>
           ) : rewards.length === 0 ? (
             <div style={{ padding: '3rem 2rem', textAlign: 'center' }}>
-              <div style={{ fontSize: '52px', marginBottom: '1rem' }}>📨</div>
+              <div style={{ marginBottom: '1rem', color: '#C4B5FD', display: 'flex', justifyContent: 'center' }}><Icon name="gift" size={46} strokeWidth={1.5} /></div>
               <h4 style={{ fontSize: '17px', fontWeight: '700', color: '#0B0B0B', marginBottom: '8px' }}>No referrals yet</h4>
               <p style={{ fontSize: '14px', color: TEXT_MUTED, marginBottom: '1.5rem', maxWidth: '320px', margin: '0 auto 1.5rem' }}>
                 Share your referral link to start earning rewards when friends join Stuumo.
               </p>
               <button onClick={shareWhatsApp}
                 style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '12px 24px', background: '#6D28D9', color: '#FFFFFF', border: 'none', borderRadius: '10px', fontSize: '14px', cursor: 'pointer', fontFamily: 'inherit', fontWeight: '700' }}>
-                <span style={{ fontSize: '18px' }}>💬</span> Share on WhatsApp
+                <Icon name="chat" size={18} color="#fff" style={{verticalAlign:'-3px',marginRight:2}} /> Share on WhatsApp
               </button>
             </div>
           ) : (
@@ -278,7 +279,7 @@ export default function Referrals() {
                     </div>
                   </div>
                   <span style={{ fontSize: '12px', padding: '5px 14px', borderRadius: '20px', fontWeight: '700', flexShrink: 0, background: r.reward_status === 'pending' ? '#F5F5F5' : '#F5F5F5', color: r.reward_status === 'pending' ? '#0B0B0B' : '#0B0B0B', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                    {r.reward_status === 'pending' ? '⏳ Pending' : '✅ Earned'}
+                    {r.reward_status === 'pending' ? 'Pending' : 'Earned'}
                   </span>
                 </div>
               ))}
@@ -287,14 +288,14 @@ export default function Referrals() {
         </div>
 
         <div style={{ background: '#fff', borderRadius: '16px', border: `1px solid ${GREY_LIGHT}`, padding: isMobile ? '1.25rem' : '1.5rem', marginBottom: '1.5rem', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
-          <h3 style={{ fontSize: '15px', fontWeight: '700', color: '#0B0B0B', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '8px' }}>🏆 Reward statuses explained</h3>
+          <h3 style={{ fontSize: '15px', fontWeight: '700', color: '#0B0B0B', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '8px' }}><Icon name="trophy" size={17} color="#6D28D9" />Reward statuses explained</h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             {[
-              { bg: '#F5F5F5', color: '#0B0B0B', icon: '⏳', label: 'Pending', desc: "Your friend signed up but hasn't completed their first booking yet." },
-              { bg: '#F5F5F5', color: '#0B0B0B', icon: '✅', label: 'Earned', desc: 'Your friend completed their first booking. Your reward has been credited.' },
+              { bg: '#F5F5F5', color: '#0B0B0B', icon: 'clock', label: 'Pending', desc: "Your friend signed up but hasn't completed their first booking yet." },
+              { bg: '#F5F5F5', color: '#0B0B0B', icon: 'checkCircle', label: 'Earned', desc: 'Your friend completed their first booking. Your reward has been credited.' },
             ].map(({ bg, color, icon, label, desc }) => (
               <div key={label} style={{ display: 'flex', gap: '12px', alignItems: 'flex-start', padding: '12px 14px', background: bg + '40', borderRadius: '10px', border: `1px solid ${bg}` }}>
-                <span style={{ fontSize: '20px', flexShrink: 0 }}>{icon}</span>
+                <span style={{ flexShrink: 0, color: '#6D28D9' }}><Icon name={icon} size={20} /></span>
                 <div>
                   <div style={{ fontSize: '13px', fontWeight: '700', color, marginBottom: '2px' }}>{label}</div>
                   <div style={{ fontSize: '13px', color: TEXT_MUTED, lineHeight: '1.5' }}>{desc}</div>
@@ -305,7 +306,7 @@ export default function Referrals() {
         </div>
 
         <div style={{ background: LIGHT_BLUE, borderRadius: '12px', padding: '1rem 1.25rem', border: `1px solid #E2E8F0`, display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
-          <span style={{ fontSize: '18px', flexShrink: 0 }}>💡</span>
+          <Icon name="star" size={18} color="#6D28D9" style={{ flexShrink: 0 }} />
           <p style={{ fontSize: '13px', color: '#0B0B0B', lineHeight: '1.7', margin: 0 }}>
             Rewards are only granted for sign-ups through your unique referral link or code. Off-platform referrals don't qualify and may violate our Terms of Service.
           </p>
