@@ -7,7 +7,7 @@ import {
   BLUE, YELLOW, DARK_BLUE, LIGHT_BLUE, GREY_BG, GREY_LIGHT,
   TEXT, TEXT_MUTED, GRADIENT_BLUE, GRADIENT_HERO,
   SHADOW_LG, SHADOW_XL, SHADOW_BLUE, SHADOW_YELLOW,
-  TRANSITION, BORDER,
+  TRANSITION, BORDER, PURPLE_TINT,
 } from '../styles/colors'
 import Icon from '../components/Icon'
 import NavBar from '../components/NavBar'
@@ -266,7 +266,7 @@ function BookingConfirmation({ booking, teacher, navigate }) {
             { icon: 'video', step: '4', title: 'Start your session',     desc: 'Once paid, message your teacher and join the private video call.' },
           ].map(({ icon, step, title, desc }) => (
             <div key={step} style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
-              <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', flexShrink: 0 }}>{icon}</div>
+              <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: PURPLE_TINT, color: '#6D28D9', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Icon name={icon} size={22} /></div>
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: '14px', fontWeight: '700', color: TEXT, marginBottom: '3px' }}>{title}</div>
                 <div style={{ fontSize: '13px', color: TEXT_MUTED, lineHeight: '1.6' }}>{desc}</div>
@@ -1016,7 +1016,7 @@ export default function Booking() {
                     ['star', 'Rated by real learners',  'Read reviews before booking'],
                   ].map(([icon, title, desc]) => (
                     <div key={title} style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-                      <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px', flexShrink: 0 }}>{icon}</div>
+                      <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: PURPLE_TINT, color: '#6D28D9', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Icon name={icon} size={18} /></div>
                       <div>
                         <div style={{ fontSize: '13px', fontWeight: '700', color: TEXT }}>{title}</div>
                         <div style={{ fontSize: '12px', color: TEXT_MUTED, marginTop: '2px' }}>{desc}</div>
