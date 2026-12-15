@@ -775,7 +775,10 @@ export default function Booking() {
                           </div>
                           <div style={{ fontSize: '13px', color: TEXT_MUTED, marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '5px' }}><Icon name="pin" size={13} color={TEXT_MUTED} />{selectedTeacher.profiles?.city}, {selectedTeacher.profiles?.country}</div>
                           <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap', marginBottom: '8px' }}>
-                            {selectedTeacher.subjects?.map(s => <span key={s} style={{ fontSize: '12px', background: '#fff', color: BLUE, padding: '3px 10px', borderRadius: '50px', border: `1px solid ${BLUE}`, fontWeight: '600' }}>{s}</span>)}
+                            {selectedTeacher.subjects?.slice(0, 5).map(s => <span key={s} style={{ fontSize: '12px', background: '#fff', color: BLUE, padding: '3px 10px', borderRadius: '50px', border: `1px solid ${BLUE}`, fontWeight: '600' }}>{s}</span>)}
+                            {selectedTeacher.subjects?.length > 5 && (
+                              <span style={{ fontSize: '12px', background: PURPLE_TINT, color: '#6D28D9', padding: '3px 10px', borderRadius: '50px', fontWeight: '700' }}>+{selectedTeacher.subjects.length - 5} more</span>
+                            )}
                           </div>
                           <div style={{ display: 'flex', gap: '14px', alignItems: 'center', flexWrap: 'wrap' }}>
                             {selectedTeacher.hourly_rate > 0 && <span style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '16px', fontWeight: '700', color: BLUE }}>GH₵ {selectedTeacher.hourly_rate}/session</span>}
