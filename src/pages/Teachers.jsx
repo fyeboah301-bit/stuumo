@@ -480,7 +480,7 @@ function TeacherCard({ teacher, selectedSubject, setSelectedSubject }) {
           <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '12px' }}>
             {isVerifiedPro && <span style={{ fontSize: '11px', background: '#F5F5F5', color: '#0B0B0B', padding: '3px 10px', borderRadius: '50px', fontWeight: '800' }}><Icon name="shield" size={11} style={{marginRight:4,verticalAlign:"-1px"}} />Verified Pro</span>}
             {isTopRated && <span style={{ fontSize: '11px', background: '#F5F5F5', color: '#0B0B0B', padding: '3px 10px', borderRadius: '50px', fontWeight: '800' }}><Icon name="star" size={11} style={{marginRight:4,verticalAlign:"-1px"}} />Top Rated</span>}
-            {isNew && <span style={{ fontSize: '11px', background: '#F5F5F5', color: '#0B0B0B', padding: '3px 10px', borderRadius: '50px', fontWeight: '800' }}><Icon name="plus" size={11} style={{marginRight:4,verticalAlign:"-1px"}} />New</span>}
+            {isNew && <span style={{ fontSize: '11px', background: '#F5F5F5', color: '#0B0B0B', padding: '3px 10px', borderRadius: '50px', fontWeight: '800' }}>New</span>}
           </div>
         )}
         <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start', marginBottom: '14px' }}>

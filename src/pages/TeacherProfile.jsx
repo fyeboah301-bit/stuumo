@@ -175,7 +175,7 @@ export default function TeacherProfile() {
               {isVerifiedPro && <Badge label="Verified Pro" icon="shield" bg="#F5F5F5" color="#0B0B0B" />}
               {isTopRated && <Badge label="Top Rated" icon="star" bg="#F5F5F5" color="#0B0B0B" />}
               {isBackgroundChecked && <Badge label="Background Checked" icon="shield" bg="#F5F5F5" color="#0B0B0B" />}
-              {isNewTeacher && <Badge label="New Teacher" icon="plus" bg="#F5F5F5" color="#0B0B0B" />}
+              {isNewTeacher && <Badge label="New Teacher" icon="" bg="#F5F5F5" color="#0B0B0B" />}
             </div>
           )}
 
@@ -526,7 +526,7 @@ export default function TeacherProfile() {
 }
 
 function Badge({ label, icon, bg, color }) {
-  return <span style={{ fontSize: '12px', background: bg, color, padding: '4px 12px', borderRadius: '50px', fontWeight: '800', display: 'inline-flex', alignItems: 'center', gap: '5px', letterSpacing: '0.02em' }}><Icon name={icon} size={12} />{label}</span>
+  return <span style={{ fontSize: '12px', background: bg, color, padding: '4px 12px', borderRadius: '50px', fontWeight: '800', display: 'inline-flex', alignItems: 'center', gap: '5px', letterSpacing: '0.02em' }}>{icon ? <Icon name={icon} size={12} /> : null}{label}</span>
 }
 
 function TrustPill({ label, icon, bg }) {

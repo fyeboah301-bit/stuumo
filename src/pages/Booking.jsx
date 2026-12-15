@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { supabase } from '../lib/supabase'
 import { capture } from '../lib/analytics'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
@@ -28,6 +28,60 @@ const MESSAGE_TEMPLATES = [
 ]
 
 const DAYS_FULL  = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+
+function SubjectMultiSelect({ subjects, value, onChange }) {
+  const [open, setOpen] = useState(false)
+  const [q, setQ] = useState('')
+  const ref = useRef(null)
+  const selected = value.split(',').map(x => x.trim()).filter(Boolean)
+  useEffect(() => {
+    const h = e => { if (ref.current && !ref.current.contains(e.target)) setOpen(false) }
+    document.addEventListener('mousedown', h)
+    return () => document.removeEventListener('mousedown', h)
+  }, [])
+  const toggle = (sub) => {
+    const next = selected.includes(sub) ? selected.filter(x => x !== sub) : [...selected, sub]
+    onChange(next.join(', '))
+  }
+  const filtered = subjects.filter(sub => sub.toLowerCase().includes(q.toLowerCase().trim()))
+  return (
+    <div ref={ref} style={{ position: 'relative' }}>
+      {selected.length > 0 && (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '8px' }}>
+          {selected.map(sub => (
+            <span key={sub} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '13px', background: '#6D28D9', color: '#fff', padding: '6px 8px 6px 14px', borderRadius: '50px', fontWeight: '600' }}>
+              {sub}
+              <button type="button" onClick={() => toggle(sub)} aria-label={`Remove ${sub}`} style={{ display: 'flex', background: 'rgba(255,255,255,0.25)', border: 'none', borderRadius: '50%', padding: '2px', cursor: 'pointer', color: '#fff' }}><Icon name="x" size={12} strokeWidth={2.5} /></button>
+            </span>
+          ))}
+        </div>
+      )}
+      <div onClick={() => setOpen(true)} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '12px 14px', border: BORDER, borderRadius: '14px', background: '#fff', cursor: 'text' }}>
+        <Icon name="search" size={16} color={TEXT_MUTED} />
+        <input value={q} onChange={e => { setQ(e.target.value); setOpen(true) }} onFocus={() => setOpen(true)}
+          placeholder={selected.length ? 'Add another subject\u2026' : 'Search subjects\u2026'}
+          style={{ flex: 1, border: 'none', outline: 'none', fontSize: '14px', fontFamily: 'inherit', background: 'transparent', color: TEXT, minWidth: 0 }} />
+        <Icon name="chevronDown" size={16} color={TEXT_MUTED} style={{ transform: open ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
+      </div>
+      {open && (
+        <div style={{ position: 'absolute', top: 'calc(100% + 6px)', left: 0, right: 0, zIndex: 30, background: '#fff', border: BORDER, borderRadius: '14px', boxShadow: SHADOW_LG, maxHeight: '240px', overflowY: 'auto', padding: '6px' }}>
+          {filtered.length === 0 ? (
+            <div style={{ padding: '12px 14px', fontSize: '13px', color: TEXT_MUTED }}>No subjects match that search.</div>
+          ) : filtered.map(sub => {
+            const on = selected.includes(sub)
+            return (
+              <button type="button" key={sub} onClick={() => toggle(sub)}
+                style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', padding: '10px 12px', background: on ? PURPLE_TINT : 'transparent', border: 'none', borderRadius: '10px', fontSize: '14px', color: on ? '#6D28D9' : TEXT, fontWeight: on ? '700' : '500', cursor: 'pointer', fontFamily: 'inherit', textAlign: 'left' }}>
+                {sub}
+                {on && <Icon name="check" size={15} strokeWidth={3} color="#6D28D9" />}
+              </button>
+            )
+          })}
+        </div>
+      )}
+    </div>
+  )
+}
 
 const toMin  = (t) => { const [h, m] = t.slice(0, 5).split(':').map(Number); return h * 60 + m }
 const toHHMM = (min) => `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`
@@ -848,20 +902,7 @@ export default function Booking() {
                     <div>
                       <label style={lbl}>Subject(s) needed</label>
                       {selectedTeacher?.subjects?.length > 0 ? (
-                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', padding: '14px', border: BORDER, borderRadius: '14px', background: GREY_BG }}>
-                          {selectedTeacher.subjects.map(s => {
-                            const selected = form.subject.split(',').map(x => x.trim()).filter(Boolean).includes(s)
-                            return (
-                              <label key={s} style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '13px', cursor: 'pointer', padding: '8px 16px', borderRadius: '50px', background: selected ? '#6D28D9' : '#fff', color: selected ? '#fff' : TEXT, border: `1px solid ${selected ? '#6D28D9' : GREY_LIGHT}`, fontWeight: selected ? '700' : '400', transition: TRANSITION, boxShadow: selected ? SHADOW_BLUE : 'none' }}>
-                                <input type="checkbox" checked={selected} onChange={e => {
-                                  const cur = form.subject.split(',').map(x => x.trim()).filter(Boolean)
-                                  setForm({ ...form, subject: (e.target.checked ? [...cur, s] : cur.filter(x => x !== s)).join(', ') })
-                                }} style={{ display: 'none' }} />
-                                {s}
-                              </label>
-                            )
-                          })}
-                        </div>
+                        <SubjectMultiSelect subjects={selectedTeacher.subjects} value={form.subject} onChange={v => setForm({ ...form, subject: v })} />
                       ) : (
                         <input style={inp} placeholder="e.g. Mathematics, Physics" value={form.subject} onChange={e => setForm({ ...form, subject: e.target.value })} required />
                       )}
