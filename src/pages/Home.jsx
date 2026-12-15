@@ -301,7 +301,7 @@ function SessionCard({ session, isMobile }) {
 }
 
 export default function Home() {
-  usePageMeta('Find Verified Teachers', 'Connect with verified, certificate-checked teachers worldwide for private online sessions and live group classes.')
+  usePageMeta('Find Verified Teachers', 'Connect with verified, certificate-checked teachers across Ghana for private online sessions and live group classes.')
 
   const [sessionCount, setSessionCount]       = useState(0)
   const [teacherCount, setTeacherCount]       = useState(0)
@@ -379,7 +379,7 @@ export default function Home() {
             Find the <span style={{ color: YELLOW, fontStyle: 'italic' }}>right teacher</span> for every learner
           </h1>
           <p style={{ fontSize: isMobile ? '15px' : '17px', color: 'rgba(255,255,255,0.8)', lineHeight: '1.75', marginBottom: '2rem', maxWidth: '520px' }}>
-            Stuumo connects verified, certificate-checked teachers with parents and learners worldwide — for private online sessions and live group classes.
+            Stuumo connects verified, certificate-checked teachers with parents and learners across Ghana — for private online sessions and live group classes.
           </p>
           <div style={{ display: 'flex', gap: '10px', flexDirection: isMobile ? 'column' : 'row', flexWrap: 'wrap', marginBottom: '2.5rem' }}>
             {[
@@ -603,7 +603,7 @@ export default function Home() {
             The right teacher is waiting for you
           </h2>
           <p style={{ fontSize: isMobile ? '14px' : '16px', color: 'rgba(0,0,0,0.75)', marginBottom: '2.5rem', lineHeight: '1.7' }}>
-            Join thousands of learners worldwide finding verified, trusted teachers on Stuumo.
+            Join learners across Ghana finding verified, trusted teachers on Stuumo.
           </p>
           <div style={{ display: 'flex', gap: '10px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link to="/register"

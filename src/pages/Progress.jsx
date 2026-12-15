@@ -118,7 +118,7 @@ export default function Progress() {
   const Avatar = ({ c, size }) => (
     c?.avatar_url
       ? <img src={c.avatar_url} alt="" style={{ width: size, height: size, borderRadius: '50%', objectFit: 'cover', flexShrink: 0, border: `2px solid ${GREY_LIGHT}` }} />
-      : <div style={{ width: size, height: size, borderRadius: '50%', background: GRADIENT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: size * 0.4, fontWeight: '800', color: '#fff', flexShrink: 0 }}>{initial(c)}</div>
+      : <div style={{ width: size, height: size, borderRadius: '50%', background: 'linear-gradient(135deg, #6D28D9 0%, #5B21B6 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: size * 0.4, fontWeight: '800', color: '#fff', flexShrink: 0 }}>{initial(c)}</div>
   )
 
   const AddCard = () => (
@@ -150,7 +150,7 @@ export default function Progress() {
           {selectedChild && children.length > 1 && (
             <button onClick={() => { setSelectedChild(null); setShowAdd(false) }} style={{ background: 'none', border: 'none', color: BLUE, fontSize: '13px', fontWeight: '700', cursor: 'pointer', fontFamily: 'inherit', padding: 0, marginBottom: '10px' }}>‹ All children</button>
           )}
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#F5F5F5', border: '1px solid #E2E8F0', color: YELLOW, fontSize: '11px', fontWeight: '700', letterSpacing: '0.08em', textTransform: 'uppercase', padding: '4px 14px', borderRadius: '50px', marginBottom: '10px' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#EDE9FE', border: '1px solid #DDD6FE', color: '#5B21B6', fontSize: '11px', fontWeight: '700', letterSpacing: '0.08em', textTransform: 'uppercase', padding: '4px 14px', borderRadius: '50px', marginBottom: '10px' }}>
             👨‍👩‍👧 My Children
           </div>
           <h1 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '26px' : '34px', color: '#0B0B0B', margin: 0, fontWeight: '700', letterSpacing: '-0.02em', lineHeight: '1.15' }}>
@@ -204,7 +204,7 @@ export default function Progress() {
                         <div style={{ fontSize: '16px', fontWeight: '800', color: TEXT, letterSpacing: '-0.01em', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{child.full_name}</div>
                         <div style={{ fontSize: '12px', color: TEXT_MUTED, marginTop: '2px' }}>{child.grade || 'No grade set'}</div>
                       </div>
-                      <span style={{ fontSize: '20px', color: GREY_LIGHT }}>›</span>
+                      <span style={{ fontSize: '20px', color: '#C4B5FD' }}>›</span>
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '8px' }}>
                       {[
@@ -212,8 +212,8 @@ export default function Progress() {
                         ['Avg grade', s.avg != null ? `${s.avg}%` : '—'],
                         ['Certificates', s.certs || 0],
                       ].map(([label, val]) => (
-                        <div key={label} style={{ background: GREY_BG, border: BORDER, borderRadius: '12px', padding: '10px 8px', textAlign: 'center' }}>
-                          <div style={{ fontSize: '15px', fontWeight: '800', color: BLUE, lineHeight: 1.1 }}>{val}</div>
+                        <div key={label} style={{ background: '#F5F3FF', border: '1px solid #EDE9FE', borderRadius: '12px', padding: '10px 8px', textAlign: 'center' }}>
+                          <div style={{ fontSize: '15px', fontWeight: '800', color: '#6D28D9', lineHeight: 1.1 }}>{val}</div>
                           <div style={{ fontSize: '10px', color: TEXT_MUTED, fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.04em', marginTop: '4px' }}>{label}</div>
                         </div>
                       ))}

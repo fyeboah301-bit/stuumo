@@ -28,7 +28,7 @@ function useIsMobile() {
 }
 
 export default function Teachers() {
-  usePageMeta('Find Teachers', 'Browse verified, certificate-checked teachers worldwide. Filter by subject, level, location and rating.')
+  usePageMeta('Find Teachers', 'Browse verified, certificate-checked teachers across Ghana. Filter by subject, level, city and rating.')
 
   const { user, profile } = useAuth()
   const navigate = useNavigate()
@@ -99,7 +99,6 @@ export default function Teachers() {
   }
 
   const cities = [...new Set(teachers.map(t => t.profiles?.city).filter(Boolean))].sort()
-  const countries = [...new Set(teachers.map(t => t.profiles?.country).filter(Boolean))].sort()
 
   const activeFilterCount = [
     filters.hasVideos, filters.hasCerts, filters.eduLevels.length,
@@ -209,10 +208,6 @@ export default function Teachers() {
       <div>
         <div style={sectionLabel}>Location</div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <select value={filters.country} onChange={e => setFilter('country', e.target.value)} style={{ ...filterInput, cursor: 'pointer' }}>
-            <option value="">All countries</option>
-            {countries.map(c => <option key={c} value={c}>{c}</option>)}
-          </select>
           <select value={filters.city} onChange={e => setFilter('city', e.target.value)} style={{ ...filterInput, cursor: 'pointer' }}>
             <option value="">All cities</option>
             {cities.map(c => <option key={c} value={c}>{c}</option>)}
@@ -280,7 +275,7 @@ export default function Teachers() {
             Find your perfect teacher
           </h1>
           <p style={{ fontSize: isMobile ? '14px' : '16px', color: 'rgba(0,0,0,0.75)', marginBottom: '1.75rem', maxWidth: '480px', lineHeight: '1.6' }}>
-            Search from verified, certificate-checked teachers worldwide
+            Search from verified, certificate-checked teachers across Ghana
           </p>
           <div style={{ background: '#fff', borderRadius: '16px', display: 'flex', alignItems: 'center', boxShadow: SHADOW_XL, overflow: 'hidden', maxWidth: '600px' }}>
             <div style={{ padding: '0 16px', fontSize: '18px', color: TEXT_MUTED, flexShrink: 0 }}>🔍</div>
@@ -339,7 +334,6 @@ export default function Teachers() {
                 {filters.eduLevels.map(lvl => <FilterChip key={lvl} label={lvl} onRemove={() => setFilter('eduLevels', filters.eduLevels.filter(x => x !== lvl))} />)}
                 {filters.hasVideos && <FilterChip label="Has video" onRemove={() => setFilter('hasVideos', false)} />}
                 {filters.minRating && <FilterChip label={`⭐ ${filters.minRating}+`} onRemove={() => setFilter('minRating', '')} />}
-                {filters.country && <FilterChip label={filters.country} onRemove={() => setFilter('country', '')} />}
                 {filters.city && <FilterChip label={filters.city} onRemove={() => setFilter('city', '')} />}
                 {filters.teachingLevel && <FilterChip label={filters.teachingLevel} onRemove={() => setFilter('teachingLevel', '')} />}
                 {(filters.minPrice || filters.maxPrice) && <FilterChip label={`GH₵ ${filters.minPrice || '0'}–${filters.maxPrice || '∞'}`} onRemove={() => { setFilter('minPrice', ''); setFilter('maxPrice', '') }} />}

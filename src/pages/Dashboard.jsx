@@ -345,8 +345,7 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
 
   const glance = [
     { label: 'Requests', value: pending, onClick: () => navigate('/booking-requests') },
-    { label: 'Unread', value: unreadMessages, onClick: () => navigate('/messages') },
-    { label: 'Next session', value: nextSession ? fmtSession(nextSession) : 'None', onClick: () => navigate('/sessions') },
+    { label: 'Unread messages', value: unreadMessages, onClick: () => navigate('/messages') },
   ]
 
   const steps = [
@@ -367,7 +366,7 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
           <h2 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '24px', fontWeight: '700', color: '#0B0B0B', margin: '0 0 8px', lineHeight: 1.2, letterSpacing: '-0.01em', maxWidth: '520px' }}>{hero.title}</h2>
           {hero.isSession ? (
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: '#EDE9FE', border: '1px solid #DDD6FE', color: '#5B21B6', borderRadius: '10px', padding: '8px 14px', fontSize: '16px', fontWeight: '800', margin: '2px 0 18px' }}>
-              <span style={{ fontSize: '16px' }}>🗓️</span>{hero.sub}
+              <span style={{ fontSize: '16px' }}>📅</span>{hero.sub}
             </div>
           ) : (
             <p style={{ fontSize: '14px', color: 'rgba(0,0,0,0.75)', margin: '0 0 18px', lineHeight: 1.6, maxWidth: '460px' }}>{hero.sub}</p>
