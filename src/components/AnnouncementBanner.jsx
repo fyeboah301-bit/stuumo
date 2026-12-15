@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
+import Icon from './Icon'
 import { useAuth } from '../context/AuthContext'
 
 export default function AnnouncementBanner() {
@@ -32,7 +33,7 @@ export default function AnnouncementBanner() {
       {visible.map(a => (
         <div key={a.id} style={{ background: '#F5F5F5', border: '1px solid #6D28D9', borderRadius: '10px', padding: '12px 16px', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem' }}>
           <div>
-            <div style={{ fontWeight: '700', fontSize: '14px', color: '#0B0B0B', marginBottom: '2px' }}>📢 {a.title}</div>
+            <div style={{ fontWeight: '700', fontSize: '14px', color: '#0B0B0B', marginBottom: '2px' }}>{a.title}</div>
             <div style={{ fontSize: '13px', color: '#0B0B0B', lineHeight: '1.5' }}>{a.message}</div>
           </div>
           <button

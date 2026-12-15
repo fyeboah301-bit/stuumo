@@ -3,6 +3,7 @@ import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 import { COUNTRIES, CITIES } from '../lib/locations'
 import { BLUE, DARK_BLUE, YELLOW, GREY_BG, TEXT_MUTED } from '../styles/colors'
+import Icon from './Icon'
 
 const lbl = { fontSize: '11px', fontWeight: '700', color: TEXT_MUTED, display: 'block', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.5px' }
 const inp = { width: '100%', padding: '11px 14px', border: '1.5px solid #E2E8F0', borderRadius: '10px', fontSize: '14px', fontFamily: 'inherit', outline: 'none', boxSizing: 'border-box', background: '#fff', color: '#0B0B0B' }
@@ -56,7 +57,7 @@ function FieldTile({ label, value, icon }) {
   return (
     <div style={{ background: GREY_BG, borderRadius: '10px', padding: '12px 14px', border: '1px solid #E2E8F0' }}>
       <div style={{ fontSize: '11px', fontWeight: '700', color: TEXT_MUTED, textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '5px', display: 'flex', alignItems: 'center', gap: '4px' }}>
-        <span>{icon}</span>{label}
+        <Icon name={icon} size={12} color={TEXT_MUTED} />{label}
       </div>
       <div style={{ fontSize: '14px', fontWeight: '600', color: '#0B0B0B', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{value || '—'}</div>
     </div>
@@ -152,7 +153,7 @@ export default function ProfileEditor() {
   return (
     <div style={{ background: '#fff', borderRadius: '16px', border: '1px solid #E2E8F0', overflow: 'hidden', boxShadow: '0 2px 12px rgba(0,0,0,0.04)', marginBottom: '1.25rem' }}>
       <div style={{ background: '#F5F5F5', padding: '1rem 1.5rem', display: 'flex', alignItems: 'center', gap: '10px' }}>
-        <span style={{ fontSize: '20px' }}>👤</span>
+        <Icon name="user" size={20} color="#6D28D9" />
         <h3 style={{ color: '#0B0B0B', fontSize: '15px', fontWeight: '700', margin: 0, flex: 1 }}>Your profile</h3>
         {!editing && (
           <button
@@ -172,17 +173,17 @@ export default function ProfileEditor() {
             padding: '11px 14px', borderRadius: '10px', fontSize: '13px', marginBottom: '1rem',
             display: 'flex', alignItems: 'center', gap: '8px',
           }}>
-            <span>{msg.type === 'success' ? '✅' : '⚠️'}</span>
+            <Icon name={msg.type === 'success' ? 'checkCircle' : 'x'} size={15} />
             <span style={{ flex: 1 }}>{msg.text}</span>
           </div>
         )}
 
         {!editing ? (
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '10px' }}>
-            <FieldTile label="Full name" value={profile?.full_name} icon="🧑" />
-            <FieldTile label="Email" value={profile?.email} icon="✉️" />
-            <FieldTile label="Phone" value={profile?.phone} icon="📱" />
-            <FieldTile label="Location" value={[profile?.city, profile?.country].filter(Boolean).join(', ')} icon="📍" />
+            <FieldTile label="Full name" value={profile?.full_name} icon="user" />
+            <FieldTile label="Email" value={profile?.email} icon="chat" />
+            <FieldTile label="Phone" value={profile?.phone} icon="id" />
+            <FieldTile label="Location" value={[profile?.city, profile?.country].filter(Boolean).join(', ')} icon="pin" />
           </div>
         ) : (
           <div>

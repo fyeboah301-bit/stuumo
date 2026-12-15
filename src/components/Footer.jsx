@@ -3,6 +3,7 @@ import {
   BLUE, YELLOW, DARK_BLUE, LIGHT_BLUE, GREY_BG, GREY_LIGHT,
   TEXT_MUTED, GRADIENT_HERO, TRANSITION, BORDER,
 } from '../styles/colors'
+import Icon from './Icon'
 import Logo from './Logo'
 import { isNativeApp } from '../lib/platform'
 
@@ -26,11 +27,11 @@ export default function Footer({ variant = 'light' }) {
               </p>
               <div style={{ display: 'flex', gap: '8px' }}>
                 {[
-                  { icon: '🛡️', label: 'Verified teachers' },
-                  { icon: '🔒', label: 'Safe & secure' },
+                  { icon: 'shield', label: 'Verified teachers' },
+                  { icon: 'lock', label: 'Safe & secure' },
                 ].map(({ icon, label }) => (
                   <div key={label} style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', background: 'rgba(0,0,0,0.08)', borderRadius: '50px', padding: '4px 10px', border: '1px solid rgba(0,0,0,0.1)' }}>
-                    <span style={{ fontSize: '12px' }}>{icon}</span>
+                    <Icon name={icon} size={13} color="#6D28D9" />
                     <span style={{ fontSize: '11px', color: 'rgba(0,0,0,0.6)', fontWeight: '600' }}>{label}</span>
                   </div>
                 ))}
@@ -118,11 +119,11 @@ export default function Footer({ variant = 'light' }) {
             </p>
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               {[
-                { icon: '🛡️', label: 'Verified teachers' },
-                { icon: '🔒', label: 'Safe & secure' },
+                { icon: 'shield', label: 'Verified teachers' },
+                { icon: 'lock', label: 'Safe & secure' },
               ].map(({ icon, label }) => (
                 <div key={label} style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', background: 'rgba(255,255,255,0.14)', borderRadius: '50px', padding: '4px 10px', border: '1px solid rgba(255,255,255,0.25)' }}>
-                  <span style={{ fontSize: '12px' }}>{icon}</span>
+                  <Icon name={icon} size={13} color="#6D28D9" />
                   <span style={{ fontSize: '11px', color: '#fff', fontWeight: '700' }}>{label}</span>
                 </div>
               ))}
@@ -176,12 +177,12 @@ export default function Footer({ variant = 'light' }) {
 
         <div style={{ background: 'rgba(255,255,255,0.1)', borderRadius: '14px', padding: '1rem 1.5rem', marginBottom: '1.5rem', display: 'flex', gap: '1.5rem', flexWrap: 'wrap', alignItems: 'center', border: '1px solid rgba(255,255,255,0.2)' }}>
           {[
-            ['🏅', 'Certificate verified'],
-            ['⭐', 'Rated by parents'],
-            ['⚡', 'Fast response'],
+            ['shield', 'Certificate verified'],
+            ['star', 'Rated by parents'],
+            ['clock', 'Fast response'],
           ].map(([icon, label]) => (
             <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
-              <span style={{ fontSize: '16px' }}>{icon}</span>
+              <Icon name={icon} size={16} color="#6D28D9" />
               <span style={{ fontSize: '12px', color: 'rgba(255,255,255,0.8)', fontWeight: '600' }}>{label}</span>
             </div>
           ))}

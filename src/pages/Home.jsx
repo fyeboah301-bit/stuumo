@@ -16,6 +16,7 @@ import {
   TRANSITION, TEXT, TEXT_MUTED,
   GREY_BG, GREY_LIGHT,
 } from '../styles/colors'
+import Icon from '../components/Icon'
 
 
 function useIsMobile() {
@@ -126,7 +127,7 @@ function FeaturedSession({ session, isMobile }) {
   const isWithin48h = timeLeft && timeLeft.total < 48 * 60 * 60 * 1000
 
   const barColor     = '#6D28D9'
-  const spotsMsg     = spotsPct >= 70 ? '🔥 Filling fast' : spotsPct >= 40 ? 'Going fast' : 'Spots available'
+  const spotsMsg     = spotsPct >= 70 ? 'Filling fast' : spotsPct >= 40 ? 'Going fast' : 'Spots available'
   const spotsMsgColor = spotsPct >= 70 ? '#6D28D9' : spotsPct >= 40 ? '#0B0B0B' : '#0B0B0B'
 
   return (
@@ -151,12 +152,12 @@ function FeaturedSession({ session, isMobile }) {
           </div>
           {session.avgRating && (
             <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '4px' }}>
-              <span style={{ color: '#0B0B0B', fontSize: '13px' }}>⭐</span>
+              <Icon name="star" size={13} color="#6D28D9" />
               <span style={{ fontSize: '13px', color: 'rgba(255,255,255,0.92)', fontWeight: '600' }}>{session.avgRating}</span>
             </div>
           )}
           {!isMobile && session.teachers?.profiles?.city && (
-            <div style={{ fontSize: '13px', color: 'rgba(255,255,255,0.8)', marginTop: '6px' }}>📍 {session.teachers.profiles.city}</div>
+            <div style={{ fontSize: '13px', color: 'rgba(255,255,255,0.8)', marginTop: '6px', display: 'flex', alignItems: 'center', gap: '5px' }}><Icon name="pin" size={13} color="rgba(255,255,255,0.8)" />{session.teachers.profiles.city}</div>
           )}
         </div>
       </div>
@@ -168,15 +169,15 @@ function FeaturedSession({ session, isMobile }) {
         <div>
           <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '10px' }}>
             {session.subject && <span style={{ fontSize: '12px', background: 'rgba(109,40,217,0.1)', color: '#6D28D9', padding: '3px 12px', borderRadius: '20px', fontWeight: '700' }}>{session.subject}</span>}
-            {isFree && <span style={{ fontSize: '12px', background: '#F5F5F5', color: '#0B0B0B', padding: '3px 12px', borderRadius: '20px', fontWeight: '800' }}>🎓 FREE</span>}
+            {isFree && <span style={{ fontSize: '12px', background: '#F5F5F5', color: '#0B0B0B', padding: '3px 12px', borderRadius: '20px', fontWeight: '800' }}>FREE</span>}
           </div>
           <h3 style={{ fontSize: isMobile ? '20px' : '24px', fontWeight: '700', color: TEXT, margin: 0, lineHeight: '1.3', letterSpacing: '-0.01em' }}>{session.title}</h3>
         </div>
 
         {/* Date + time */}
         <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: '14px', color: TEXT_MUTED }}>📅 {date.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'long' })}</span>
-          <span style={{ fontSize: '14px', color: TEXT_MUTED }}>🕐 {session.start_time?.slice(0, 5)} – {session.end_time?.slice(0, 5)}</span>
+          <span style={{ fontSize: '14px', color: TEXT_MUTED, display: 'inline-flex', alignItems: 'center', gap: '6px' }}><Icon name="calendar" size={14} color={TEXT_MUTED} />{date.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'long' })}</span>
+          <span style={{ fontSize: '14px', color: TEXT_MUTED, display: 'inline-flex', alignItems: 'center', gap: '6px' }}><Icon name="clock" size={14} color={TEXT_MUTED} />{session.start_time?.slice(0, 5)} – {session.end_time?.slice(0, 5)}</span>
         </div>
 
         {/* Countdown */}
@@ -212,7 +213,7 @@ function FeaturedSession({ session, isMobile }) {
             <div style={{ fontSize: '11px', color: TEXT_MUTED }}>per person</div>
           </div>
           <Link to="/sessions" style={{ flex: 1, display: 'block', padding: '14px 24px', background: '#6D28D9', color: '#fff', borderRadius: '50px', fontSize: '15px', textDecoration: 'none', fontWeight: '800', textAlign: 'center', boxShadow: '0 4px 14px rgba(0,0,0,0.15)', transition: TRANSITION }}>
-            {isFree ? '🎓 Enroll free →' : '🎓 Enroll now →'}
+            {isFree ? 'Enroll free →' : 'Enroll now →'}
           </Link>
         </div>
       </div>
@@ -251,7 +252,7 @@ function SessionCard({ session, isMobile }) {
           <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap' }}>
             {session.subject && <span style={{ fontSize: '11px', background: YELLOW, color: '#FFFFFF', padding: '2px 9px', borderRadius: '20px', fontWeight: '700' }}>{session.subject}</span>}
             {isFree && <span style={{ fontSize: '11px', background: '#6D28D9', color: '#FFFFFF', padding: '2px 9px', borderRadius: '20px', fontWeight: '800' }}>FREE</span>}
-            {!isFree && isWithin48h && <span style={{ fontSize: '11px', background: '#6D28D9', color: '#FFFFFF', padding: '2px 9px', borderRadius: '20px', fontWeight: '700' }}>🔥 Soon</span>}
+            {!isFree && isWithin48h && <span style={{ fontSize: '11px', background: '#6D28D9', color: '#FFFFFF', padding: '2px 9px', borderRadius: '20px', fontWeight: '700' }}>Soon</span>}
           </div>
         </div>
       </div>
@@ -265,7 +266,7 @@ function SessionCard({ session, isMobile }) {
             <div style={{ width: '24px', height: '24px', borderRadius: '50%', background: GRADIENT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', fontWeight: '700', color: '#fff', flexShrink: 0 }}>{session.teachers?.profiles?.full_name?.charAt(0)}</div>
           )}
           <span style={{ fontSize: '12px', color: TEXT_MUTED, flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{session.teachers?.profiles?.full_name}</span>
-          {session.avgRating && <span style={{ fontSize: '11px', color: '#0B0B0B', fontWeight: '700', flexShrink: 0 }}>⭐ {session.avgRating}</span>}
+          {session.avgRating && <span style={{ fontSize: '11px', color: '#0B0B0B', fontWeight: '700', flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: '3px' }}><Icon name="star" size={11} color="#6D28D9" />{session.avgRating}</span>}
         </div>
 
         {isWithin24h && (
@@ -274,12 +275,12 @@ function SessionCard({ session, isMobile }) {
           </div>
         )}
 
-        <div style={{ fontSize: '12px', color: TEXT_MUTED }}>🕐 {session.start_time?.slice(0, 5)} – {session.end_time?.slice(0, 5)}</div>
+        <div style={{ fontSize: '12px', color: TEXT_MUTED, display: 'flex', alignItems: 'center', gap: '5px' }}><Icon name="clock" size={12} color={TEXT_MUTED} />{session.start_time?.slice(0, 5)} – {session.end_time?.slice(0, 5)}</div>
 
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '3px' }}>
             <span style={{ fontSize: '11px', color: TEXT_MUTED }}>{spotsLeft <= 0 ? 'Full' : 'Enrolling now'}</span>
-            <span style={{ fontSize: '11px', fontWeight: '700', color: spotsPct >= 70 ? '#6D28D9' : TEXT_MUTED }}>{spotsLeft} left {spotsPct >= 70 ? '🔥' : ''}</span>
+            <span style={{ fontSize: '11px', fontWeight: '700', color: spotsPct >= 70 ? '#6D28D9' : TEXT_MUTED }}>{spotsLeft} left</span>
           </div>
           <div style={{ height: '4px', background: '#F5F5F5', borderRadius: '50px', overflow: 'hidden' }}>
             <div style={{ height: '100%', width: `${Math.max(50, spotsPct)}%`, background: barColor, borderRadius: '50px' }} />
@@ -481,9 +482,9 @@ export default function Home() {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, minmax(0, 1fr))', gap: isMobile ? '1rem' : '1.5rem' }}>
             {[
-              { num: '1', title: 'Create your profile',  desc: 'Teachers upload certificates and a short introductory video. Parents and learners just need basic details to get started.', icon: '✏️' },
-              { num: '2', title: 'We verify teachers',   desc: 'Our team checks every certificate within 24–48 hours. Only approved teachers appear in search results.', icon: '🛡️' },
-              { num: '3', title: 'Book or enroll',       desc: 'Book a private session with a teacher, or enroll in a live group class — all managed on the platform.', icon: '🎓' },
+              { num: '1', title: 'Create your profile',  desc: 'Teachers upload certificates and a short introductory video. Parents and learners just need basic details to get started.', icon: 'edit' },
+              { num: '2', title: 'We verify teachers',   desc: 'Our team checks every certificate within 24–48 hours. Only approved teachers appear in search results.', icon: 'shield' },
+              { num: '3', title: 'Book or enroll',       desc: 'Book a private session with a teacher, or enroll in a live group class — all managed on the platform.', icon: 'cap' },
             ].map(({ num, title, desc, icon }) => (
               <div key={num}
                 style={{ background: '#fff', borderRadius: '20px', padding: isMobile ? '1.5rem' : '2rem', border: `1px solid ${GREY_LIGHT}`, boxShadow: SHADOW_LG, display: 'flex', flexDirection: isMobile ? 'row' : 'column', gap: isMobile ? '1rem' : '0', alignItems: isMobile ? 'flex-start' : 'flex-start', position: 'relative', overflow: 'hidden', transition: TRANSITION }}
@@ -492,7 +493,7 @@ export default function Home() {
               >
                 <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3px', background: GRADIENT_YELLOW, borderRadius: '20px 20px 0 0' }} />
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: isMobile ? 0 : '1.25rem', flexShrink: 0 }}>
-                  <div style={{ width: isMobile ? '44px' : '52px', height: isMobile ? '44px' : '52px', borderRadius: '14px', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: isMobile ? '20px' : '24px', flexShrink: 0 }}>{icon}</div>
+                  <div style={{ width: isMobile ? '44px' : '52px', height: isMobile ? '44px' : '52px', borderRadius: '14px', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: '#6D28D9' }}><Icon name={icon} size={isMobile ? 22 : 26} /></div>
                   <span style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '13px', fontWeight: '700', color: '#fff', background: GRADIENT_YELLOW, padding: '3px 10px', borderRadius: '20px' }}>Step {num}</span>
                 </div>
                 <div>
@@ -547,7 +548,7 @@ export default function Home() {
                   <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', flex: 1, margin: 0, padding: 0 }}>
                     {features.map(f => (
                       <li key={f} style={{ fontSize: '14px', color: TEXT_MUTED, display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
-                        <span style={{ width: '18px', height: '18px', borderRadius: '50%', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', color: BLUE, fontWeight: '800', flexShrink: 0, marginTop: '1px' }}>✓</span>
+                        <span style={{ width: '18px', height: '18px', borderRadius: '50%', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', color: BLUE, flexShrink: 0, marginTop: '1px' }}><Icon name="check" size={11} strokeWidth={3} /></span>
                         {f}
                       </li>
                     ))}
