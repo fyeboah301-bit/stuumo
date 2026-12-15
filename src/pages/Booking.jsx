@@ -10,6 +10,7 @@ import {
   TRANSITION, BORDER, PURPLE_TINT,
 } from '../styles/colors'
 import Icon from '../components/Icon'
+import MultiSelectFilter from '../components/MultiSelectFilter'
 import NavBar from '../components/NavBar'
 import Footer from '../components/Footer'
 import CreateChildForm from '../components/CreateChildForm'
@@ -136,8 +137,8 @@ function TeacherCard({ teacher, avg, hasCerts, hasRate, onSelect }) {
       onMouseLeave={() => setHovered(false)}
       style={{
         display: 'flex',
-        alignItems: 'center',
-        gap: '14px',
+        flexDirection: 'column',
+        gap: '12px',
         padding: '14px 18px',
         border: `2px solid ${hovered && hasRate ? BLUE : '#E2E8F0'}`,
         borderRadius: '16px',
@@ -149,6 +150,7 @@ function TeacherCard({ teacher, avg, hasCerts, hasRate, onSelect }) {
         opacity: hasRate ? 1 : 0.6,
       }}
     >
+      <div style={{ display: 'flex', alignItems: 'center', gap: '14px', width: '100%' }}>
       {/* Avatar */}
       <div style={{ position: 'relative', flexShrink: 0 }}>
         {teacher.profiles?.avatar_url ? (
@@ -183,17 +185,6 @@ function TeacherCard({ teacher, avg, hasCerts, hasRate, onSelect }) {
           <Icon name="pin" size={12} color={TEXT_MUTED} style={{marginRight:4,verticalAlign:'-1px'}} />{teacher.profiles?.city}, {teacher.profiles?.country}
         </div>
 
-        {/* Subjects */}
-        {teacher.subjects?.length > 0 && (
-          <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap' }}>
-            {teacher.subjects.slice(0, 4).map(s => (
-              <span key={s} style={{ fontSize: '11px', background: hovered ? '#F5F5F5' : '#F5F5F5', color: hovered ? BLUE : '#6B7280', padding: '3px 9px', borderRadius: '50px', fontWeight: '600' }}>{s}</span>
-            ))}
-            {teacher.subjects.length > 4 && (
-              <span style={{ fontSize: '11px', color: '#9CA3AF', padding: '3px 6px' }}>+{teacher.subjects.length - 4}</span>
-            )}
-          </div>
-        )}
       </div>
 
       {/* Right — price + rating */}
@@ -223,6 +214,19 @@ function TeacherCard({ teacher, avg, hasCerts, hasRate, onSelect }) {
           </div>
         )}
       </div>
+      </div>
+
+      {/* Subjects — full-width row */}
+      {teacher.subjects?.length > 0 && (
+        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', width: '100%' }}>
+          {teacher.subjects.slice(0, 6).map(s => (
+            <span key={s} style={{ fontSize: '11px', background: '#F5F5F5', color: '#6B7280', padding: '4px 11px', borderRadius: '50px', fontWeight: '600' }}>{s}</span>
+          ))}
+          {teacher.subjects.length > 6 && (
+            <span style={{ fontSize: '11px', color: '#6D28D9', background: PURPLE_TINT, padding: '4px 11px', borderRadius: '50px', fontWeight: '700' }}>+{teacher.subjects.length - 6} more</span>
+          )}
+        </div>
+      )}
     </div>
   )
 }
@@ -369,8 +373,8 @@ export default function Booking() {
   const [selectedChild, setSelectedChild]     = useState(null)
   const [bookings, setBookings]               = useState([])
   const [search, setSearch]                   = useState('')
-  const [locationFilter, setLocationFilter]   = useState('')
-  const [subjectFilter, setSubjectFilter]     = useState('')
+  const [cityFilter, setCityFilter]           = useState([])
+  const [subjectFilter, setSubjectFilter]     = useState([])
   const [form, setForm]                       = useState({ subject: '', message: '', session_date: '', start_time: '' })
   const [activeTab, setActiveTab]             = useState(() => new URLSearchParams(window.location.search).get('tab') === 'bookings' ? 'history' : 'new')
   const [confirmation, setConfirmation]       = useState(null)
@@ -538,7 +542,7 @@ export default function Booking() {
     }
   }
 
-  const allLocations = [...new Set(teachers.map(t => t.profiles?.country).filter(Boolean))].sort()
+  const allCities    = [...new Set(teachers.map(t => t.profiles?.city).filter(Boolean))].sort()
   const allSubjects  = [...new Set(teachers.flatMap(t => t.subjects || []))].sort()
 
   const filteredTeachers = teachers.filter(teacher => {
@@ -548,8 +552,8 @@ export default function Booking() {
       const q = search.toLowerCase()
       if (!name.includes(q) && !subjects.join(' ').toLowerCase().includes(q)) return false
     }
-    if (locationFilter && teacher.profiles?.country !== locationFilter) return false
-    if (subjectFilter && !subjects.includes(subjectFilter)) return false
+    if (cityFilter.length && !cityFilter.includes(teacher.profiles?.city)) return false
+    if (subjectFilter.length && !subjectFilter.some(sf => subjects.includes(sf))) return false
     return true
   }).sort((a, b) => (b.hourly_rate > 0 ? 1 : 0) - (a.hourly_rate > 0 ? 1 : 0))
 
@@ -765,19 +769,13 @@ export default function Booking() {
                   <div style={{ padding: '1.25rem' }}>
                     {/* Filters */}
                     <div style={{ display: 'flex', gap: '8px', marginBottom: '16px', flexWrap: 'wrap' }}>
-                      <div style={{ flex: 1, minWidth: '200px', display: 'flex', alignItems: 'center', gap: '10px', border: `1.5px solid ${GREY_LIGHT}`, borderRadius: '50px', background: '#fff', padding: '0 16px', boxShadow: '0 1px 6px rgba(0,0,0,0.05)' }}>
+                      <div style={{ flex: '1 1 100%', minWidth: 0, display: 'flex', alignItems: 'center', gap: '10px', border: `1.5px solid ${GREY_LIGHT}`, borderRadius: '50px', background: '#fff', padding: '0 16px', boxShadow: '0 1px 6px rgba(0,0,0,0.05)' }}>
                         <Icon name="search" size={15} color={TEXT_MUTED} />
-                        <input style={{ flex: 1, border: 'none', outline: 'none', fontSize: '14px', fontFamily: 'inherit', padding: '12px 0', color: TEXT, background: 'transparent' }} placeholder="Search by name or subject..." value={search} onChange={e => setSearch(e.target.value)} />
+                        <input style={{ flex: 1, minWidth: 0, border: 'none', outline: 'none', fontSize: '14px', fontFamily: 'inherit', padding: '12px 0', color: TEXT, background: 'transparent' }} placeholder="Search by name…" value={search} onChange={e => setSearch(e.target.value)} />
                         {search && <button onClick={() => setSearch('')} style={{ background: 'none', border: 'none', fontSize: '18px', color: TEXT_MUTED, cursor: 'pointer', padding: 0, lineHeight: 1 }}>×</button>}
                       </div>
-                      <select style={{ padding: '12px 16px', border: `1.5px solid ${GREY_LIGHT}`, borderRadius: '50px', fontSize: '13px', fontFamily: 'inherit', outline: 'none', color: TEXT, cursor: 'pointer', background: '#fff', boxShadow: '0 1px 6px rgba(0,0,0,0.05)', fontWeight: '500' }} value={locationFilter} onChange={e => setLocationFilter(e.target.value)}>
-                        <option value="">All countries</option>
-                        {allLocations.map(l => <option key={l} value={l}>{l}</option>)}
-                      </select>
-                      <select style={{ padding: '12px 16px', border: `1.5px solid ${GREY_LIGHT}`, borderRadius: '50px', fontSize: '13px', fontFamily: 'inherit', outline: 'none', color: TEXT, cursor: 'pointer', background: '#fff', boxShadow: '0 1px 6px rgba(0,0,0,0.05)', fontWeight: '500' }} value={subjectFilter} onChange={e => setSubjectFilter(e.target.value)}>
-                        <option value="">All subjects</option>
-                        {allSubjects.map(s => <option key={s} value={s}>{s}</option>)}
-                      </select>
+                      <MultiSelectFilter label="All cities" options={allCities} value={cityFilter} onChange={setCityFilter} minWidth={140} />
+                      <MultiSelectFilter label="All subjects" options={allSubjects} value={subjectFilter} onChange={setSubjectFilter} minWidth={150} />
                     </div>
 
                     {loading ? (
