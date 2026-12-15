@@ -174,6 +174,7 @@ function TeacherCard({ teacher, avg, hasCerts, hasRate, onSelect }) {
 
 // ── Pay Now Banner ────────────────────────────────────────────────────────────
 function PayNowBanner({ bookings, userEmail, onSuccess }) {
+  const isMobile = useIsMobile()
   const unpaid = bookings.filter(b => b.status === 'confirmed' && b.payment_status !== 'paid' && b.amount > 0)
   if (!unpaid.length) return null
   return (
@@ -182,9 +183,9 @@ function PayNowBanner({ bookings, userEmail, onSuccess }) {
         <div key={booking.id} style={{ background: GRADIENT_HERO, borderRadius: '20px', overflow: 'hidden', boxShadow: SHADOW_BLUE, marginBottom: '12px', border: `2px solid ${YELLOW}` }}>
           <div style={{ background: YELLOW, padding: '8px 24px', display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span style={{ fontSize: '16px' }}>⚡</span>
-            <span style={{ fontSize: '13px', fontWeight: '800', color: BLUE, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Action required — Payment pending</span>
+            <span style={{ fontSize: '13px', fontWeight: '800', color: '#FFFFFF', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Action required — Payment pending</span>
           </div>
-          <div style={{ padding: '1.5rem 1.75rem', display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap' }}>
+          <div style={{ padding: isMobile ? '1.25rem 1.25rem' : '1.5rem 1.75rem', display: 'flex', alignItems: 'center', gap: isMobile ? '1rem' : '1.5rem', flexWrap: 'wrap' }}>
             <div style={{ flexShrink: 0 }}>
               {booking.teachers?.profiles?.avatar_url ? (
                 <img src={booking.teachers.profiles.avatar_url} alt="" style={{ width: '64px', height: '64px', borderRadius: '50%', objectFit: 'cover', border: `3px solid ${YELLOW}` }} />
@@ -205,9 +206,9 @@ function PayNowBanner({ bookings, userEmail, onSuccess }) {
                 Pay to unlock your video call room and messaging
               </div>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexShrink: 0 }}>
-              <div style={{ textAlign: 'right' }}>
-                <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '36px', fontWeight: '700', color: YELLOW, lineHeight: 1 }}>GH₵ {booking.amount}</div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flex: isMobile ? '1 1 100%' : '0 0 auto', justifyContent: isMobile ? 'space-between' : 'flex-end', minWidth: 0 }}>
+              <div style={{ textAlign: isMobile ? 'left' : 'right' }}>
+                <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '30px' : '36px', fontWeight: '700', color: YELLOW, lineHeight: 1 }}>GH₵ {booking.amount}</div>
                 <div style={{ fontSize: '12px', color: 'rgba(0,0,0,0.5)', marginTop: '2px' }}>one session</div>
               </div>
               <PayButton booking={booking} userEmail={userEmail} onSuccess={onSuccess} large />
@@ -1155,7 +1156,7 @@ function PayButton({ booking, userEmail, onSuccess, large }) {
       style={{
         fontSize:     large ? '16px' : '13px',
         fontWeight:   '800',
-        color:        large ? '#6D28D9' : '#fff',
+        color:        '#FFFFFF',
         background:   large ? YELLOW : '#6D28D9',
         border:       'none',
         padding:      large ? '16px 32px' : '9px 18px',
@@ -1167,7 +1168,7 @@ function PayButton({ booking, userEmail, onSuccess, large }) {
         whiteSpace:   'nowrap',
         opacity:      loading ? 0.7 : 1,
       }}>
-      {loading ? '⏳ Processing...' : large ? '💳 Pay Now to unlock →' : '💳 Pay Now'}
+      {loading ? '⏳ Processing...' : large ? '💳 Pay Now →' : '💳 Pay Now'}
     </button>
     {payError && <div style={{ fontSize: '12px', color: '#DC2626', marginTop: '6px', lineHeight: 1.5, maxWidth: '240px' }}>{payError}</div>}
     </>

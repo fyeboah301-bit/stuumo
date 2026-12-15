@@ -275,10 +275,11 @@ function AvatarUpload({ userId, currentUrl, initial, onUpdate, role, pendingUrl 
 function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
   const [stats, setStats] = useState({ totalBookings: 0, pendingBookings: 0, totalEarned: 0, pendingPayout: 0, totalStudents: 0, avgRating: null, reviewCount: 0 })
   const [recentBookings, setRecentBookings] = useState([])
+  const [bookingSearch, setBookingSearch] = useState('')
   const [unreadMessages, setUnreadMessages] = useState(0)
   const [nextSession, setNextSession] = useState(null)
   const [setup, setSetup] = useState({ photo: false, bio: false, availability: false, id: false, verified: false })
-  const [hasVideo, setHasVideo] = useState(true)
+  const [videoStatus, setVideoStatus] = useState('approved')
   const [loading, setLoading] = useState(true)
 
   useEffect(() => { fetchStats() }, [])
@@ -287,7 +288,7 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
     const today = new Date().toISOString().split('T')[0]
     const [
       { data: bookings }, { data: reviews }, { count: unread },
-      { data: sessions }, { data: teacherRow }, { count: availCount }, { count: docCount }, { count: videoCount },
+      { data: sessions }, { data: teacherRow }, { count: availCount }, { count: docCount }, { data: videoRows },
     ] = await Promise.all([
       supabase.from('bookings').select('amount, teacher_payout, payout_status, payment_status, status, client_id, subject, created_at').eq('teacher_id', userId),
       supabase.from('reviews').select('rating').eq('teacher_id', userId),
@@ -296,7 +297,7 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
       supabase.from('teachers').select('bio, is_verified').eq('id', userId).single(),
       supabase.from('teacher_availability').select('*', { count: 'exact', head: true }).eq('teacher_id', userId),
       supabase.from('teacher_documents').select('*', { count: 'exact', head: true }).eq('teacher_id', userId),
-      supabase.from('pitch_videos').select('*', { count: 'exact', head: true }).eq('teacher_id', userId).is('deleted_at', null),
+      supabase.from('pitch_videos').select('status').eq('teacher_id', userId).is('deleted_at', null).order('created_at', { ascending: false }).limit(1),
     ])
 
     const paid = (bookings || []).filter(b => b.payment_status === 'paid')
@@ -305,7 +306,7 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
     const pendingPayout = paid.filter(b => b.payout_status === 'pending').reduce((s, b) => s + (b.teacher_payout || 0), 0)
     const avgRating = reviews?.length > 0 ? (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1) : null
     setStats({ totalBookings: (bookings || []).length, pendingBookings: (bookings || []).filter(b => b.status === 'pending').length, totalEarned, pendingPayout, totalStudents: uniqueStudents, avgRating, reviewCount: reviews?.length || 0 })
-    setRecentBookings((bookings || []).slice(0, 5))
+    setRecentBookings((bookings || []).slice(0, 30))
     setUnreadMessages(unread || 0)
     setNextSession(sessions?.[0] || null)
     setSetup({
@@ -315,7 +316,7 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
       id: (docCount || 0) > 0,
       verified: !!teacherRow?.is_verified,
     })
-    setHasVideo((videoCount || 0) > 0)
+    setVideoStatus(videoRows && videoRows.length ? (videoRows[0].status || 'pending') : 'none')
     setLoading(false)
   }
 
@@ -334,8 +335,10 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
     hero = { eyebrow: 'Needs your attention', title: `${pending} ${pending === 1 ? 'person wants' : 'people want'} to book you`, sub: 'Reply quickly to lock in the session before they look elsewhere.', cta: 'Review requests', onClick: () => navigate('/booking-requests') }
   } else if (unreadMessages > 0) {
     hero = { eyebrow: 'Needs your attention', title: `${unreadMessages} unread message${unreadMessages === 1 ? '' : 's'}`, sub: "Someone's waiting to hear back from you.", cta: 'Open messages', onClick: () => navigate('/messages') }
+  } else if (videoStatus === 'declined') {
+    hero = { eyebrow: 'Needs your attention', title: 'Your introductory video was declined', sub: 'Please record and upload a new 30-second introductory video so learners can get to know you.', cta: 'Record a new video', onClick: () => setActiveSection?.('videos') }
   } else if (nextSession) {
-    hero = { eyebrow: "You're all set", title: 'Nothing needs you right now', sub: `Next up: ${nextSession.title} — ${fmtSession(nextSession)}.`, cta: 'View sessions', onClick: () => navigate('/sessions') }
+    hero = { eyebrow: 'Your next session', title: nextSession.title, sub: fmtSession(nextSession), cta: 'View sessions', onClick: () => navigate('/sessions'), isSession: true }
   } else {
     hero = { eyebrow: "You're all caught up", title: 'No requests waiting', sub: 'Host a live class to reach more learners and fill your calendar.', cta: 'Create a session', onClick: () => navigate('/sessions') }
   }
@@ -362,7 +365,13 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
         <div style={{ position: 'relative' }}>
           <div style={{ fontSize: '11px', fontWeight: '800', letterSpacing: '0.08em', textTransform: 'uppercase', color: YELLOW, marginBottom: '10px' }}>{hero.eyebrow}</div>
           <h2 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '24px', fontWeight: '700', color: '#0B0B0B', margin: '0 0 8px', lineHeight: 1.2, letterSpacing: '-0.01em', maxWidth: '520px' }}>{hero.title}</h2>
-          <p style={{ fontSize: '14px', color: 'rgba(0,0,0,0.75)', margin: '0 0 18px', lineHeight: 1.6, maxWidth: '460px' }}>{hero.sub}</p>
+          {hero.isSession ? (
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: '#EDE9FE', border: '1px solid #DDD6FE', color: '#5B21B6', borderRadius: '10px', padding: '8px 14px', fontSize: '16px', fontWeight: '800', margin: '2px 0 18px' }}>
+              <span style={{ fontSize: '16px' }}>🗓️</span>{hero.sub}
+            </div>
+          ) : (
+            <p style={{ fontSize: '14px', color: 'rgba(0,0,0,0.75)', margin: '0 0 18px', lineHeight: 1.6, maxWidth: '460px' }}>{hero.sub}</p>
+          )}
           <button onClick={hero.onClick}
             style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '11px 22px', background: YELLOW, color: '#FFFFFF', border: 'none', borderRadius: '9999px', fontSize: '14px', fontWeight: '800', cursor: 'pointer', fontFamily: 'inherit', boxShadow: '0 6px 18px rgba(0,0,0,0.17)' }}>
             {hero.cta} <span style={{ fontSize: '15px' }}>→</span>
@@ -380,8 +389,8 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
         </div>
       </div>
 
-      {/* ── Introductory video nudge (until they add one) ─────────── */}
-      {!hasVideo && (
+      {/* ── Introductory video status ──────────────────────────────── */}
+      {videoStatus === 'none' && (
         <div style={{ position: 'relative', overflow: 'hidden', background: 'linear-gradient(135deg, #6D28D9 0%, #5B21B6 100%)', borderRadius: '18px', padding: '1.5rem 1.6rem', marginBottom: '1.25rem', boxShadow: '0 10px 28px rgba(109,40,217,0.28)' }}>
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: '16px', flexWrap: 'wrap' }}>
             <div style={{ width: '52px', height: '52px', borderRadius: '14px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '26px', background: 'rgba(255,255,255,0.16)' }}>🎥</div>
@@ -397,6 +406,16 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
               </button>
             </div>
           </div>
+        </div>
+      )}
+      {videoStatus === 'pending' && (
+        <div style={{ display: 'flex', alignItems: 'center', gap: '14px', background: '#FEF9C3', border: '1px solid #FDE68A', borderRadius: '16px', padding: '1rem 1.25rem', marginBottom: '1.25rem', flexWrap: 'wrap' }}>
+          <div style={{ width: '44px', height: '44px', borderRadius: '12px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', background: 'rgba(0,0,0,0.05)' }}>⏳</div>
+          <div style={{ flex: '1 1 240px', minWidth: 0 }}>
+            <div style={{ fontSize: '14px', fontWeight: '800', color: '#854D0E' }}>Your introductory video is under review</div>
+            <div style={{ fontSize: '13px', color: '#854D0E', marginTop: '2px', lineHeight: 1.5 }}>Thanks for uploading! Our team is reviewing it — it&rsquo;ll go live on your profile once approved.</div>
+          </div>
+          <button onClick={() => setActiveSection?.('videos')} style={{ padding: '8px 16px', background: '#fff', color: '#854D0E', border: '1px solid #FDE68A', borderRadius: '9999px', fontSize: '13px', fontWeight: '700', cursor: 'pointer', fontFamily: 'inherit', flexShrink: 0 }}>View</button>
         </div>
       )}
 
@@ -445,16 +464,24 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
         ))}
       </div>
 
-      {recentBookings.length > 0 && (
+      {recentBookings.length > 0 && (() => {
+        const q = bookingSearch.trim().toLowerCase()
+        const fmtB = (b) => new Date(b.created_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })
+        const filteredB = q ? recentBookings.filter(b => `${b.subject || 'private session'} ${fmtB(b)} ${b.status || ''}`.toLowerCase().includes(q)) : recentBookings
+        return (
         <SectionCard title="Recent bookings" icon="📅">
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            {recentBookings.map((b, i) => {
+          <input value={bookingSearch} onChange={e => setBookingSearch(e.target.value)} placeholder="Search by subject, date or status…"
+            style={{ width: '100%', boxSizing: 'border-box', padding: '10px 14px', border: '1px solid #E2E8F0', borderRadius: '10px', fontSize: '13px', color: '#0B0B0B', background: '#fff', outline: 'none', fontFamily: 'inherit' }} />
+          <div style={{ maxHeight: '280px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '10px' }}>
+            {filteredB.length === 0 ? (
+              <div style={{ fontSize: '13px', color: TEXT_MUTED, textAlign: 'center', padding: '1rem' }}>No bookings match “{bookingSearch}”.</div>
+            ) : filteredB.map((b, i) => {
               const sc = b.status === 'confirmed' ? { bg: '#F5F5F5', color: '#0B0B0B' } : b.status === 'declined' ? { bg: '#F5F5F5', color: '#6D28D9' } : { bg: '#F5F5F5', color: '#0B0B0B' }
               return (
                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 14px', background: GREY_BG, borderRadius: '10px', border: '1px solid #E2E8F0' }}>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: '14px', fontWeight: '600', color: '#0B0B0B', marginBottom: '2px' }}>{b.subject || 'Private session'}</div>
-                    <div style={{ fontSize: '12px', color: TEXT_MUTED }}>{new Date(b.created_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</div>
+                    <div style={{ fontSize: '12px', color: TEXT_MUTED }}>{fmtB(b)}</div>
                   </div>
                   {b.teacher_payout > 0 && <div style={{ fontSize: '14px', fontWeight: '700', color: '#0B0B0B' }}>GH₵ {b.teacher_payout?.toFixed(2)}</div>}
                   <span style={{ fontSize: '11px', padding: '3px 10px', borderRadius: '20px', fontWeight: '700', background: sc.bg, color: sc.color, textTransform: 'capitalize', flexShrink: 0 }}>{b.status}</span>
@@ -463,7 +490,8 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
             })}
           </div>
         </SectionCard>
-      )}
+        )
+      })()}
     </div>
   )
 }
@@ -585,20 +613,17 @@ function LearnerOverview({ userId, profile }) {
       </div>
 
       {/* ── Stat glance ─────────────────────────────────────────────── */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '12px', marginBottom: '1.25rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '12px', marginBottom: '1.25rem' }}>
         {[
-          { icon: '📅', label: 'Active bookings', value: bookingCount, hero: true },
-          { icon: '🏆', label: 'Certificates', value: certCount, hero: false },
-          { icon: '🔔', label: 'Unread alerts', value: unreadCount, hero: false },
-        ].map(({ icon, label, value, hero }) => (
-          <div key={label} style={{ position: 'relative', overflow: 'hidden', borderRadius: '18px', padding: '1.4rem 1.25rem', border: hero ? 'none' : '1px solid #F5F5F5', background: hero ? '#FFFFFF' : '#fff', boxShadow: hero ? '0 10px 26px rgba(0,0,0,0.28)' : '0 3px 14px rgba(0,0,0,0.06)' }}>
-            <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '14px' }}>
-              <div style={{ width: '50px', height: '50px', borderRadius: '14px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '24px', background: hero ? 'rgba(0,0,0,0.18)' : '#F5F5F5', boxShadow: hero ? 'none' : '0 6px 15px rgba(0,0,0,0.25)' }}>{icon}</div>
-              <div>
-                <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '32px', fontWeight: '700', lineHeight: 1, color: hero ? YELLOW : DARK_BLUE }}>{value}</div>
-                <div style={{ fontSize: '12.5px', fontWeight: '600', marginTop: '5px', color: hero ? 'rgba(0,0,0,0.85)' : TEXT_MUTED }}>{label}</div>
-              </div>
+          { icon: '📅', label: 'Active bookings', value: bookingCount, accent: '#6D28D9' },
+          { icon: '🔔', label: 'Unread alerts', value: unreadCount, accent: '#0B0B0B' },
+        ].map(({ icon, label, value, accent }) => (
+          <div key={label} style={{ position: 'relative', overflow: 'hidden', borderRadius: '18px', padding: '1.25rem 1.3rem', border: '1px solid #F5F5F5', background: '#fff', boxShadow: '0 3px 14px rgba(0,0,0,0.06)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
+              <div style={{ width: '40px', height: '40px', borderRadius: '12px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px', background: '#F5F5F5' }}>{icon}</div>
+              <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '30px', fontWeight: '700', lineHeight: 1, color: accent }}>{value}</div>
             </div>
+            <div style={{ fontSize: '13px', fontWeight: '600', color: TEXT_MUTED }}>{label}</div>
           </div>
         ))}
       </div>

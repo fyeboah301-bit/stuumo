@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Logo from '../components/Logo'
 import { useAuth } from '../context/AuthContext'
 import NavBar from '../components/NavBar'
@@ -299,13 +299,8 @@ export default function Teachers() {
 
       <div style={{ background: '#fff', borderBottom: `1px solid ${GREY_LIGHT}`, boxShadow: '0 1px 4px rgba(0,0,0,0.04)' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 1.25rem' }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', padding: '12px 0' }}>
-            {['All', ...SUBJECTS].map(s => (
-              <button key={s} onClick={() => setSelectedSubject(s)}
-                style={{ padding: '7px 18px', borderRadius: '50px', border: 'none', fontSize: '13px', cursor: 'pointer', fontFamily: 'inherit', background: selectedSubject === s ? '#6D28D9' : GREY_BG, color: selectedSubject === s ? '#fff' : TEXT_MUTED, fontWeight: selectedSubject === s ? '700' : '400', whiteSpace: 'nowrap', flexShrink: 0, boxShadow: selectedSubject === s ? SHADOW_BLUE : 'none', transition: TRANSITION }}>
-                {s}
-              </button>
-            ))}
+          <div style={{ padding: '12px 0' }}>
+            <SubjectSelect value={selectedSubject} onChange={setSelectedSubject} />
           </div>
         </div>
       </div>
@@ -394,6 +389,49 @@ export default function Teachers() {
       )}
 
       <Footer />
+    </div>
+  )
+}
+
+function SubjectSelect({ value, onChange }) {
+  const [open, setOpen] = useState(false)
+  const [q, setQ] = useState('')
+  const ref = useRef(null)
+  useEffect(() => {
+    const onDoc = (e) => { if (ref.current && !ref.current.contains(e.target)) { setOpen(false); setQ('') } }
+    document.addEventListener('mousedown', onDoc)
+    return () => document.removeEventListener('mousedown', onDoc)
+  }, [])
+  const options = ['All', ...SUBJECTS]
+  const filtered = q.trim() ? options.filter(o => o.toLowerCase().includes(q.trim().toLowerCase())) : options
+  const label = value === 'All' ? 'All subjects' : value
+  return (
+    <div ref={ref} style={{ position: 'relative', maxWidth: '320px' }}>
+      <button onClick={() => { setOpen(o => !o); setQ('') }}
+        style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', padding: '10px 16px', borderRadius: '12px', border: `1px solid ${value !== 'All' ? '#6D28D9' : GREY_LIGHT}`, background: '#fff', fontSize: '14px', color: TEXT, cursor: 'pointer', fontFamily: 'inherit', fontWeight: value !== 'All' ? '700' : '500' }}>
+        <span style={{ display: 'flex', alignItems: 'center', gap: '8px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          <span>🔍</span>{label}
+        </span>
+        <span style={{ color: TEXT_MUTED, fontSize: '12px', transform: open ? 'rotate(180deg)' : 'none', transition: TRANSITION }}>▾</span>
+      </button>
+      {open && (
+        <div style={{ position: 'absolute', top: 'calc(100% + 6px)', left: 0, right: 0, zIndex: 50, background: '#fff', border: `1px solid ${GREY_LIGHT}`, borderRadius: '12px', boxShadow: SHADOW_LG, overflow: 'hidden' }}>
+          <div style={{ padding: '8px' }}>
+            <input autoFocus value={q} onChange={e => setQ(e.target.value)} placeholder="Search subjects…"
+              style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', border: `1px solid ${GREY_LIGHT}`, borderRadius: '9px', fontSize: '13px', color: TEXT, outline: 'none', fontFamily: 'inherit' }} />
+          </div>
+          <div style={{ maxHeight: '260px', overflowY: 'auto', paddingBottom: '6px' }}>
+            {filtered.length === 0 ? (
+              <div style={{ padding: '10px 16px', fontSize: '13px', color: TEXT_MUTED }}>No match</div>
+            ) : filtered.map(o => (
+              <button key={o} onClick={() => { onChange(o); setOpen(false); setQ('') }}
+                style={{ width: '100%', textAlign: 'left', padding: '10px 16px', border: 'none', background: value === o ? '#EDE9FE' : 'transparent', color: value === o ? '#5B21B6' : TEXT, fontSize: '14px', fontWeight: value === o ? '700' : '500', cursor: 'pointer', fontFamily: 'inherit' }}>
+                {o === 'All' ? 'All subjects' : o}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   )
 }
