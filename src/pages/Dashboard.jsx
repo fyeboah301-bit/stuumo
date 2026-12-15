@@ -2,8 +2,9 @@ import { useState, useEffect } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
-import { BLUE, YELLOW, LIGHT_BLUE, GREY_BG, GREY_LIGHT, TEXT_MUTED, DARK_BLUE } from '../styles/colors'
+import { BLUE, YELLOW, LIGHT_BLUE, GREY_BG, GREY_LIGHT, TEXT_MUTED, DARK_BLUE, PURPLE_TINT } from '../styles/colors'
 import NavBar from '../components/NavBar'
+import Icon from '../components/Icon'
 import Footer from '../components/Footer'
 import AnnouncementBanner from '../components/AnnouncementBanner'
 import ProfileEditor from '../components/ProfileEditor'
@@ -58,15 +59,15 @@ async function resolvePrivateDoc(fileUrl) {
 }
 
 const TEACHER_SECTIONS = [
-  { key: 'overview', icon: '📊', label: 'Overview', group: 'Profile' },
-  { key: 'about', icon: '✏️', label: 'About me', group: 'Profile' },
-  { key: 'availability', icon: '📅', label: 'Availability', group: 'Profile' },
-  { key: 'documents', icon: '🪪', label: 'ID & Docs', group: 'Verification' },
-  { key: 'qualifications', icon: '🎓', label: 'Qualifications', group: 'Verification' },
-  { key: 'videos', icon: '🎥', label: 'Introductory video', group: 'Showcase' },
-  { key: 'earnings', icon: '💰', label: 'Earnings', group: 'Account' },
-  { key: 'referrals', icon: '🎁', label: 'Refer & Earn', group: 'Account' },
-  { key: 'profile', icon: '👤', label: 'Profile', group: 'Account' },
+  { key: 'overview', icon: 'chart', label: 'Overview', group: 'Profile' },
+  { key: 'about', icon: 'edit', label: 'About me', group: 'Profile' },
+  { key: 'availability', icon: 'calendar', label: 'Availability', group: 'Profile' },
+  { key: 'documents', icon: 'id', label: 'ID & Docs', group: 'Verification' },
+  { key: 'qualifications', icon: 'cap', label: 'Qualifications', group: 'Verification' },
+  { key: 'videos', icon: 'video', label: 'Introductory video', group: 'Showcase' },
+  { key: 'earnings', icon: 'wallet', label: 'Earnings', group: 'Account' },
+  { key: 'referrals', icon: 'gift', label: 'Refer & Earn', group: 'Account' },
+  { key: 'profile', icon: 'user', label: 'Profile', group: 'Account' },
 ]
 
 export default function Dashboard() {
@@ -93,7 +94,7 @@ export default function Dashboard() {
   const isTeacher = profile?.role === 'teacher'
 
   return (
-    <div style={{ minHeight: '100vh', background: '#F5F5F5', fontFamily: 'Tahoma, Geneva, sans-serif', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ minHeight: '100vh', background: '#F5F5F5', fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
       <NavBar />
 
       <div style={{ background: '#FFFFFF', borderBottom: '1px solid #E2E8F0', padding: isMobile ? '1.5rem 1rem' : '2rem 2rem' }}>
@@ -104,7 +105,7 @@ export default function Dashboard() {
               <p style={{ fontSize: '12px', color: 'rgba(0,0,0,0.65)', margin: '0 0 4px', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: '600' }}>
                 {isTeacher ? '🎓 Teacher' : profile?.role === 'parent' ? '👨‍👩‍👧 Parent' : '📚 Learner'}
               </p>
-              <h1 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '20px' : '26px', fontWeight: '700', color: '#0B0B0B', margin: 0 }}>
+              <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '20px' : '26px', fontWeight: '700', color: '#0B0B0B', margin: 0 }}>
                 Welcome back, {profile?.full_name?.split(' ')[0]} 👋
               </h1>
               <p style={{ fontSize: '13px', color: 'rgba(0,0,0,0.65)', margin: '4px 0 0' }}>
@@ -135,7 +136,7 @@ export default function Dashboard() {
           <div style={{ background: '#F5F5F5', borderRadius: '14px', border: '2px solid #E2E8F0', padding: '1.25rem 1.5rem', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '14px' }}>
             <span style={{ fontSize: '32px', flexShrink: 0 }}>⏳</span>
             <div>
-              <h3 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '16px', color: '#0B0B0B', margin: '0 0 4px' }}>Application under review</h3>
+              <h3 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '16px', color: '#0B0B0B', margin: '0 0 4px' }}>Application under review</h3>
               <p style={{ fontSize: '13px', color: '#0B0B0B', margin: 0, lineHeight: '1.6' }}>Your teacher application has been submitted and is being reviewed. We'll notify you within 24–48 hours.</p>
             </div>
           </div>
@@ -145,7 +146,7 @@ export default function Dashboard() {
           <div style={{ background: '#F5F5F5', borderRadius: '14px', border: '2px solid #E2E8F0', padding: '1.25rem 1.5rem', marginBottom: '1.25rem', display: 'flex', alignItems: 'flex-start', gap: '14px' }}>
             <span style={{ fontSize: '32px', flexShrink: 0 }}>❌</span>
             <div style={{ flex: 1 }}>
-              <h3 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '16px', color: '#6D28D9', margin: '0 0 6px' }}>Application not approved</h3>
+              <h3 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '16px', color: '#6D28D9', margin: '0 0 6px' }}>Application not approved</h3>
               {appStatus.application_notes && (
                 <p style={{ fontSize: '13px', color: '#6D28D9', margin: '0 0 10px', lineHeight: '1.6', background: '#F5F5F5', borderRadius: '8px', padding: '10px 14px' }}>
                   <strong>Reason:</strong> {appStatus.application_notes}
@@ -173,7 +174,7 @@ export default function Dashboard() {
                       )}
                       <button onClick={() => setActiveSection(key)}
                         style={{ width: '100%', display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 12px', border: 'none', borderRadius: '10px', background: activeSection === key ? LIGHT_BLUE : 'transparent', color: activeSection === key ? BLUE : '#0B0B0B', fontSize: '14px', cursor: 'pointer', fontFamily: 'inherit', fontWeight: activeSection === key ? '700' : '400', textAlign: 'left', marginBottom: '2px', transition: 'all 0.15s' }}>
-                        <span style={{ fontSize: '16px', flexShrink: 0 }}>{icon}</span>
+                        <Icon name={icon} size={17} color={activeSection === key ? '#6D28D9' : '#8A8594'} strokeWidth={activeSection === key ? 2 : 1.7} />
                         {label}
                         {activeSection === key && <span style={{ marginLeft: 'auto', width: '6px', height: '6px', borderRadius: '50%', background: '#6D28D9', flexShrink: 0 }} />}
                       </button>
@@ -182,7 +183,7 @@ export default function Dashboard() {
                 </div>
                 <div style={{ padding: '12px', borderTop: '1px solid #E2E8F0' }}>
                   <Link to="/sessions" style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 12px', background: YELLOW, color: '#FFFFFF', borderRadius: '10px', fontSize: '13px', textDecoration: 'none', fontWeight: '700' }}>
-                    🎥 My live sessions
+                    <Icon name="video" size={16} color="#fff" /> My live sessions
                   </Link>
                 </div>
               </div>
@@ -191,7 +192,7 @@ export default function Dashboard() {
                 {TEACHER_SECTIONS.map(({ key, icon, label }) => (
                   <button key={key} onClick={() => setActiveSection(key)}
                     style={{ padding: '8px 14px', border: 'none', borderRadius: '8px', background: activeSection === key ? '#6D28D9' : 'transparent', color: activeSection === key ? '#fff' : TEXT_MUTED, fontSize: '12px', cursor: 'pointer', fontFamily: 'inherit', fontWeight: activeSection === key ? '700' : '400', whiteSpace: 'nowrap', flexShrink: 0, display: 'flex', alignItems: 'center', gap: '5px' }}>
-                    <span>{icon}</span>{label}
+                    <Icon name={icon} size={14} color={activeSection === key ? '#fff' : TEXT_MUTED} />{label}
                   </button>
                 ))}
               </div>
@@ -363,7 +364,7 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
       <div style={{ position: 'relative', overflow: 'hidden', background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '20px', padding: '1.75rem', marginBottom: '1.25rem', boxShadow: '0 12px 32px rgba(0,0,0,0.22)' }}>
         <div style={{ position: 'relative' }}>
           <div style={{ fontSize: '11px', fontWeight: '800', letterSpacing: '0.08em', textTransform: 'uppercase', color: YELLOW, marginBottom: '10px' }}>{hero.eyebrow}</div>
-          <h2 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '24px', fontWeight: '700', color: '#0B0B0B', margin: '0 0 8px', lineHeight: 1.2, letterSpacing: '-0.01em', maxWidth: '520px' }}>{hero.title}</h2>
+          <h2 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '24px', fontWeight: '700', color: '#0B0B0B', margin: '0 0 8px', lineHeight: 1.2, letterSpacing: '-0.01em', maxWidth: '520px' }}>{hero.title}</h2>
           {hero.isSession ? (
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: '#EDE9FE', border: '1px solid #DDD6FE', color: '#5B21B6', borderRadius: '10px', padding: '8px 14px', fontSize: '16px', fontWeight: '800', margin: '2px 0 18px' }}>
               <span style={{ fontSize: '16px' }}>📅</span>{hero.sub}
@@ -395,7 +396,7 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
             <div style={{ width: '52px', height: '52px', borderRadius: '14px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '26px', background: 'rgba(255,255,255,0.16)' }}>🎥</div>
             <div style={{ flex: '1 1 280px', minWidth: 0 }}>
               <div style={{ fontSize: '11px', fontWeight: '800', letterSpacing: '0.08em', textTransform: 'uppercase', color: YELLOW, marginBottom: '8px' }}>Boost your bookings</div>
-              <h3 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '19px', fontWeight: '700', color: '#fff', margin: '0 0 8px', lineHeight: 1.25 }}>Add a 30-second introductory video</h3>
+              <h3 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '19px', fontWeight: '700', color: '#fff', margin: '0 0 8px', lineHeight: 1.25 }}>Add a 30-second introductory video</h3>
               <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.88)', margin: '0 0 16px', lineHeight: 1.6 }}>
                 Learners book people, not profiles. A short video lets them hear your voice, see your warmth and trust you before they pay &mdash; and teachers with an introductory video get noticeably more bookings than those without. Just 30 seconds: say hello, what you teach, and why learners enjoy your sessions.
               </p>
@@ -445,20 +446,16 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
       {/* ── Stats (secondary) ──────────────────────────────────────── */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '12px', marginBottom: '1.25rem' }}>
         {[
-          { icon: '📅', label: 'Total bookings', value: stats.totalBookings, sub: `${stats.pendingBookings} pending`, color: BLUE, bg: LIGHT_BLUE },
-          { icon: '👥', label: 'Students taught', value: stats.totalStudents, sub: 'unique learners', color: '#0B0B0B', bg: '#F5F5F5' },
-          { icon: '💰', label: 'Total earned', value: `GH₵ ${stats.totalEarned.toFixed(2)}`, sub: `GH₵ ${stats.pendingPayout.toFixed(2)} pending`, color: '#0B0B0B', bg: '#F5F5F5' },
-          { icon: '⭐', label: 'Average rating', value: stats.avgRating || '—', sub: `${stats.reviewCount} review${stats.reviewCount !== 1 ? 's' : ''}`, color: '#0B0B0B', bg: '#F5F5F5' },
-        ].map(({ icon, label, value, sub, color, bg }) => (
-          <div key={label} style={{ position: 'relative', overflow: 'hidden', background: '#fff', borderRadius: '18px', border: '1px solid #F5F5F5', padding: '1.4rem', boxShadow: '0 3px 14px rgba(0,0,0,0.06)' }}>
-            <div style={{ position: 'relative' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
-                <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', flexShrink: 0 }}>{icon}</div>
-                <span style={{ fontSize: '11px', fontWeight: '700', color: TEXT_MUTED, textTransform: 'uppercase', letterSpacing: '0.6px' }}>{label}</span>
-              </div>
-              <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '28px', fontWeight: '700', color, lineHeight: 1, marginBottom: '5px' }}>{value}</div>
-              <div style={{ fontSize: '12px', color: TEXT_MUTED }}>{sub}</div>
-            </div>
+          { icon: 'calendar', label: 'Total bookings', value: stats.totalBookings, sub: `${stats.pendingBookings} pending` },
+          { icon: 'users', label: 'Students taught', value: stats.totalStudents, sub: 'unique learners' },
+          { icon: 'wallet', label: 'Total earned', value: `GH₵ ${stats.totalEarned.toFixed(2)}`, sub: `GH₵ ${stats.pendingPayout.toFixed(2)} pending` },
+          { icon: 'star', label: 'Average rating', value: stats.avgRating || '—', sub: `${stats.reviewCount} review${stats.reviewCount !== 1 ? 's' : ''}` },
+        ].map(({ icon, label, value, sub }) => (
+          <div key={label} style={{ position: 'relative', overflow: 'hidden', background: '#fff', borderRadius: '18px', border: '1px solid #ECEAF1', padding: '1.3rem', boxShadow: '0 3px 14px rgba(23,16,40,0.05)' }}>
+            <div style={{ width: '40px', height: '40px', borderRadius: '11px', background: PURPLE_TINT, color: '#6D28D9', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '12px' }}><Icon name={icon} size={20} /></div>
+            <div style={{ fontSize: '28px', fontWeight: '700', color: '#17141D', lineHeight: 1, marginBottom: '6px', letterSpacing: '-0.02em' }}>{value}</div>
+            <div style={{ fontSize: '12.5px', color: '#17141D', fontWeight: '600' }}>{label}</div>
+            <div style={{ fontSize: '12px', color: TEXT_MUTED, marginTop: '2px' }}>{sub}</div>
           </div>
         ))}
       </div>
@@ -576,7 +573,7 @@ function LearnerOverview({ userId, profile }) {
       {/* ── Action feed ─────────────────────────────────────────────── */}
       <div style={{ background: '#fff', borderRadius: '20px', border: '1px solid #F5F5F5', padding: '1.6rem', marginBottom: '1.25rem', boxShadow: '0 6px 22px rgba(0,0,0,0.07)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '3px' }}>
-          <h3 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '18px', fontWeight: '700', color: DARK_BLUE, margin: 0, letterSpacing: '-0.01em' }}>Needs your attention</h3>
+          <h3 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '18px', fontWeight: '700', color: DARK_BLUE, margin: 0, letterSpacing: '-0.01em' }}>Needs your attention</h3>
           {actions.length > 0 && <span style={{ fontSize: '11px', fontWeight: '800', color: '#FFFFFF', background: '#6D28D9', borderRadius: '9999px', padding: '2px 9px', minWidth: '22px', textAlign: 'center', boxShadow: '0 3px 8px rgba(0,0,0,0.3)' }}>{actions.length}</span>}
         </div>
         <p style={{ fontSize: '13px', color: TEXT_MUTED, margin: '0 0 18px' }}>{actions.length > 0 ? 'A few things are waiting on you.' : "You're all caught up."}</p>
@@ -614,13 +611,13 @@ function LearnerOverview({ userId, profile }) {
       {/* ── Stat glance ─────────────────────────────────────────────── */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '12px', marginBottom: '1.25rem' }}>
         {[
-          { icon: '📅', label: 'Active bookings', value: bookingCount, accent: '#6D28D9' },
-          { icon: '🔔', label: 'Unread alerts', value: unreadCount, accent: '#0B0B0B' },
-        ].map(({ icon, label, value, accent }) => (
-          <div key={label} style={{ position: 'relative', overflow: 'hidden', borderRadius: '18px', padding: '1.25rem 1.3rem', border: '1px solid #F5F5F5', background: '#fff', boxShadow: '0 3px 14px rgba(0,0,0,0.06)' }}>
+          { icon: 'calendar', label: 'Active bookings', value: bookingCount },
+          { icon: 'bell', label: 'Unread alerts', value: unreadCount },
+        ].map(({ icon, label, value }) => (
+          <div key={label} style={{ position: 'relative', overflow: 'hidden', borderRadius: '18px', padding: '1.25rem 1.3rem', border: '1px solid #ECEAF1', background: '#fff', boxShadow: '0 3px 14px rgba(23,16,40,0.05)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
-              <div style={{ width: '40px', height: '40px', borderRadius: '12px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px', background: '#F5F5F5' }}>{icon}</div>
-              <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '30px', fontWeight: '700', lineHeight: 1, color: accent }}>{value}</div>
+              <div style={{ width: '40px', height: '40px', borderRadius: '11px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: PURPLE_TINT, color: '#6D28D9' }}><Icon name={icon} size={20} /></div>
+              <div style={{ fontSize: '30px', fontWeight: '700', lineHeight: 1, color: '#17141D', letterSpacing: '-0.02em' }}>{value}</div>
             </div>
             <div style={{ fontSize: '13px', fontWeight: '600', color: TEXT_MUTED }}>{label}</div>
           </div>
@@ -666,7 +663,7 @@ function TeacherEarnings({ userId }) {
           ].map(([label, value, color, bg]) => (
             <div key={label} style={{ background: bg, borderRadius: '12px', padding: '14px 16px', border: '1px solid #E2E8F0' }}>
               <div style={{ fontSize: '11px', fontWeight: '700', color: TEXT_MUTED, textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '6px' }}>{label}</div>
-              <div style={{ fontSize: '20px', fontWeight: '700', color, fontFamily: 'Tahoma, Geneva, sans-serif' }}>{value}</div>
+              <div style={{ fontSize: '20px', fontWeight: '700', color, fontFamily: 'Inter, system-ui, sans-serif' }}>{value}</div>
             </div>
           ))}
         </div>
@@ -1169,7 +1166,7 @@ function GhanaCardRenewalBanner({ userId, expiry, onDone }) {
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px' }}>
         <span style={{ fontSize: '28px', flexShrink: 0 }}>⚠️</span>
         <div style={{ flex: 1 }}>
-          <h3 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '16px', color: '#991B1B', margin: '0 0 4px' }}>Your Ghana Card has expired</h3>
+          <h3 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '16px', color: '#991B1B', margin: '0 0 4px' }}>Your Ghana Card has expired</h3>
           <p style={{ fontSize: '13px', color: '#7F1D1D', margin: '0 0 12px', lineHeight: '1.6' }}>Your account is paused — you won’t appear in search or receive new bookings until you upload a renewed Ghana Card. Expired on {expiry}.</p>
           {msg && <div style={{ fontSize: '13px', color: msg.startsWith('✅') ? '#166534' : '#991B1B', marginBottom: '10px', fontWeight: '600' }}>{msg}</div>}
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>

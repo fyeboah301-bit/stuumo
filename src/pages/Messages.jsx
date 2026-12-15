@@ -260,7 +260,7 @@ export default function Messages() {
     <div style={{ background: '#fff', borderRadius: isMobile ? 0 : '20px', border: isMobile ? 'none' : BORDER, overflow: 'hidden', display: 'flex', flexDirection: 'column', height: '100%', boxShadow: isMobile ? 'none' : SHADOW_LG }}>
       <div style={{ background: GRADIENT_HERO, padding: '1.25rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-          <h2 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '18px', color: '#0B0B0B', margin: 0, fontWeight: '700', letterSpacing: '-0.01em', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <h2 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '18px', color: '#0B0B0B', margin: 0, fontWeight: '700', letterSpacing: '-0.01em', display: 'flex', alignItems: 'center', gap: '8px' }}>
             Messages
             {totalUnread > 0 && (
               <span style={{ fontSize: '12px', background: YELLOW, color: '#FFFFFF', padding: '2px 10px', borderRadius: '50px', fontWeight: '800' }}>{totalUnread}</span>
@@ -513,7 +513,7 @@ export default function Messages() {
   )
 
   return (
-    <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Tahoma, Geneva, sans-serif', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
       <NavBar />
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: isMobile ? 0 : '1.25rem 1.5rem', boxSizing: 'border-box' }}>
         {isMobile ? (

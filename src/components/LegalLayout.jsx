@@ -31,7 +31,7 @@ export default function LegalLayout({ title, subtitle, lastUpdated, metaTitle, c
             Legal
           </div>
           <h1 style={{
-            fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '40px', lineHeight: '1.1',
+            fontFamily: 'Inter, system-ui, sans-serif', fontSize: '40px', lineHeight: '1.1',
             margin: '0 0 12px', fontWeight: '700',
           }}>
             {title}
@@ -79,7 +79,7 @@ export function LegalSection({ heading, children }) {
   return (
     <section style={{ marginBottom: '32px' }}>
       <h2 style={{
-        fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '22px', color: TEXT,
+        fontFamily: 'Inter, system-ui, sans-serif', fontSize: '22px', color: TEXT,
         margin: '0 0 12px', fontWeight: '700',
       }}>
         {heading}

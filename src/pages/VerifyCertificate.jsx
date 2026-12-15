@@ -44,7 +44,7 @@ export default function VerifyCertificate() {
   const gc = cert ? gradeColor(cert.grade_label) : null
 
   return (
-    <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Tahoma, Geneva, sans-serif', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
 
       {/* NAV */}
       <nav style={{ background: GRADIENT_HERO, padding: '0.875rem 1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'sticky', top: 0, zIndex: 100, borderBottom: '1px solid rgba(0,0,0,0.08)' }}>
@@ -62,7 +62,7 @@ export default function VerifyCertificate() {
           <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'rgba(0,0,0,0.1)', border: '1px solid rgba(0,0,0,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px', margin: '0 auto 1rem' }}>
             🔍
           </div>
-          <h1 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '32px', fontWeight: '700', color: '#0B0B0B', marginBottom: '8px', letterSpacing: '-0.02em' }}>
+          <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '32px', fontWeight: '700', color: '#0B0B0B', marginBottom: '8px', letterSpacing: '-0.02em' }}>
             Certificate Verification
           </h1>
           <p style={{ fontSize: '14px', color: 'rgba(0,0,0,0.65)', margin: 0, lineHeight: '1.6' }}>
@@ -137,7 +137,7 @@ export default function VerifyCertificate() {
               {/* CERT HEADER */}
               <div style={{ background: '#F5F5F5', padding: '1.5rem', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
                 <div style={{ width: '52px', height: '52px', borderRadius: '14px', background: 'rgba(109,40,217,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px', margin: '0 auto 12px', border: '1px solid rgba(109,40,217,0.3)' }}>🏆</div>
-                <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '22px', fontWeight: '700', color: '#0B0B0B', marginBottom: '4px', letterSpacing: '-0.01em' }}>
+                <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '22px', fontWeight: '700', color: '#0B0B0B', marginBottom: '4px', letterSpacing: '-0.01em' }}>
                   Certificate of Completion
                 </div>
                 <div style={{ fontSize: '12px', color: 'rgba(0,0,0,0.6)', fontWeight: '500', letterSpacing: '0.04em' }}>
@@ -148,7 +148,7 @@ export default function VerifyCertificate() {
               {/* LEARNER NAME */}
               <div style={{ padding: '1.5rem', textAlign: 'center', borderBottom: BORDER, background: GREY_BG }}>
                 <div style={{ fontSize: '11px', fontWeight: '800', color: TEXT_MUTED, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '8px' }}>This certifies that</div>
-                <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '28px', fontWeight: '700', color: TEXT, letterSpacing: '-0.02em', lineHeight: '1.2' }}>
+                <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '28px', fontWeight: '700', color: TEXT, letterSpacing: '-0.02em', lineHeight: '1.2' }}>
                   {cert.learner?.full_name}
                 </div>
                 <div style={{ fontSize: '14px', color: TEXT_MUTED, marginTop: '6px' }}>has successfully completed</div>
@@ -156,7 +156,7 @@ export default function VerifyCertificate() {
 
               {/* SUBJECT + GRADE */}
               <div style={{ padding: '1.5rem', textAlign: 'center', borderBottom: BORDER }}>
-                <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '24px', fontWeight: '700', color: BLUE, marginBottom: '12px', letterSpacing: '-0.01em' }}>
+                <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '24px', fontWeight: '700', color: BLUE, marginBottom: '12px', letterSpacing: '-0.01em' }}>
                   {cert.subject}
                 </div>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: gc.bg, color: gc.color, padding: '7px 20px', borderRadius: '50px', fontSize: '14px', fontWeight: '800', border: `1px solid ${gc.accent}40` }}>

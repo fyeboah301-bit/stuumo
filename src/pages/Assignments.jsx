@@ -147,7 +147,7 @@ export default function Assignments() {
   const displayed = tab === 'all' ? assignments : assignments.filter(a => getStatus(a) === tab)
 
   return (
-    <div style={{ minHeight: '100vh', background: '#F5F5F5', fontFamily: 'Tahoma, Geneva, sans-serif', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ minHeight: '100vh', background: '#F5F5F5', fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
       <NavBar />
 
       <div style={{ background: '#FFFFFF', borderBottom: '1px solid #E2E8F0', padding: isMobile ? '1.5rem 1rem' : '2rem 2rem' }}>
@@ -157,7 +157,7 @@ export default function Assignments() {
               <div style={{ display: 'inline-block', background: '#F5F5F5', color: YELLOW, fontSize: '11px', fontWeight: '700', letterSpacing: '1px', textTransform: 'uppercase', padding: '4px 12px', borderRadius: '20px', marginBottom: '10px' }}>
                 📝 {isTeacher ? 'Teacher view' : 'My assignments'}
               </div>
-              <h1 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '24px' : '32px', color: '#0B0B0B', marginBottom: '6px', fontWeight: '700' }}>Assignments</h1>
+              <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '24px' : '32px', color: '#0B0B0B', marginBottom: '6px', fontWeight: '700' }}>Assignments</h1>
               <p style={{ fontSize: '14px', color: 'rgba(0,0,0,0.75)', margin: 0 }}>
                 {isTeacher ? 'Create, assign, and grade work for your students' : 'View and submit your assigned work'}
               </p>
@@ -179,7 +179,7 @@ export default function Assignments() {
               <button key={label} onClick={() => setTab(key)}
                 style={{ background: tab === key ? '#FFFFFF' : '#F5F5F5', border: tab === key ? '2px solid #6D28D9' : '2px solid #E2E8F0', borderRadius: '12px', padding: '1rem', textAlign: 'center', cursor: 'pointer', transition: 'all 0.15s', fontFamily: 'inherit' }}>
                 <div style={{ fontSize: '22px', marginBottom: '4px' }}>{icon}</div>
-                <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '22px' : '28px', fontWeight: '700', color: '#0B0B0B', lineHeight: 1 }}>{value}</div>
+                <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '22px' : '28px', fontWeight: '700', color: '#0B0B0B', lineHeight: 1 }}>{value}</div>
                 <div style={{ fontSize: '11px', color: 'rgba(0,0,0,0.7)', marginTop: '4px', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: '600' }}>{label}</div>
               </button>
             ))}
@@ -327,7 +327,7 @@ export default function Assignments() {
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
                         {status === 'graded' && scorePercent != null && (
                           <div style={{ textAlign: 'center' }}>
-                            <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '20px', fontWeight: '700', color: scoreColor }}>{sub.score}</div>
+                            <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '20px', fontWeight: '700', color: scoreColor }}>{sub.score}</div>
                             <div style={{ fontSize: '10px', color: TEXT_MUTED, textTransform: 'uppercase' }}>/{a.max_score}</div>
                           </div>
                         )}
@@ -436,11 +436,11 @@ export default function Assignments() {
                           {sub.score != null && (
                             <div style={{ marginTop: '12px', paddingTop: '12px', borderTop: `1px solid ${GREY_LIGHT}`, display: 'flex', alignItems: 'center', gap: '14px' }}>
                               <div style={{ textAlign: 'center', background: '#fff', borderRadius: '12px', padding: '12px 20px', border: `1px solid ${GREY_LIGHT}` }}>
-                                <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '28px', fontWeight: '700', color: scoreColor }}>{sub.score}</div>
+                                <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '28px', fontWeight: '700', color: scoreColor }}>{sub.score}</div>
                                 <div style={{ fontSize: '11px', color: TEXT_MUTED, textTransform: 'uppercase', letterSpacing: '0.5px' }}>out of {a.max_score}</div>
                               </div>
                               <div>
-                                <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '20px', fontWeight: '700', color: scoreColor }}>{scorePercent}%</div>
+                                <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '20px', fontWeight: '700', color: scoreColor }}>{scorePercent}%</div>
                                 <div style={{ fontSize: '12px', color: TEXT_MUTED }}>Graded {new Date(sub.graded_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</div>
                               </div>
                             </div>

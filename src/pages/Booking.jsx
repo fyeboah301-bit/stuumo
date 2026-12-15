@@ -145,7 +145,7 @@ function TeacherCard({ teacher, avg, hasCerts, hasRate, onSelect }) {
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '6px', flexShrink: 0 }}>
         {hasRate ? (
           <>
-            <div style={{ background: hovered ? '#6D28D9' : '#F5F5F5', color: hovered ? '#FFFFFF' : '#6D28D9', padding: '6px 14px', borderRadius: '50px', fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '16px', fontWeight: '700', boxShadow: hovered ? SHADOW_YELLOW : 'none', transition: TRANSITION }}>
+            <div style={{ background: hovered ? '#6D28D9' : '#F5F5F5', color: hovered ? '#FFFFFF' : '#6D28D9', padding: '6px 14px', borderRadius: '50px', fontFamily: 'Inter, system-ui, sans-serif', fontSize: '16px', fontWeight: '700', boxShadow: hovered ? SHADOW_YELLOW : 'none', transition: TRANSITION }}>
               GH₵ {teacher.hourly_rate}
             </div>
             {avg ? (
@@ -199,7 +199,7 @@ function PayNowBanner({ bookings, userEmail, onSuccess }) {
               <div style={{ fontSize: '11px', color: YELLOW, fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '4px' }}>
                 {booking.teachers?.profiles?.full_name} accepted your request
               </div>
-              <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '22px', fontWeight: '700', color: '#0B0B0B', marginBottom: '4px' }}>
+              <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '22px', fontWeight: '700', color: '#0B0B0B', marginBottom: '4px' }}>
                 {booking.subject} — Private Session
               </div>
               <div style={{ fontSize: '13px', color: 'rgba(0,0,0,0.65)' }}>
@@ -208,7 +208,7 @@ function PayNowBanner({ bookings, userEmail, onSuccess }) {
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flex: isMobile ? '1 1 100%' : '0 0 auto', justifyContent: isMobile ? 'space-between' : 'flex-end', minWidth: 0 }}>
               <div style={{ textAlign: isMobile ? 'left' : 'right' }}>
-                <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '30px' : '36px', fontWeight: '700', color: YELLOW, lineHeight: 1 }}>GH₵ {booking.amount}</div>
+                <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '30px' : '36px', fontWeight: '700', color: YELLOW, lineHeight: 1 }}>GH₵ {booking.amount}</div>
                 <div style={{ fontSize: '12px', color: 'rgba(0,0,0,0.5)', marginTop: '2px' }}>one session</div>
               </div>
               <PayButton booking={booking} userEmail={userEmail} onSuccess={onSuccess} large />
@@ -226,7 +226,7 @@ function BookingConfirmation({ booking, teacher, navigate }) {
     <div style={{ maxWidth: '560px', margin: '0 auto', padding: '2rem 1.25rem' }}>
       <div style={{ background: 'linear-gradient(135deg, #4B5563 0%, #6B7280 100%)', borderRadius: '20px', padding: '2.5rem 2rem', textAlign: 'center', marginBottom: '1.25rem', boxShadow: '0 12px 32px rgba(0,0,0,0.25)' }}>
         <div style={{ width: '72px', height: '72px', borderRadius: '50%', background: 'rgba(0,0,0,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '40px', margin: '0 auto 1rem' }}>🎉</div>
-        <h2 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '26px', fontWeight: '700', color: '#0B0B0B', marginBottom: '8px' }}>Booking request sent!</h2>
+        <h2 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '26px', fontWeight: '700', color: '#0B0B0B', marginBottom: '8px' }}>Booking request sent!</h2>
         <p style={{ fontSize: '15px', color: 'rgba(0,0,0,0.8)', margin: 0, lineHeight: '1.6' }}>
           Your request has been sent to <strong>{teacher?.profiles?.full_name}</strong>. They'll respond within 24 hours.
         </p>
@@ -571,7 +571,7 @@ export default function Booking() {
                           </p>
                         )}
                         {booking.amount > 0 && (
-                          <div style={{ fontSize: '15px', fontWeight: '700', color: BLUE, marginBottom: '12px', fontFamily: 'Tahoma, Geneva, sans-serif' }}>
+                          <div style={{ fontSize: '15px', fontWeight: '700', color: BLUE, marginBottom: '12px', fontFamily: 'Inter, system-ui, sans-serif' }}>
                             GH₵ {booking.amount}
                             {isPaid && <span style={{ fontSize: '13px', color: '#0B0B0B', marginLeft: '8px', fontFamily: 'inherit', fontWeight: '700' }}>✅ Paid</span>}
                           </div>
@@ -625,7 +625,7 @@ export default function Booking() {
       <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem 1.25rem' }}>
         <div style={{ background: '#fff', borderRadius: '20px', border: BORDER, boxShadow: SHADOW_LG, padding: isMobile ? '2.5rem 1.5rem' : '3rem', maxWidth: '460px', textAlign: 'center' }}>
           <div style={{ width: '64px', height: '64px', borderRadius: '18px', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px', margin: '0 auto 1.25rem' }}>🎓</div>
-          <h1 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '24px', fontWeight: '700', color: TEXT, margin: '0 0 12px', letterSpacing: '-0.01em' }}>Booking is for learners</h1>
+          <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '24px', fontWeight: '700', color: TEXT, margin: '0 0 12px', letterSpacing: '-0.01em' }}>Booking is for learners</h1>
           <p style={{ fontSize: '15px', color: TEXT_MUTED, lineHeight: '1.7', margin: '0 0 1.75rem' }}>You're signed in as a teacher. To book a session with another teacher, please use a separate learner account.</p>
           <Link to="/dashboard" style={{ display: 'inline-block', padding: '13px 28px', background: GRADIENT_BLUE, color: '#fff', borderRadius: '50px', fontSize: '15px', fontWeight: '800', textDecoration: 'none', boxShadow: SHADOW_BLUE }}>Back to dashboard</Link>
         </div>
@@ -639,7 +639,7 @@ export default function Booking() {
       <NavBar />
       <div style={{ background: GRADIENT_HERO, padding: isMobile ? '1.5rem 1.25rem' : '2rem 2rem' }}>
         <div style={{ maxWidth: '900px', margin: '0 auto' }}>
-          <h1 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '22px' : '28px', color: '#0B0B0B', margin: 0, fontWeight: '700' }}>Booking sent ✓</h1>
+          <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '22px' : '28px', color: '#0B0B0B', margin: 0, fontWeight: '700' }}>Booking sent ✓</h1>
         </div>
       </div>
       <div style={{ flex: 1 }}><BookingConfirmation booking={confirmation.booking} teacher={confirmation.teacher} navigate={navigate} /></div>
@@ -655,7 +655,7 @@ export default function Booking() {
       <div style={{ background: GRADIENT_HERO, padding: isMobile ? '2rem 1.25rem' : '2.5rem 2rem', position: 'relative', overflow: 'hidden' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
           <p style={{ fontSize: '12px', fontWeight: '700', color: YELLOW, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '8px' }}>Private Sessions</p>
-          <h1 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '26px' : '36px', color: '#0B0B0B', marginBottom: '8px', fontWeight: '700', letterSpacing: '-0.02em' }}>Book a private session</h1>
+          <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '26px' : '36px', color: '#0B0B0B', marginBottom: '8px', fontWeight: '700', letterSpacing: '-0.02em' }}>Book a private session</h1>
           <p style={{ fontSize: isMobile ? '14px' : '15px', color: 'rgba(0,0,0,0.75)', margin: 0, lineHeight: '1.6' }}>
             One-on-one online sessions with verified teachers — free to request, no payment until confirmed
           </p>
@@ -777,7 +777,7 @@ export default function Booking() {
                             {selectedTeacher.subjects?.map(s => <span key={s} style={{ fontSize: '12px', background: '#fff', color: BLUE, padding: '3px 10px', borderRadius: '50px', border: `1px solid ${BLUE}`, fontWeight: '600' }}>{s}</span>)}
                           </div>
                           <div style={{ display: 'flex', gap: '14px', alignItems: 'center', flexWrap: 'wrap' }}>
-                            {selectedTeacher.hourly_rate > 0 && <span style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '16px', fontWeight: '700', color: BLUE }}>GH₵ {selectedTeacher.hourly_rate}/session</span>}
+                            {selectedTeacher.hourly_rate > 0 && <span style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '16px', fontWeight: '700', color: BLUE }}>GH₵ {selectedTeacher.hourly_rate}/session</span>}
                             {(() => {
                               const avg = selectedTeacher.reviews?.length > 0 ? (selectedTeacher.reviews.reduce((s, r) => s + r.rating, 0) / selectedTeacher.reviews.length).toFixed(1) : null
                               return avg ? <span style={{ fontSize: '13px', color: '#0B0B0B', fontWeight: '700', background: '#F5F5F5', padding: '3px 10px', borderRadius: '50px' }}>⭐ {avg} ({selectedTeacher.reviews.length})</span> : null
@@ -988,7 +988,7 @@ export default function Booking() {
                       {estimatedTotal && (
                         <div style={{ background: '#F5F5F5', borderRadius: '14px', padding: '1.25rem', textAlign: 'center', boxShadow: SHADOW_BLUE }}>
                           <div style={{ fontSize: '12px', color: 'rgba(0,0,0,0.7)', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.07em', fontWeight: '600' }}>Session total</div>
-                          <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '36px', fontWeight: '700', color: YELLOW, letterSpacing: '-0.02em', lineHeight: 1 }}>GH₵ {estimatedTotal}</div>
+                          <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '36px', fontWeight: '700', color: YELLOW, letterSpacing: '-0.02em', lineHeight: 1 }}>GH₵ {estimatedTotal}</div>
                           <div style={{ fontSize: '11px', color: 'rgba(0,0,0,0.6)', marginTop: '6px' }}>Only paid after teacher confirms</div>
                         </div>
                       )}
@@ -1076,7 +1076,7 @@ export default function Booking() {
             style={{ background: '#fff', borderRadius: '20px', padding: '1.75rem', maxWidth: '380px', width: '100%', boxShadow: SHADOW_XL }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
               <div style={{ width: '44px', height: '44px', borderRadius: '50%', background: '#F5F5F5', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', flexShrink: 0 }}>🗓️</div>
-              <h3 style={{ fontSize: '19px', fontWeight: '700', color: TEXT, margin: 0, fontFamily: 'Tahoma, Geneva, sans-serif' }}>
+              <h3 style={{ fontSize: '19px', fontWeight: '700', color: TEXT, margin: 0, fontFamily: 'Inter, system-ui, sans-serif' }}>
                 {cancelTarget.status === 'pending' ? 'Cancel booking request?' : 'Cancel this session?'}
               </h3>
             </div>

@@ -264,14 +264,14 @@ export default function Teachers() {
   )
 
   return (
-    <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Tahoma, Geneva, sans-serif', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
 
       {user ? <NavBar /> : <PublicNav />}
 
       <div style={{ background: '#FFFFFF', borderBottom: '1px solid #E2E8F0' }}>
         <div style={{ position: 'relative', zIndex: 2, padding: isMobile ? '2.5rem 1.25rem' : '3.5rem 2.5rem', maxWidth: '1100px', margin: '0 auto' }}>
           <p style={{ fontSize: '12px', fontWeight: '700', color: YELLOW, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '10px' }}>Verified teachers</p>
-          <h1 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '28px' : '44px', fontWeight: '700', color: '#0B0B0B', marginBottom: '8px', letterSpacing: '-0.02em', lineHeight: '1.15' }}>
+          <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '28px' : '44px', fontWeight: '700', color: '#0B0B0B', marginBottom: '8px', letterSpacing: '-0.02em', lineHeight: '1.15' }}>
             Find your perfect teacher
           </h1>
           <p style={{ fontSize: isMobile ? '14px' : '16px', color: 'rgba(0,0,0,0.75)', marginBottom: '1.75rem', maxWidth: '480px', lineHeight: '1.6' }}>
@@ -505,7 +505,7 @@ function TeacherCard({ teacher, selectedSubject, setSelectedSubject }) {
               <h3 style={{ fontSize: '18px', fontWeight: '800', color: TEXT, margin: 0, letterSpacing: '-0.01em' }}>{teacher.profiles?.full_name}</h3>
               {teacher.hourly_rate > 0 ? (
                 <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                  <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '20px', fontWeight: '700', color: BLUE, letterSpacing: '-0.02em' }}>GH₵ {teacher.hourly_rate}</div>
+                  <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '20px', fontWeight: '700', color: BLUE, letterSpacing: '-0.02em' }}>GH₵ {teacher.hourly_rate}</div>
                   <div style={{ fontSize: '11px', color: TEXT_MUTED, fontWeight: '500' }}>per hour</div>
                 </div>
               ) : (

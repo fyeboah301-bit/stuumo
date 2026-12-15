@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Serif:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Serif:wght@700&display=swap');
 
 /* Global box model: padding/borders count inside the width (prevents horizontal overflow on phones) */
 *, *::before, *::after { box-sizing: border-box; }
@@ -15,7 +15,7 @@ html, body, #root { max-width: 100%; }
 
 body {
   margin: 0;
-  font-family: 'Tahoma', Geneva, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
   color: #0B0B0B;
   background: #F5F5F5;
 }
@@ -40,7 +40,7 @@ p { margin: 0; }
   border: none !important;
   outline: none !important;
   font-size: 16px;
-  font-family: 'Tahoma', Geneva, sans-serif !important;
+  font-family: 'Inter', system-ui, sans-serif !important;
   flex: 1;
   padding: 0;
 }

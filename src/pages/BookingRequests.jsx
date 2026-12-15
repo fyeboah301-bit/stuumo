@@ -142,7 +142,7 @@ export default function BookingRequests() {
   const displayed = tab === 'pending' ? pending : tab === 'upcoming' ? upcomingList : pastList
 
   return (
-    <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Tahoma, Geneva, sans-serif', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
       <NavBar />
 
       <div style={{ background: GRADIENT_HERO, padding: isMobile ? '2rem 1.25rem' : '2.5rem 2rem', position: 'relative', overflow: 'hidden' }}>
@@ -151,7 +151,7 @@ export default function BookingRequests() {
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#F5F5F5', border: '1px solid #E2E8F0', color: YELLOW, fontSize: '11px', fontWeight: '700', letterSpacing: '0.08em', textTransform: 'uppercase', padding: '4px 14px', borderRadius: '50px', marginBottom: '12px' }}>
               📋 Teacher dashboard
             </div>
-            <h1 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '26px' : '36px', color: '#0B0B0B', marginBottom: '8px', fontWeight: '700', letterSpacing: '-0.02em', lineHeight: '1.15' }}>
+            <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '26px' : '36px', color: '#0B0B0B', marginBottom: '8px', fontWeight: '700', letterSpacing: '-0.02em', lineHeight: '1.15' }}>
               Booking Requests
             </h1>
             <p style={{ fontSize: '14px', color: 'rgba(0,0,0,0.7)', margin: 0, lineHeight: '1.6' }}>
@@ -167,7 +167,7 @@ export default function BookingRequests() {
             ].map(([icon, count, label]) => (
               <div key={label} style={{ background: 'rgba(0,0,0,0.1)', backdropFilter: 'blur(4px)', borderRadius: '14px', padding: isMobile ? '1rem' : '1.25rem', textAlign: 'center', border: '1px solid rgba(0,0,0,0.15)' }}>
                 <div style={{ fontSize: isMobile ? '20px' : '24px', marginBottom: '6px' }}>{icon}</div>
-                <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '26px' : '34px', fontWeight: '700', color: YELLOW, lineHeight: 1 }}>{count}</div>
+                <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '26px' : '34px', fontWeight: '700', color: YELLOW, lineHeight: 1 }}>{count}</div>
                 <div style={{ fontSize: '11px', color: 'rgba(0,0,0,0.65)', marginTop: '5px', textTransform: 'uppercase', letterSpacing: '0.07em', fontWeight: '600' }}>{label}</div>
               </div>
             ))}
@@ -303,7 +303,7 @@ export default function BookingRequests() {
                             📅 {new Date(booking.created_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}
                           </span>
                           {booking.amount > 0 && (
-                            <span style={{ fontSize: '13px', fontWeight: '700', color: BLUE, fontFamily: 'Tahoma, Geneva, sans-serif' }}>GH₵ {booking.amount}</span>
+                            <span style={{ fontSize: '13px', fontWeight: '700', color: BLUE, fontFamily: 'Inter, system-ui, sans-serif' }}>GH₵ {booking.amount}</span>
                           )}
                           {booking.payment_status === 'paid' && (
                             <span style={{ fontSize: '12px', background: '#F5F5F5', color: '#0B0B0B', padding: '3px 10px', borderRadius: '50px', fontWeight: '700' }}>💳 Paid</span>
@@ -403,7 +403,7 @@ export default function BookingRequests() {
             style={{ background: '#fff', borderRadius: '20px', padding: '1.75rem', maxWidth: '400px', width: '100%', boxShadow: SHADOW_XL }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
               <div style={{ width: '44px', height: '44px', borderRadius: '50%', background: '#F5F5F5', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', flexShrink: 0 }}>⊘</div>
-              <h3 style={{ fontSize: '19px', fontWeight: '700', color: TEXT, margin: 0, fontFamily: 'Tahoma, Geneva, sans-serif' }}>Cancel this session?</h3>
+              <h3 style={{ fontSize: '19px', fontWeight: '700', color: TEXT, margin: 0, fontFamily: 'Inter, system-ui, sans-serif' }}>Cancel this session?</h3>
             </div>
             <p style={{ fontSize: '14px', color: TEXT_MUTED, lineHeight: '1.65', margin: '0 0 1rem' }}>
               Your {cancelTarget.subject ? `${cancelTarget.subject} ` : ''}session with <strong style={{ color: TEXT }}>{cancelTarget.profiles?.full_name || 'this learner'}</strong> will be cancelled and they'll be notified. This can't be undone.

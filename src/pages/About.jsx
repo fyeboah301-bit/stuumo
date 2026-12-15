@@ -54,7 +54,7 @@ export default function About() {
   ]
 
   return (
-    <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', background: '#fff', minHeight: '100vh', overflowX: 'clip' }}>
+    <div style={{ fontFamily: 'Inter, system-ui, sans-serif', background: '#fff', minHeight: '100vh', overflowX: 'clip' }}>
       <PublicNav />
 
       {/* HERO */}

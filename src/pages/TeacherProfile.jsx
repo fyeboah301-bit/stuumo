@@ -97,7 +97,7 @@ export default function TeacherProfile() {
   }
 
   if (loading) return (
-    <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Tahoma, Geneva, sans-serif', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
       {user ? <NavBar /> : <PublicNav />}
       <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4rem' }}>
         <div style={{ textAlign: 'center' }}>
@@ -110,7 +110,7 @@ export default function TeacherProfile() {
   )
 
   if (!teacher) return (
-    <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Tahoma, Geneva, sans-serif', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
       {user ? <NavBar /> : <PublicNav />}
       <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4rem', textAlign: 'center' }}>
         <div>
@@ -159,7 +159,7 @@ export default function TeacherProfile() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Tahoma, Geneva, sans-serif', display: 'flex', flexDirection: 'column', paddingBottom: isMobile && canBook ? '88px' : 0 }}>
+    <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column', paddingBottom: isMobile && canBook ? '88px' : 0 }}>
       {user ? <NavBar /> : <PublicNav />}
 
       <div style={{ background: GRADIENT_HERO, position: 'relative', overflow: 'hidden' }}>
@@ -198,7 +198,7 @@ export default function TeacherProfile() {
             </div>
 
             <div style={{ flex: 1, minWidth: 0 }}>
-              <h1 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '24px' : '32px', fontWeight: '700', color: '#0B0B0B', margin: '0 0 6px', letterSpacing: '-0.02em', lineHeight: '1.15' }}>
+              <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '24px' : '32px', fontWeight: '700', color: '#0B0B0B', margin: '0 0 6px', letterSpacing: '-0.02em', lineHeight: '1.15' }}>
                 {teacher.profiles?.full_name}
               </h1>
               <p style={{ fontSize: '14px', color: 'rgba(0,0,0,0.7)', margin: '0 0 10px' }}>
@@ -229,7 +229,7 @@ export default function TeacherProfile() {
 
             {!isMobile && teacher.hourly_rate > 0 && (
               <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '32px', fontWeight: '700', color: YELLOW, letterSpacing: '-0.02em', lineHeight: 1 }}>GH₵ {teacher.hourly_rate}</div>
+                <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '32px', fontWeight: '700', color: YELLOW, letterSpacing: '-0.02em', lineHeight: 1 }}>GH₵ {teacher.hourly_rate}</div>
                 <div style={{ fontSize: '12px', color: 'rgba(0,0,0,0.6)', marginTop: '4px', fontWeight: '500' }}>per session</div>
               </div>
             )}
@@ -269,7 +269,7 @@ export default function TeacherProfile() {
                 {upcomingSessions.map(session => (
                   <div key={session.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 14px', background: GREY_BG, borderRadius: '12px', border: BORDER }}>
                     <div style={{ background: GRADIENT_BLUE, borderRadius: '10px', padding: '8px 6px', textAlign: 'center', color: '#fff', minWidth: '44px', flexShrink: 0 }}>
-                      <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '18px', fontWeight: '700', lineHeight: 1 }}>{new Date(session.session_date).getDate()}</div>
+                      <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '18px', fontWeight: '700', lineHeight: 1 }}>{new Date(session.session_date).getDate()}</div>
                       <div style={{ fontSize: '9px', textTransform: 'uppercase', opacity: 0.8, marginTop: '2px' }}>{new Date(session.session_date).toLocaleString('default', { month: 'short' })}</div>
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
@@ -324,7 +324,7 @@ export default function TeacherProfile() {
             <Section title={`Reviews (${visibleReviews.length})`} icon="⭐">
               <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center', marginBottom: '1.5rem', paddingBottom: '1.5rem', borderBottom: BORDER, flexWrap: 'wrap' }}>
                 <div style={{ textAlign: 'center', flexShrink: 0 }}>
-                  <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '56px', fontWeight: '700', color: TEXT, lineHeight: 1, letterSpacing: '-0.03em' }}>{avgRating}</div>
+                  <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '56px', fontWeight: '700', color: TEXT, lineHeight: 1, letterSpacing: '-0.03em' }}>{avgRating}</div>
                   <div style={{ display: 'flex', justifyContent: 'center', gap: '2px', margin: '6px 0 4px' }}>
                     {[1,2,3,4,5].map(s => <span key={s} style={{ fontSize: '14px', color: parseFloat(avgRating) >= s ? '#0B0B0B' : GREY_LIGHT }}>★</span>)}
                   </div>
@@ -437,7 +437,7 @@ export default function TeacherProfile() {
             <div style={{ background: '#F5F5F5', padding: '1.25rem' }}>
               {teacher.hourly_rate > 0 ? (
                 <div style={{ textAlign: 'center' }}>
-                  <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '36px', fontWeight: '700', color: YELLOW, letterSpacing: '-0.02em', lineHeight: 1 }}>GH₵ {teacher.hourly_rate}</div>
+                  <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '36px', fontWeight: '700', color: YELLOW, letterSpacing: '-0.02em', lineHeight: 1 }}>GH₵ {teacher.hourly_rate}</div>
 <div style={{ fontSize: '12px', color: 'rgba(0,0,0,0.65)', marginTop: '4px', fontWeight: '500' }}>per session · prices negotiable</div>                </div>
               ) : (
                 <div style={{ textAlign: 'center', fontSize: '15px', fontWeight: '700', color: YELLOW }}>Contact for pricing</div>
@@ -503,7 +503,7 @@ export default function TeacherProfile() {
             <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
               {teacher.hourly_rate > 0 && (
                 <div>
-                  <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '20px', fontWeight: '700', color: BLUE, lineHeight: 1 }}>GH₵ {teacher.hourly_rate}</div>
+                  <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '20px', fontWeight: '700', color: BLUE, lineHeight: 1 }}>GH₵ {teacher.hourly_rate}</div>
                   <div style={{ fontSize: '10px', color: TEXT_MUTED, fontWeight: '500' }}>per session</div>
                 </div>
               )}

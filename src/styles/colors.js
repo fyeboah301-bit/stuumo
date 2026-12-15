@@ -25,13 +25,13 @@ export const GRADIENT_CARD = 'linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 100%)'
 export const GRADIENT_YELLOW = 'linear-gradient(135deg, #6D28D9 0%, #5B21B6 100%)'
 
 // ─── SHADOWS ─────────────────────────────────────────────────────────────────
-export const SHADOW_SM = '0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04)'
-export const SHADOW_MD = '0 4px 6px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.04)'
-export const SHADOW_LG = '0 10px 25px rgba(0,0,0,0.08), 0 4px 10px rgba(0,0,0,0.04)'
-export const SHADOW_XL = '0 20px 40px rgba(0,0,0,0.10), 0 8px 16px rgba(0,0,0,0.06)'
-export const SHADOW_BLUE = '0 8px 24px rgba(0,0,0,0.18), 0 2px 8px rgba(0,0,0,0.10)'
-export const SHADOW_BLUE_LG = '0 16px 40px rgba(0,0,0,0.22), 0 4px 12px rgba(0,0,0,0.12)'
-export const SHADOW_YELLOW = '0 8px 24px rgba(0,0,0,0.14), 0 2px 8px rgba(0,0,0,0.08)'  // neutral button shadow
+export const SHADOW_SM = '0 1px 2px rgba(23,16,40,0.05)'
+export const SHADOW_MD = '0 2px 8px rgba(23,16,40,0.06)'
+export const SHADOW_LG = '0 6px 20px rgba(23,16,40,0.07)'
+export const SHADOW_XL = '0 12px 32px rgba(23,16,40,0.09)'
+export const SHADOW_BLUE = '0 8px 24px rgba(109,40,217,0.12)'
+export const SHADOW_BLUE_LG = '0 14px 36px rgba(109,40,217,0.16)'
+export const SHADOW_YELLOW = '0 6px 18px rgba(109,40,217,0.20)'  // primary button shadow
 
 // ─── BORDERS ─────────────────────────────────────────────────────────────────
 export const BORDER = '1px solid #E2E8F0'
@@ -56,3 +56,7 @@ export const RADIUS_PILL = '9999px'
 // ─── TRANSITIONS ─────────────────────────────────────────────────────────────
 export const TRANSITION = 'all 0.18s ease'
 export const TRANSITION_FAST = 'all 0.12s ease'
+
+// ─── PURPLE TINTS (sleek accents) ───
+export const PURPLE_TINT = '#F2ECFD'
+export const PURPLE_TINT_B = '#E7DEFB'

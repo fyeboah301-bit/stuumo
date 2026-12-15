@@ -135,7 +135,7 @@ export default function Certificates() {
   const isTeacher = profile?.role === 'teacher'
 
   return (
-    <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Tahoma, Geneva, sans-serif', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
       <NavBar />
 
       <div style={{ background: '#FFFFFF', borderBottom: '1px solid #E2E8F0' }}>
@@ -145,7 +145,7 @@ export default function Certificates() {
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#F5F5F5', border: '1px solid #E2E8F0', color: YELLOW, fontSize: '11px', fontWeight: '700', letterSpacing: '0.08em', textTransform: 'uppercase', padding: '4px 14px', borderRadius: '50px', marginBottom: '12px' }}>
                 🏆 {isTeacher ? 'Certificate management' : 'My certificates'}
               </div>
-              <h1 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '28px' : '42px', color: '#0B0B0B', marginBottom: '8px', fontWeight: '700', letterSpacing: '-0.02em', lineHeight: '1.15' }}>
+              <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '28px' : '42px', color: '#0B0B0B', marginBottom: '8px', fontWeight: '700', letterSpacing: '-0.02em', lineHeight: '1.15' }}>
                 Certificates of Completion
               </h1>
               <p style={{ fontSize: isMobile ? '14px' : '16px', color: 'rgba(0,0,0,0.75)', margin: 0, lineHeight: '1.6', maxWidth: '480px' }}>
@@ -158,13 +158,13 @@ export default function Certificates() {
             {isTeacher && (
               <div style={{ background: '#F5F5F5', borderRadius: '14px', padding: isMobile ? '1rem' : '1.25rem', textAlign: 'center', border: '1px solid #E2E8F0' }}>
                 <div style={{ fontSize: isMobile ? '22px' : '26px', marginBottom: '6px' }}>🎯</div>
-                <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '28px' : '36px', fontWeight: '700', color: '#0B0B0B', lineHeight: 1 }}>{eligible.length}</div>
+                <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '28px' : '36px', fontWeight: '700', color: '#0B0B0B', lineHeight: 1 }}>{eligible.length}</div>
                 <div style={{ fontSize: '11px', color: 'rgba(0,0,0,0.65)', marginTop: '5px', textTransform: 'uppercase', letterSpacing: '0.07em', fontWeight: '600' }}>Eligible</div>
               </div>
             )}
             <div style={{ background: '#F5F5F5', borderRadius: '14px', padding: isMobile ? '1rem' : '1.25rem', textAlign: 'center', border: '1px solid #E2E8F0' }}>
               <div style={{ fontSize: isMobile ? '22px' : '26px', marginBottom: '6px' }}>🏆</div>
-              <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '28px' : '36px', fontWeight: '700', color: '#0B0B0B', lineHeight: 1 }}>{certificates.length}</div>
+              <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '28px' : '36px', fontWeight: '700', color: '#0B0B0B', lineHeight: 1 }}>{certificates.length}</div>
               <div style={{ fontSize: '11px', color: 'rgba(0,0,0,0.65)', marginTop: '5px', textTransform: 'uppercase', letterSpacing: '0.07em', fontWeight: '600' }}>
                 {isTeacher ? 'Issued' : 'Earned'}
               </div>
@@ -283,7 +283,7 @@ export default function Certificates() {
                   >
                     <div style={{ background: '#F5F5F5', padding: '1.25rem 1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                       <div>
-                        <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '17px', fontWeight: '700', color: '#0B0B0B', marginBottom: '4px', letterSpacing: '-0.01em' }}>
+                        <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '17px', fontWeight: '700', color: '#0B0B0B', marginBottom: '4px', letterSpacing: '-0.01em' }}>
                           Certificate of Completion
                         </div>
                         <div style={{ fontSize: '11px', color: 'rgba(0,0,0,0.6)', fontWeight: '500', letterSpacing: '0.04em' }}>

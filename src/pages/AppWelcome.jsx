@@ -6,7 +6,7 @@ import { GRADIENT_HERO } from '../styles/colors'
 export default function AppWelcome() {
   const navigate = useNavigate()
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: GRADIENT_HERO, fontFamily: 'Tahoma, Geneva, sans-serif', paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: GRADIENT_HERO, fontFamily: 'Inter, system-ui, sans-serif', paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '2rem', textAlign: 'center' }}>
         <Logo variant="yellow" height={46} />
         <h1 style={{ fontSize: '26px', fontWeight: '700', color: '#0B0B0B', margin: '1.6rem 0 0.6rem', letterSpacing: '-0.02em', lineHeight: 1.2 }}>Learn with verified teachers</h1>

@@ -740,7 +740,7 @@ export default function TeacherApplication() {
       <Wrapper>
         <div style={{ textAlign: 'center', maxWidth: '480px', margin: '0 auto', padding: '3rem 1rem' }}>
           <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: '#F5F5F5', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '40px', margin: '0 auto 1.5rem' }}>🎉</div>
-          <h1 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '26px', fontWeight: '700', color: '#0B0B0B', marginBottom: '1rem' }}>Application submitted!</h1>
+          <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '26px', fontWeight: '700', color: '#0B0B0B', marginBottom: '1rem' }}>Application submitted!</h1>
           <p style={{ color: '#6B7280', fontSize: '16px', lineHeight: '1.7', marginBottom: '2rem' }}>
             Our team will review your profile and documents within <strong style={{ color: '#0B0B0B' }}>48 hours</strong>. You'll receive an email notification.
           </p>
@@ -1228,7 +1228,7 @@ export default function TeacherApplication() {
 
 function Wrapper({ children }) {
   return (
-    <div style={{ minHeight: '100vh', background: '#F5F5F5', fontFamily: 'Tahoma, Geneva, sans-serif', padding: '2rem 1rem' }}>
+    <div style={{ minHeight: '100vh', background: '#F5F5F5', fontFamily: 'Inter, system-ui, sans-serif', padding: '2rem 1rem' }}>
       {children}
     </div>
   )
@@ -1286,7 +1286,7 @@ function ReviewRow({ label, value, alert }) {
 
 function StatusScreen({ icon, title, color, bg, message, actions }) {
   return (
-    <div style={{ minHeight: '100vh', background: '#F5F5F5', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem 1rem', fontFamily: 'Tahoma, Geneva, sans-serif' }}>
+    <div style={{ minHeight: '100vh', background: '#F5F5F5', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem 1rem', fontFamily: 'Inter, system-ui, sans-serif' }}>
       <div style={{ background: '#fff', borderRadius: '20px', padding: '2.5rem', maxWidth: '480px', width: '100%', textAlign: 'center', boxShadow: '0 4px 24px rgba(0,0,0,0.08)', border: '1px solid #E2E8F0' }}>
         <div style={{ width: '72px', height: '72px', borderRadius: '50%', background: bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '36px', margin: '0 auto 1.25rem' }}>{icon}</div>
         <h2 style={{ fontSize: '22px', fontWeight: '700', color: '#0B0B0B', marginBottom: '1rem' }}>{title}</h2>

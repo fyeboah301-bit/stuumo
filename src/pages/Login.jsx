@@ -58,7 +58,7 @@ export default function Login() {
   const selectedRole = ROLES.find(r => r.id === role)
 
   return (
-    <div style={{ minHeight: '100vh', position: 'relative', overflow: 'hidden', display: 'flex', flexDirection: 'column', fontFamily: 'Tahoma, Geneva, sans-serif', background: GRADIENT_HERO }}>
+    <div style={{ minHeight: '100vh', position: 'relative', overflow: 'hidden', display: 'flex', flexDirection: 'column', fontFamily: 'Inter, system-ui, sans-serif', background: GRADIENT_HERO }}>
 
 
       <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1.5rem', position: 'relative', zIndex: 2 }}>

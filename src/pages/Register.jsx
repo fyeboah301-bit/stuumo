@@ -286,7 +286,7 @@ export default function Register() {
 
   if (step === 'role') {
     return (
-      <div style={{ minHeight: '100vh', background: '#F5F5F5', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '2rem 1rem', fontFamily: 'Tahoma, Geneva, sans-serif' }}>
+      <div style={{ minHeight: '100vh', background: '#F5F5F5', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '2rem 1rem', fontFamily: 'Inter, system-ui, sans-serif' }}>
         <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
           <Logo variant="yellow" height={32} />
           <div style={{ fontSize: '16px', color: '#6B7280' }}>How will you use Stuumo?</div>
@@ -320,7 +320,7 @@ export default function Register() {
   // ── Account form ────────────────────────────────────────────────────────────
 
   return (
-    <div style={{ position: 'relative', overflow: 'hidden', minHeight: '100vh', background: '#F5F5F5', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '2rem 1rem', fontFamily: 'Tahoma, Geneva, sans-serif' }}>
+    <div style={{ position: 'relative', overflow: 'hidden', minHeight: '100vh', background: '#F5F5F5', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '2rem 1rem', fontFamily: 'Inter, system-ui, sans-serif' }}>
       {roleInfo?.img && <div aria-hidden="true" style={{ position: 'absolute', inset: 0, backgroundImage: `url(${roleInfo.img})`, backgroundSize: 'cover', backgroundPosition: 'center', opacity: 0.07, pointerEvents: 'none' }} />}
       <div style={{ position: 'relative', width: '100%', maxWidth: '480px' }}>
 

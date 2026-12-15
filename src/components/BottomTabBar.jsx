@@ -2,32 +2,34 @@ import { useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { isNativeApp } from '../lib/platform'
-import { BLUE, TEXT_MUTED } from '../styles/colors'
+import Icon from './Icon'
 
 const TABS = {
   teacher: [
-    { to: '/dashboard', label: 'Home', icon: '\uD83C\uDFE0' },
-    { to: '/booking-requests', label: 'Requests', icon: '\uD83D\uDCCB' },
-    { to: '/sessions', label: 'Sessions', icon: '\uD83C\uDFA5' },
-    { to: '/messages', label: 'Messages', icon: '\uD83D\uDCAC' },
-    { to: '/referrals', label: 'Earn', icon: '\uD83C\uDF81' },
+    { to: '/dashboard', label: 'Home', icon: 'home' },
+    { to: '/booking-requests', label: 'Requests', icon: 'clipboard' },
+    { to: '/sessions', label: 'Sessions', icon: 'video' },
+    { to: '/messages', label: 'Messages', icon: 'chat' },
+    { to: '/referrals', label: 'Earn', icon: 'gift' },
   ],
   parent: [
-    { to: '/progress', label: 'Home', icon: '\uD83C\uDFE0' },
-    { to: '/teachers', label: 'Tutors', icon: '\uD83D\uDD0E' },
-    { to: '/booking', label: 'Book', icon: '\uD83D\uDCC5' },
-    { to: '/sessions', label: 'Sessions', icon: '\uD83C\uDFA5' },
-    { to: '/messages', label: 'Messages', icon: '\uD83D\uDCAC' },
+    { to: '/progress', label: 'Home', icon: 'home' },
+    { to: '/teachers', label: 'Tutors', icon: 'search' },
+    { to: '/booking', label: 'Book', icon: 'calendar' },
+    { to: '/sessions', label: 'Sessions', icon: 'video' },
+    { to: '/messages', label: 'Messages', icon: 'chat' },
   ],
   learner: [
-    { to: '/dashboard', label: 'Home', icon: '\uD83C\uDFE0' },
-    { to: '/teachers', label: 'Tutors', icon: '\uD83D\uDD0E' },
-    { to: '/booking', label: 'Book', icon: '\uD83D\uDCC5' },
-    { to: '/sessions', label: 'Sessions', icon: '\uD83C\uDFA5' },
-    { to: '/messages', label: 'Messages', icon: '\uD83D\uDCAC' },
+    { to: '/dashboard', label: 'Home', icon: 'home' },
+    { to: '/teachers', label: 'Tutors', icon: 'search' },
+    { to: '/booking', label: 'Book', icon: 'calendar' },
+    { to: '/sessions', label: 'Sessions', icon: 'video' },
+    { to: '/messages', label: 'Messages', icon: 'chat' },
   ],
 }
 const HIDDEN = ['/login', '/register', '/reset-password']
+const ACTIVE = '#6D28D9'
+const INACTIVE = '#A39DB0'
 
 export default function BottomTabBar() {
   const { user, profile } = useAuth()
@@ -37,8 +39,6 @@ export default function BottomTabBar() {
   const hidden = !isNativeApp() || !user || path === '/' || HIDDEN.includes(path) || path.startsWith('/call/')
 
   useEffect(() => {
-    // #root is the scroll container in the native shell, so reserve the tab-bar
-    // space there (padding on the fixed body would not push scroll content up).
     const scroller = document.getElementById('root') || document.body
     if (hidden) { scroller.style.paddingBottom = ''; return }
     scroller.style.paddingBottom = 'calc(64px + env(safe-area-inset-bottom))'
@@ -50,13 +50,13 @@ export default function BottomTabBar() {
   const active = (to) => path === to || path.startsWith(to + '/')
 
   return (
-    <nav style={{ position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 300, background: '#FFFFFF', borderTop: '1px solid #E2E8F0', display: 'flex', boxShadow: '0 -2px 16px rgba(0,0,0,0.06)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
+    <nav style={{ position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 300, background: 'rgba(255,255,255,0.94)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', borderTop: '1px solid #ECEAF1', display: 'flex', boxShadow: '0 -1px 12px rgba(23,16,40,0.04)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
       {tabs.map(t => {
         const on = active(t.to)
         return (
-          <button key={t.to} onClick={() => navigate(t.to)} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '3px', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', padding: '8px 2px 7px' }}>
-            <span style={{ fontSize: '20px', opacity: on ? 1 : 0.55, transform: on ? 'translateY(-1px)' : 'none', transition: 'all 0.15s' }}>{t.icon}</span>
-            <span style={{ fontSize: '10.5px', fontWeight: on ? '800' : '600', color: on ? BLUE : TEXT_MUTED }}>{t.label}</span>
+          <button key={t.to} onClick={() => navigate(t.to)} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '4px', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', padding: '9px 2px 8px' }}>
+            <Icon name={t.icon} size={22} color={on ? ACTIVE : INACTIVE} strokeWidth={on ? 2 : 1.7} style={{ transform: on ? 'translateY(-1px)' : 'none', transition: 'all 0.15s' }} />
+            <span style={{ fontSize: '10.5px', fontWeight: on ? '700' : '500', color: on ? ACTIVE : INACTIVE }}>{t.label}</span>
           </button>
         )
       })}

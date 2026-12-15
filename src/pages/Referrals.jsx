@@ -101,7 +101,7 @@ export default function Referrals() {
   const pendingCount = rewards.filter(r => r.reward_status === 'pending').length
 
   return (
-    <div style={{ minHeight: '100vh', background: '#F5F5F5', fontFamily: 'Tahoma, Geneva, sans-serif', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ minHeight: '100vh', background: '#F5F5F5', fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
       <NavBar />
 
       <div style={{ background: '#FFFFFF', borderBottom: '1px solid #E2E8F0', padding: isMobile ? '1.5rem 1rem' : '2rem 2rem' }}>
@@ -111,7 +111,7 @@ export default function Referrals() {
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#F5F5F5', color: YELLOW, fontSize: '11px', fontWeight: '700', letterSpacing: '1px', textTransform: 'uppercase', padding: '4px 12px', borderRadius: '20px', marginBottom: '10px' }}>
                 🎁 Refer & Earn
               </div>
-              <h1 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '26px' : '34px', color: '#0B0B0B', marginBottom: '8px', fontWeight: '700', lineHeight: '1.2' }}>
+              <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '26px' : '34px', color: '#0B0B0B', marginBottom: '8px', fontWeight: '700', lineHeight: '1.2' }}>
                 Invite friends,<br />earn rewards together
               </h1>
               <p style={{ fontSize: '14px', color: 'rgba(0,0,0,0.8)', margin: 0, maxWidth: '480px', lineHeight: '1.6' }}>
@@ -130,7 +130,7 @@ export default function Referrals() {
             ].map(([icon, value, label]) => (
               <div key={label} style={{ background: '#F5F5F5', border: '1px solid #E2E8F0', borderRadius: '12px', padding: isMobile ? '1rem' : '1.25rem', textAlign: 'center' }}>
                 <div style={{ fontSize: isMobile ? '20px' : '24px', marginBottom: '6px' }}>{icon}</div>
-                <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '24px' : '32px', fontWeight: '700', color: '#0B0B0B', lineHeight: 1 }}>{value}</div>
+                <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '24px' : '32px', fontWeight: '700', color: '#0B0B0B', lineHeight: 1 }}>{value}</div>
                 <div style={{ fontSize: '11px', color: 'rgba(0,0,0,0.7)', marginTop: '5px', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: '600' }}>{label}</div>
               </div>
             ))}

@@ -249,7 +249,7 @@ export default function VideoCall() {
   const cols = tiles.length <= 1 ? 1 : tiles.length <= 4 ? 2 : 3
 
   return (
-    <div style={{ height: '100vh', background: '#0B0B0B', fontFamily: 'Tahoma, Geneva, sans-serif', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+    <div style={{ height: '100vh', background: '#0B0B0B', fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
 
       {/* HEADER */}
       <div style={{ background: '#0B0B0B', padding: '0 1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '56px', flexShrink: 0, zIndex: 10 }}>

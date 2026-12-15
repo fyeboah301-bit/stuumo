@@ -185,7 +185,7 @@ function FeaturedSession({ session, isMobile }) {
             <span style={{ fontSize: '20px' }}>⏱</span>
             <div>
               <div style={{ fontSize: '11px', fontWeight: '700', color: '#0B0B0B', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Starting in</div>
-              <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '20px', fontWeight: '700', color: '#0B0B0B' }}>
+              <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '20px', fontWeight: '700', color: '#0B0B0B' }}>
                 {timeLeft.days > 0 && `${timeLeft.days}d `}{String(timeLeft.hours).padStart(2, '0')}:{String(timeLeft.minutes).padStart(2, '0')}:{String(timeLeft.seconds).padStart(2, '0')}
               </div>
             </div>
@@ -206,7 +206,7 @@ function FeaturedSession({ session, isMobile }) {
         {/* Price + CTA */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginTop: 'auto', paddingTop: '4px' }}>
           <div>
-            <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '26px', fontWeight: '700', color: isFree ? '#0B0B0B' : '#6D28D9' }}>
+            <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '26px', fontWeight: '700', color: isFree ? '#0B0B0B' : '#6D28D9' }}>
               {isFree ? 'Free' : `GH₵ ${session.price}`}
             </div>
             <div style={{ fontSize: '11px', color: TEXT_MUTED }}>per person</div>
@@ -243,7 +243,7 @@ function SessionCard({ session, isMobile }) {
       {/* Header */}
       <div style={{ background: '#F5F5F5', padding: '1rem 1.25rem', display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
         <div style={{ background: 'rgba(0,0,0,0.15)', borderRadius: '10px', padding: '8px 10px', textAlign: 'center', minWidth: '48px', flexShrink: 0 }}>
-          <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '22px', fontWeight: '700', color: '#0B0B0B', lineHeight: 1 }}>{date.getDate()}</div>
+          <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '22px', fontWeight: '700', color: '#0B0B0B', lineHeight: 1 }}>{date.getDate()}</div>
           <div style={{ fontSize: '10px', color: 'rgba(0,0,0,0.75)', textTransform: 'uppercase', marginTop: '2px', fontWeight: '600' }}>{date.toLocaleString('default', { month: 'short' })}</div>
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
@@ -286,7 +286,7 @@ function SessionCard({ session, isMobile }) {
           </div>
         </div>
 
-        <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '18px', fontWeight: '700', color: isFree ? '#0B0B0B' : BLUE }}>
+        <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '18px', fontWeight: '700', color: isFree ? '#0B0B0B' : BLUE }}>
           {isFree ? 'Free' : `GH₵ ${session.price}`}
         </div>
       </div>
@@ -362,7 +362,7 @@ export default function Home() {
   }, [])
 
   return (
-    <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', background: '#fff', minHeight: '100vh', overflowX: 'clip' }}>
+    <div style={{ fontFamily: 'Inter, system-ui, sans-serif', background: '#fff', minHeight: '100vh', overflowX: 'clip' }}>
 
       <PublicNav />
 
@@ -375,7 +375,7 @@ export default function Home() {
             <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: YELLOW, flexShrink: 0, animation: 'pulse 2s infinite' }} />
             <span style={{ fontSize: '12px', fontWeight: '700', color: YELLOW, letterSpacing: '0.08em', textTransform: 'uppercase' }}>Verified. Trusted. Effective.</span>
           </div>
-          <h1 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '36px' : '58px', fontWeight: '700', color: '#fff', lineHeight: '1.1', marginBottom: '1.25rem', letterSpacing: '-0.02em' }}>
+          <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '36px' : '58px', fontWeight: '700', color: '#fff', lineHeight: '1.1', marginBottom: '1.25rem', letterSpacing: '-0.02em' }}>
             Find the <span style={{ color: YELLOW, fontStyle: 'italic' }}>right teacher</span> for every learner
           </h1>
           <p style={{ fontSize: isMobile ? '15px' : '17px', color: 'rgba(255,255,255,0.8)', lineHeight: '1.75', marginBottom: '2rem', maxWidth: '520px' }}>
@@ -400,7 +400,7 @@ export default function Home() {
             ].map(([val, label, link]) => {
               const content = (
                 <div>
-                  <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '24px' : '32px', fontWeight: '700', color: '#fff', lineHeight: 1, letterSpacing: '-0.02em' }}>{val}</div>
+                  <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '24px' : '32px', fontWeight: '700', color: '#fff', lineHeight: 1, letterSpacing: '-0.02em' }}>{val}</div>
                   <div style={{ fontSize: isMobile ? '11px' : '12px', color: 'rgba(255,255,255,0.6)', marginTop: '4px', fontWeight: '500', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{label}</div>
                 </div>
               )
@@ -419,7 +419,7 @@ export default function Home() {
             <div style={{ display: 'flex', alignItems: isMobile ? 'flex-start' : 'center', justifyContent: 'space-between', marginBottom: isMobile ? '1.75rem' : '2rem', flexDirection: isMobile ? 'column' : 'row', gap: '12px', paddingLeft: isMobile ? '1.25rem' : '2.5rem', paddingRight: isMobile ? '1.25rem' : '2.5rem' }}>
               <div>
                 <p style={{ fontSize: '12px', fontWeight: '700', color: BLUE, textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '8px' }}>Live & upcoming</p>
-                <h2 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '28px' : '40px', fontWeight: '700', color: TEXT, margin: 0, letterSpacing: '-0.02em' }}>Upcoming live sessions</h2>
+                <h2 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '28px' : '40px', fontWeight: '700', color: TEXT, margin: 0, letterSpacing: '-0.02em' }}>Upcoming live sessions</h2>
               </div>
               <Link to="/sessions"
                 style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '10px 22px', background: LIGHT_BLUE, color: BLUE, borderRadius: '50px', fontSize: '13px', textDecoration: 'none', fontWeight: '700', border: '1px solid rgba(0,0,0,0.2)', transition: TRANSITION, flexShrink: 0 }}
@@ -442,7 +442,7 @@ export default function Home() {
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: isMobile ? '2.5rem' : '3.5rem' }}>
             <p style={{ fontSize: '12px', fontWeight: '700', color: '#6D28D9', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '12px' }}>Why Stuumo</p>
-            <h2 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '28px' : '40px', fontWeight: '700', color: TEXT, marginBottom: '12px', letterSpacing: '-0.02em' }}>Safe, verified, and on your terms</h2>
+            <h2 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '28px' : '40px', fontWeight: '700', color: TEXT, marginBottom: '12px', letterSpacing: '-0.02em' }}>Safe, verified, and on your terms</h2>
             <p style={{ fontSize: isMobile ? '14px' : '16px', color: TEXT_MUTED, maxWidth: '540px', margin: '0 auto', lineHeight: '1.7' }}>Every tutor is checked before they reach your child — and you only pay once you're matched.</p>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(4, 1fr)', gap: isMobile ? '0.875rem' : '1.25rem' }}>
@@ -476,7 +476,7 @@ export default function Home() {
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: isMobile ? '2.5rem' : '4rem' }}>
             <p style={{ fontSize: '12px', fontWeight: '700', color: BLUE, textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '12px' }}>Simple process</p>
-            <h2 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '28px' : '40px', fontWeight: '700', color: TEXT, marginBottom: '12px', letterSpacing: '-0.02em' }}>How Stuumo works</h2>
+            <h2 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '28px' : '40px', fontWeight: '700', color: TEXT, marginBottom: '12px', letterSpacing: '-0.02em' }}>How Stuumo works</h2>
             <p style={{ fontSize: isMobile ? '14px' : '16px', color: TEXT_MUTED, maxWidth: '480px', margin: '0 auto', lineHeight: '1.7' }}>From sign-up to first lesson in three simple steps</p>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, minmax(0, 1fr))', gap: isMobile ? '1rem' : '1.5rem' }}>
@@ -493,7 +493,7 @@ export default function Home() {
                 <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3px', background: GRADIENT_YELLOW, borderRadius: '20px 20px 0 0' }} />
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: isMobile ? 0 : '1.25rem', flexShrink: 0 }}>
                   <div style={{ width: isMobile ? '44px' : '52px', height: isMobile ? '44px' : '52px', borderRadius: '14px', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: isMobile ? '20px' : '24px', flexShrink: 0 }}>{icon}</div>
-                  <span style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '13px', fontWeight: '700', color: '#fff', background: GRADIENT_YELLOW, padding: '3px 10px', borderRadius: '20px' }}>Step {num}</span>
+                  <span style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '13px', fontWeight: '700', color: '#fff', background: GRADIENT_YELLOW, padding: '3px 10px', borderRadius: '20px' }}>Step {num}</span>
                 </div>
                 <div>
                   <h3 style={{ fontSize: isMobile ? '16px' : '20px', fontWeight: '700', color: TEXT, marginBottom: '8px', letterSpacing: '-0.01em' }}>{title}</h3>
@@ -519,7 +519,7 @@ export default function Home() {
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: isMobile ? '2.5rem' : '4rem' }}>
             <p style={{ fontSize: '12px', fontWeight: '700', color: BLUE, textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '12px' }}>Who it's for</p>
-            <h2 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '28px' : '40px', fontWeight: '700', color: TEXT, marginBottom: '12px', letterSpacing: '-0.02em' }}>Built for everyone</h2>
+            <h2 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '28px' : '40px', fontWeight: '700', color: TEXT, marginBottom: '12px', letterSpacing: '-0.02em' }}>Built for everyone</h2>
             <p style={{ fontSize: isMobile ? '14px' : '16px', color: TEXT_MUTED, maxWidth: '400px', margin: '0 auto', lineHeight: '1.7' }}>Three distinct experiences, one trusted platform</p>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, minmax(0, 1fr))', gap: isMobile ? '1.25rem' : '1.5rem' }}>
@@ -569,7 +569,7 @@ export default function Home() {
           <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: isMobile ? '2.5rem' : '3.5rem' }}>
               <p style={{ fontSize: '12px', fontWeight: '700', color: '#6D28D9', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '12px' }}>Loved by families</p>
-              <h2 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '28px' : '40px', fontWeight: '700', color: TEXT, marginBottom: '12px', letterSpacing: '-0.02em' }}>What parents and learners say</h2>
+              <h2 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '28px' : '40px', fontWeight: '700', color: TEXT, marginBottom: '12px', letterSpacing: '-0.02em' }}>What parents and learners say</h2>
               <p style={{ fontSize: isMobile ? '14px' : '16px', color: TEXT_MUTED, maxWidth: '540px', margin: '0 auto', lineHeight: '1.7' }}>Real reviews from people who found their teacher on Stuumo.</p>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, minmax(0, 1fr))', gap: isMobile ? '1rem' : '1.5rem' }}>
@@ -599,7 +599,7 @@ export default function Home() {
       <section style={{ background: GRADIENT_HERO, padding: isMobile ? '4rem 1.25rem' : '6rem 2.5rem', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
         <div style={{ position: 'relative', zIndex: 1, maxWidth: '600px', margin: '0 auto' }}>
           <p style={{ fontSize: '12px', fontWeight: '700', color: YELLOW, textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '16px' }}>Get started today</p>
-          <h2 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '28px' : '44px', fontWeight: '700', color: '#0B0B0B', marginBottom: '16px', lineHeight: '1.2', letterSpacing: '-0.02em' }}>
+          <h2 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '28px' : '44px', fontWeight: '700', color: '#0B0B0B', marginBottom: '16px', lineHeight: '1.2', letterSpacing: '-0.02em' }}>
             The right teacher is waiting for you
           </h2>
           <p style={{ fontSize: isMobile ? '14px' : '16px', color: 'rgba(0,0,0,0.75)', marginBottom: '2.5rem', lineHeight: '1.7' }}>

@@ -142,7 +142,7 @@ export default function Progress() {
   )
 
   return (
-    <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Tahoma, Geneva, sans-serif', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
       <NavBar />
 
       <div style={{ background: GRADIENT_HERO, padding: isMobile ? '1.75rem 1.25rem' : '2.25rem 2rem', position: 'relative', overflow: 'hidden' }}>
@@ -153,7 +153,7 @@ export default function Progress() {
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#EDE9FE', border: '1px solid #DDD6FE', color: '#5B21B6', fontSize: '11px', fontWeight: '700', letterSpacing: '0.08em', textTransform: 'uppercase', padding: '4px 14px', borderRadius: '50px', marginBottom: '10px' }}>
             👨‍👩‍👧 My Children
           </div>
-          <h1 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '26px' : '34px', color: '#0B0B0B', margin: 0, fontWeight: '700', letterSpacing: '-0.02em', lineHeight: '1.15' }}>
+          <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '26px' : '34px', color: '#0B0B0B', margin: 0, fontWeight: '700', letterSpacing: '-0.02em', lineHeight: '1.15' }}>
             {selectedChild ? selectedChild.full_name : 'My Children'}
           </h1>
           <p style={{ fontSize: '14px', color: 'rgba(0,0,0,0.7)', margin: '6px 0 0', lineHeight: '1.6' }}>
@@ -269,7 +269,7 @@ export default function Progress() {
                             </div>
                             {b.amount > 0 && (
                               <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                                <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '16px', fontWeight: '700', color: BLUE }}>GH₵ {b.amount}</div>
+                                <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '16px', fontWeight: '700', color: BLUE }}>GH₵ {b.amount}</div>
                                 {b.payment_status === 'paid' && <div style={{ fontSize: '11px', color: '#0B0B0B', fontWeight: '700' }}>✅ Paid</div>}
                               </div>
                             )}
@@ -312,7 +312,7 @@ export default function Progress() {
                               </div>
                               {isGraded ? (
                                 <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                                  <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '22px', fontWeight: '700', color: gc.color, lineHeight: 1 }}>{sub.score}<span style={{ fontSize: '13px', fontWeight: '400', color: TEXT_MUTED }}>/{a.max_score}</span></div>
+                                  <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '22px', fontWeight: '700', color: gc.color, lineHeight: 1 }}>{sub.score}<span style={{ fontSize: '13px', fontWeight: '400', color: TEXT_MUTED }}>/{a.max_score}</span></div>
                                   <span style={{ fontSize: '11px', fontWeight: '700', color: gc.color, background: gc.bg, padding: '2px 8px', borderRadius: '50px', display: 'inline-block', marginTop: '4px' }}>{gc.label}</span>
                                 </div>
                               ) : sub ? (
@@ -352,7 +352,7 @@ export default function Progress() {
                           <div key={c.id} style={{ background: '#fff', borderRadius: '18px', border: `2px solid ${YELLOW}`, overflow: 'hidden', boxShadow: '0 4px 20px rgba(0,0,0,0.06)' }}>
                             <div style={{ background: '#F5F5F5', padding: '0.9rem 1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                               <div>
-                                <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '16px', fontWeight: '700', color: '#0B0B0B' }}>Certificate of Completion</div>
+                                <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '16px', fontWeight: '700', color: '#0B0B0B' }}>Certificate of Completion</div>
                                 <div style={{ fontSize: '11px', color: 'rgba(0,0,0,0.6)', marginTop: '2px', fontWeight: '500' }}>Stuumo · Verified. Trusted.</div>
                               </div>
                               <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: 'rgba(109,40,217,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', border: '1px solid rgba(109,40,217,0.3)' }}>🏆</div>

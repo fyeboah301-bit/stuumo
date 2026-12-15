@@ -54,7 +54,7 @@ export default function Admin() {
   const pendingBookings = bookings.filter(b => b.status === 'pending')
 
   return (
-    <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Tahoma, Geneva, sans-serif' }}>
+    <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif' }}>
 
       {/* NAV */}
       <nav style={{ background: '#FFFFFF', borderBottom: '1px solid #E2E8F0', padding: '1rem 2rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -76,7 +76,7 @@ export default function Admin() {
           ].map(([label, value, icon]) => (
             <div key={label} style={{ background: '#F5F5F5', border: '1px solid #E2E8F0', borderRadius: '8px', padding: '1rem', textAlign: 'center' }}>
               <div style={{ fontSize: '24px', marginBottom: '4px' }}>{icon}</div>
-              <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '28px', fontWeight: '700', color: '#0B0B0B' }}>{value}</div>
+              <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '28px', fontWeight: '700', color: '#0B0B0B' }}>{value}</div>
               <div style={{ fontSize: '12px', color: 'rgba(0,0,0,0.6)', marginTop: '2px' }}>{label}</div>
             </div>
           ))}

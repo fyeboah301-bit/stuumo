@@ -53,7 +53,7 @@ export default function HowItWorks() {
   ]
 
   return (
-    <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', background: '#fff', minHeight: '100vh', overflowX: 'clip' }}>
+    <div style={{ fontFamily: 'Inter, system-ui, sans-serif', background: '#fff', minHeight: '100vh', overflowX: 'clip' }}>
       <PublicNav />
 
       <section style={{ background: '#6D28D9', padding: isMobile ? '3.25rem 1.25rem 3.75rem' : '5rem 2.5rem 5.5rem' }}>

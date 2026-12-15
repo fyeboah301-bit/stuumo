@@ -65,7 +65,7 @@ function Countdown({ targetDate }) {
       <div style={{ display: 'flex', gap: '4px' }}>
         {units.map(([label, val]) => (
           <div key={label} style={{ background: '#F5F5F5', borderRadius: '8px', padding: '5px 8px', textAlign: 'center', minWidth: '38px', boxShadow: SHADOW_BLUE }}>
-            <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '15px', fontWeight: '700', color: '#0B0B0B', lineHeight: 1 }}>{pad(val)}</div>
+            <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '15px', fontWeight: '700', color: '#0B0B0B', lineHeight: 1 }}>{pad(val)}</div>
             <div style={{ fontSize: '8px', color: 'rgba(0,0,0,0.7)', textTransform: 'uppercase', fontWeight: '700', letterSpacing: '0.5px', marginTop: '2px' }}>{label}</div>
           </div>
         ))}
@@ -278,7 +278,7 @@ export default function LiveSessions() {
   const myEnrolledSessions = !isTeacher ? sessions.filter(s => myEnrollments[s.id] && s.session_date >= today) : []
 
   return (
-    <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Tahoma, Geneva, sans-serif', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
 
       {user ? <NavBar /> : <PublicNav />}
 
@@ -290,7 +290,7 @@ export default function LiveSessions() {
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#F5F5F5', border: '1px solid #E2E8F0', color: YELLOW, fontSize: '11px', fontWeight: '700', letterSpacing: '0.08em', textTransform: 'uppercase', padding: '4px 14px', borderRadius: '50px', marginBottom: '12px' }}>
                 🎥 {isTeacher ? 'Teacher dashboard' : `${upcomingSessions.length} upcoming session${upcomingSessions.length !== 1 ? 's' : ''}`}
               </div>
-              <h1 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: isMobile ? '28px' : '42px', color: '#0B0B0B', marginBottom: '8px', fontWeight: '700', letterSpacing: '-0.02em', lineHeight: '1.15' }}>
+              <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '28px' : '42px', color: '#0B0B0B', marginBottom: '8px', fontWeight: '700', letterSpacing: '-0.02em', lineHeight: '1.15' }}>
                 {isTeacher ? 'My Live Sessions' : 'Live Online Sessions'}
               </h1>
               <p style={{ fontSize: isMobile ? '14px' : '16px', color: 'rgba(0,0,0,0.75)', margin: 0, lineHeight: '1.6', maxWidth: '480px' }}>
@@ -406,7 +406,7 @@ export default function LiveSessions() {
               {myEnrolledSessions.map(session => (
                 <div key={session.id} style={{ background: '#fff', borderRadius: '16px', border: '2px solid #6D28D9', padding: '1rem 1.25rem', display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap', boxShadow: '0 4px 16px rgba(0,0,0,0.06)' }}>
                   <div style={{ background: 'linear-gradient(135deg, #6D28D9 0%, #6D28D9 100%)', borderRadius: '12px', padding: '10px 8px', textAlign: 'center', color: '#fff', minWidth: '50px', flexShrink: 0, boxShadow: '0 4px 12px rgba(0,0,0,0.15)' }}>
-                    <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '20px', fontWeight: '700', lineHeight: 1 }}>{new Date(session.session_date).getDate()}</div>
+                    <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '20px', fontWeight: '700', lineHeight: 1 }}>{new Date(session.session_date).getDate()}</div>
                     <div style={{ fontSize: '9px', textTransform: 'uppercase', opacity: 0.85, marginTop: '3px' }}>{new Date(session.session_date).toLocaleString('default', { month: 'short' })}</div>
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
@@ -527,7 +527,7 @@ export default function LiveSessions() {
 
                   <div style={{ padding: '1.5rem', display: 'flex', gap: '1.25rem', alignItems: 'flex-start' }}>
                     <div style={{ background: isUpcoming ? 'linear-gradient(135deg, #6D28D9 0%, #6D28D9 100%)' : 'linear-gradient(135deg, #9CA3AF, #6B7280)', borderRadius: '14px', padding: '12px 8px', textAlign: 'center', color: '#fff', minWidth: '58px', flexShrink: 0, boxShadow: isUpcoming ? SHADOW_BLUE : 'none' }}>
-                      <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '24px', fontWeight: '700', lineHeight: 1 }}>{new Date(session.session_date).getDate()}</div>
+                      <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '24px', fontWeight: '700', lineHeight: 1 }}>{new Date(session.session_date).getDate()}</div>
                       <div style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.07em', opacity: 0.85, marginTop: '3px' }}>{new Date(session.session_date).toLocaleString('default', { month: 'short' })}</div>
                       <div style={{ fontSize: '9px', opacity: 0.65, marginTop: '2px' }}>{new Date(session.session_date).getFullYear()}</div>
                     </div>
@@ -541,7 +541,7 @@ export default function LiveSessions() {
                           <span style={{ fontSize: '13px', fontWeight: '800', color: '#0B0B0B', background: '#F5F5F5', padding: '4px 12px', borderRadius: '50px', flexShrink: 0 }}>Free</span>
                         ) : (
                           <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                            <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '20px', fontWeight: '700', color: BLUE, letterSpacing: '-0.01em', lineHeight: 1 }}>GH₵ {session.price}</div>
+                            <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '20px', fontWeight: '700', color: BLUE, letterSpacing: '-0.01em', lineHeight: 1 }}>GH₵ {session.price}</div>
                             <div style={{ fontSize: '10px', color: TEXT_MUTED, marginTop: '2px' }}>per seat</div>
                           </div>
                         )}

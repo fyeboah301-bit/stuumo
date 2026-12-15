@@ -12,7 +12,7 @@ export default function NotFound() {
   const navigate = useNavigate()
 
   return (
-    <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Tahoma, Geneva, sans-serif', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
 
       {/* NAV */}
       <nav style={{ background: GRADIENT_HERO, padding: '0.875rem 1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'sticky', top: 0, zIndex: 100 }}>
@@ -37,7 +37,7 @@ export default function NotFound() {
 
           {/* 404 DISPLAY */}
           <div style={{ position: 'relative', marginBottom: '2rem' }}>
-            <div style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '120px', fontWeight: '700', color: LIGHT_BLUE, lineHeight: 1, letterSpacing: '-0.04em', userSelect: 'none' }}>
+            <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '120px', fontWeight: '700', color: LIGHT_BLUE, lineHeight: 1, letterSpacing: '-0.04em', userSelect: 'none' }}>
               404
             </div>
             <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '80px', height: '80px', borderRadius: '50%', background: GRADIENT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '36px', boxShadow: SHADOW_BLUE }}>
@@ -46,7 +46,7 @@ export default function NotFound() {
           </div>
 
           {/* MESSAGE */}
-          <h1 style={{ fontFamily: 'Tahoma, Geneva, sans-serif', fontSize: '28px', fontWeight: '700', color: TEXT, marginBottom: '12px', letterSpacing: '-0.02em' }}>
+          <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '28px', fontWeight: '700', color: TEXT, marginBottom: '12px', letterSpacing: '-0.02em' }}>
             Page not found
           </h1>
           <p style={{ fontSize: '15px', color: TEXT_MUTED, lineHeight: '1.7', marginBottom: '2rem', maxWidth: '360px', margin: '0 auto 2rem' }}>
