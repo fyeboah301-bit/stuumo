@@ -148,7 +148,7 @@ export default function Dashboard() {
 
         {isTeacher && appStatus?.application_status === 'rejected' && (
           <div style={{ background: '#F5F5F5', borderRadius: '14px', border: '2px solid #E2E8F0', padding: '1.25rem 1.5rem', marginBottom: '1.25rem', display: 'flex', alignItems: 'flex-start', gap: '14px' }}>
-            <span style={{ fontSize: '32px', flexShrink: 0 }}>❌</span>
+            <Icon name="x" size={30} color="#6D28D9" style={{ flexShrink: 0 }} strokeWidth={2.5} />
             <div style={{ flex: 1 }}>
               <h3 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '16px', color: '#6D28D9', margin: '0 0 6px' }}>Application not approved</h3>
               {appStatus.application_notes && (
@@ -546,22 +546,22 @@ function LearnerOverview({ userId, profile }) {
   // Action feed — only things that actually need the learner to do something.
   const actions = []
   pendingPayment.forEach(b => actions.push({
-    key: 'pay-' + b.id, icon: '💳', title: 'Payment due',
+    key: 'pay-' + b.id, icon: 'wallet', title: 'Payment due',
     desc: `${b.subject || 'Private session'} with ${b.teachers?.profiles?.full_name || 'your teacher'}${b.amount ? ` · GH₵ ${Number(b.amount).toFixed(2)}` : ''}`,
     cta: 'Pay now', link: '/booking?tab=bookings', tone: 'pay',
   }))
   if (nextSession) actions.push({
-    key: 'live', icon: '🎥', title: 'Upcoming live session',
+    key: 'live', icon: 'video', title: 'Upcoming live session',
     desc: `${nextSession.title} · ${fmtWhen(nextSession.session_date, nextSession.start_time)}${nextSession.teachers?.profiles?.full_name ? ` · ${nextSession.teachers.profiles.full_name}` : ''}`,
     cta: nextSession.room_id ? 'Join' : 'View', link: nextSession.room_id ? `/call/${nextSession.room_id}` : '/sessions', tone: 'blue',
   })
   if (next1on1) actions.push({
-    key: '1on1', icon: '📅', title: 'Upcoming private session',
+    key: '1on1', icon: 'calendar', title: 'Upcoming private session',
     desc: `${next1on1.subject || 'Session'} with ${next1on1.teachers?.profiles?.full_name || 'your teacher'} · ${fmtWhen(next1on1.session_date, next1on1.start_time)}`,
     cta: next1on1.room_id ? 'Join' : 'View', link: next1on1.room_id ? `/call/${next1on1.room_id}` : '/booking?tab=bookings', tone: 'blue',
   })
   pendingAssignments.forEach(a => actions.push({
-    key: 'assign-' + a.id, icon: '📝', title: 'Assignment to submit',
+    key: 'assign-' + a.id, icon: 'doc', title: 'Assignment to submit',
     desc: `${a.title} · ${a.subject}${a.due_date ? ` · Due ${new Date(a.due_date).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}` : ''}`,
     cta: 'Submit', link: '/assignments', tone: 'amber',
   }))
@@ -584,7 +584,7 @@ function LearnerOverview({ userId, profile }) {
 
         {actions.length === 0 ? (
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '18px 20px', background: `linear-gradient(135deg, ${LIGHT_BLUE} 0%, #F5F5F5 100%)`, borderRadius: '15px', border: '1px solid #F5F5F5' }}>
-            <span style={{ fontSize: '26px' }}>✨</span>
+            <span style={{ color: '#6D28D9', display: 'flex' }}><Icon name="checkCircle" size={26} /></span>
             <div style={{ flex: 1, fontSize: '14px', color: DARK_BLUE, fontWeight: '700' }}>Nothing needs you right now.</div>
             <Link to="/teachers" style={{ fontSize: '13px', fontWeight: '800', color: '#FFFFFF', background: '#6D28D9', padding: '9px 18px', borderRadius: '9999px', textDecoration: 'none', flexShrink: 0, boxShadow: '0 5px 14px rgba(0,0,0,0.3)' }}>Find a teacher</Link>
           </div>
@@ -599,7 +599,7 @@ function LearnerOverview({ userId, profile }) {
                   onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = '0 2px 10px rgba(0,0,0,0.04)' }}
                 >
                   <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: '6px', background: t.grad }} />
-                  <div style={{ width: '48px', height: '48px', borderRadius: '14px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '23px', background: t.grad, boxShadow: `0 7px 16px ${t.shadow}` }}>{a.icon}</div>
+                  <div style={{ width: '48px', height: '48px', borderRadius: '14px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: PURPLE_TINT, color: '#6D28D9' }}><Icon name={a.icon} size={22} /></div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: '15px', fontWeight: '800', color: '#0B0B0B', letterSpacing: '-0.01em' }}>{a.title}</div>
                     <div style={{ fontSize: '12.5px', color: TEXT_MUTED, marginTop: '3px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{a.desc}</div>
@@ -672,12 +672,12 @@ function TeacherEarnings({ userId }) {
           ))}
         </div>
         <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', background: '#EDE9FE', border: '1px solid #DDD6FE', borderRadius: '12px', padding: '12px 14px', marginBottom: '1.25rem' }}>
-          <span style={{ fontSize: '16px', flexShrink: 0 }}>🗓️</span>
+          <Icon name="calendar" size={16} color="#fff" style={{ flexShrink: 0 }} />
           <p style={{ fontSize: '12.5px', color: '#5B21B6', margin: 0, lineHeight: 1.6, fontWeight: '600' }}>Payouts are sent <strong>every two weeks</strong>, and only for sessions that have been <strong>completed</strong>. A pending amount clears once the session is done and the next payout cycle runs.</p>
         </div>
         {bookings.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '1.5rem', color: TEXT_MUTED, background: GREY_BG, borderRadius: '10px' }}>
-            <div style={{ fontSize: '36px', marginBottom: '8px' }}>💰</div>
+            <div style={{ marginBottom: '8px', color: '#6D28D9', display: 'flex', justifyContent: 'center' }}><Icon name="wallet" size={36} /></div>
             <p style={{ fontSize: '14px', margin: 0 }}>No paid bookings yet. Earnings will appear here once students pay.</p>
           </div>
         ) : (
@@ -686,7 +686,7 @@ function TeacherEarnings({ userId }) {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {bookings.slice(0, 6).map((b, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 14px', background: GREY_BG, borderRadius: '10px', border: '1px solid #E2E8F0' }}>
-                  <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: '#F5F5F5', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '16px', flexShrink: 0 }}>💳</div>
+                  <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: PURPLE_TINT, color: '#6D28D9', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Icon name="wallet" size={16} /></div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: '14px', fontWeight: '600', color: '#0B0B0B' }}>{b.subject || 'Private session'}</div>
                     <div style={{ fontSize: '12px', color: TEXT_MUTED }}>{new Date(b.created_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</div>
@@ -837,7 +837,7 @@ function TeacherDocuments({ userId }) {
                 const sc = statusStyle(doc.status)
                 return (
                   <div key={doc.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 14px', background: GREY_BG, borderRadius: '10px', border: '1px solid #E2E8F0' }}>
-                    <span style={{ fontSize: '22px' }}>🪪</span>
+                    <Icon name="id" size={22} color="#6D28D9" />
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontSize: '14px', fontWeight: '600', color: '#0B0B0B' }}>{doc.document_type}</div>
                       <div style={{ fontSize: '11px', color: TEXT_MUTED }}>{new Date(doc.uploaded_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</div>
@@ -867,8 +867,8 @@ function Qualifications({ userId }) {
   const EDU_LEVELS = ['SHS Graduate', 'Bachelors Degree', 'Masters Degree', 'PhD']
 
   const TYPE_META = {
-    academic: { icon: '🎓', label: 'Academic degree' },
-    teaching: { icon: '📄', label: 'Teaching certificate' },
+    academic: { icon: 'cap', label: 'Academic degree' },
+    teaching: { icon: 'doc', label: 'Teaching certificate' },
   }
 
   const fetchUploads = async () => {
@@ -899,7 +899,7 @@ function Qualifications({ userId }) {
   return (
     <SectionCard title="Qualifications" icon="cap" color="linear-gradient(135deg, #4B5563 0%, #6B7280 100%)">
       <p style={{ fontSize: '13px', color: TEXT_MUTED, margin: '0 0 14px', lineHeight: 1.5 }}>
-        🔒 Reviewed by Stuumo before the “Verified” badge shows on your public profile. Add your academic degrees and teaching certificates here.
+        Reviewed by Stuumo before the “Verified” badge shows on your public profile. Add your academic degrees and teaching certificates here.
       </p>
       <StatusMessage message={message} onClose={() => setMessage('')} />
       {teacherRow && (
@@ -942,7 +942,7 @@ function Qualifications({ userId }) {
           <label style={lbl}>Upload file (PDF, JPG, PNG)</label>
           <div style={{ border: '2px dashed #E2E8F0', borderRadius: '10px', padding: '1.25rem', background: GREY_BG }}>
             <input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={e => setCertFile(e.target.files[0])} style={{ fontSize: '13px', cursor: 'pointer', color: '#0B0B0B', width: '100%' }} />
-            {certFile && <p style={{ fontSize: '12px', color: '#0B0B0B', marginTop: '6px', fontWeight: '600', marginBottom: 0 }}>📎 {certFile.name}</p>}
+            {certFile && <p style={{ fontSize: '12px', color: '#0B0B0B', marginTop: '6px', fontWeight: '600', marginBottom: 0, display: 'flex', alignItems: 'center', gap: '5px' }}><Icon name="clipboard" size={12} color="#6D28D9" />{certFile.name}</p>}
           </div>
         </div>
         <button onClick={upload} disabled={uploading} style={btnPrimary}>{uploading ? 'Uploading...' : 'Upload qualification'}</button>
@@ -1012,10 +1012,10 @@ function PitchVideos({ userId, profile }) {
 
   return (
     <SectionCard title="Introductory video" icon="video">
-      <p style={{ fontSize: '13px', color: TEXT_MUTED, margin: '0 0 14px', lineHeight: 1.5 }}>✨ A quick intro so learners can get a feel for you before booking. Our team reviews each video before it goes live on your profile.</p>
+      <p style={{ fontSize: '13px', color: TEXT_MUTED, margin: '0 0 14px', lineHeight: 1.5 }}>A quick intro so learners can get a feel for you before booking. Our team reviews each video before it goes live on your profile.</p>
       <StatusMessage message={message} onClose={() => setMessage('')} />
       <div style={{ background: LIGHT_BLUE, borderRadius: '10px', padding: '10px 14px', marginBottom: '14px', fontSize: '13px', color: BLUE }}>
-        💡 Upload one short video of about 30 seconds introducing yourself and your teaching style. Teachers with an introductory video get noticeably more bookings.
+        Upload one short video of about 30 seconds introducing yourself and your teaching style. Teachers with an introductory video get noticeably more bookings.
       </div>
       {videos.length < 1 ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
@@ -1028,7 +1028,7 @@ function PitchVideos({ userId, profile }) {
             <label style={lbl}>Upload video (MP4, MOV)</label>
             <div style={{ border: '2px dashed #E2E8F0', borderRadius: '10px', padding: '1.25rem', background: GREY_BG }}>
               <input type="file" accept="video/*" onChange={e => setVideoFile(e.target.files[0])} style={{ fontSize: '13px', cursor: 'pointer', color: '#0B0B0B', width: '100%' }} />
-              {videoFile && <p style={{ fontSize: '12px', color: '#0B0B0B', marginTop: '6px', fontWeight: '600', marginBottom: 0 }}>🎬 {videoFile.name}</p>}
+              {videoFile && <p style={{ fontSize: '12px', color: '#0B0B0B', marginTop: '6px', fontWeight: '600', marginBottom: 0, display: 'flex', alignItems: 'center', gap: '5px' }}><Icon name="video" size={12} color="#6D28D9" />{videoFile.name}</p>}
             </div>
           </div>
           <button onClick={upload} disabled={uploading} style={btnPrimary}>{uploading ? '⏳ Uploading...' : 'Upload introductory video'}</button>

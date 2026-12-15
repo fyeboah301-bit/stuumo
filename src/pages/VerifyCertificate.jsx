@@ -7,6 +7,7 @@ import {
   TEXT, TEXT_MUTED, GRADIENT_BLUE, GRADIENT_HERO,
   SHADOW_LG, SHADOW_XL, SHADOW_YELLOW, TRANSITION, BORDER,
 } from '../styles/colors'
+import Icon from '../components/Icon'
 usePageMeta(cert ? `Verify Certificate — ${cert.certificate_code}` : 'Verify Certificate')
 
 const gradeColor = (label) => {
@@ -60,7 +61,7 @@ export default function VerifyCertificate() {
       <div style={{ background: GRADIENT_HERO, padding: '3rem 1.5rem', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
         <div style={{ position: 'relative', zIndex: 1 }}>
           <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'rgba(0,0,0,0.1)', border: '1px solid rgba(0,0,0,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px', margin: '0 auto 1rem' }}>
-            🔍
+            <Icon name="search" size={40} color="#6D28D9" />
           </div>
           <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '32px', fontWeight: '700', color: '#0B0B0B', marginBottom: '8px', letterSpacing: '-0.02em' }}>
             Certificate Verification
@@ -97,7 +98,7 @@ export default function VerifyCertificate() {
         {!loading && !cert && (
           <div style={{ background: '#fff', borderRadius: '20px', border: '2px solid #E2E8F0', overflow: 'hidden', boxShadow: SHADOW_LG }}>
             <div style={{ background: '#F5F5F5', padding: '1.5rem', textAlign: 'center', borderBottom: '1px solid #E2E8F0' }}>
-              <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: '#E2E8F0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '32px', margin: '0 auto 1rem' }}>❌</div>
+              <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: '#E2E8F0', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem', color: '#6D28D9' }}><Icon name="x" size={32} strokeWidth={2.5} /></div>
               <h3 style={{ fontSize: '20px', fontWeight: '800', color: '#6D28D9', marginBottom: '6px', letterSpacing: '-0.01em' }}>Certificate Not Found</h3>
               <p style={{ fontSize: '14px', color: '#6D28D9', opacity: 0.85, margin: 0, lineHeight: '1.6' }}>
                 This certificate code does not exist in our records. It may be invalid or fraudulent.
@@ -124,7 +125,7 @@ export default function VerifyCertificate() {
           <div>
             {/* VALID BADGE */}
             <div style={{ background: '#F5F5F5', borderRadius: '14px', padding: '14px 20px', border: '1px solid #E2E8F0', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '12px', boxShadow: '0 4px 16px rgba(0,0,0,0.07)' }}>
-              <div style={{ width: '44px', height: '44px', borderRadius: '50%', background: '#6D28D9', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', flexShrink: 0, boxShadow: '0 4px 12px rgba(0,0,0,0.17)' }}>✓</div>
+              <div style={{ width: '44px', height: '44px', borderRadius: '50%', background: '#6D28D9', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', flexShrink: 0, boxShadow: '0 4px 12px rgba(0,0,0,0.17)', color: '#fff' }}><Icon name="check" size={22} strokeWidth={3} /></div>
               <div>
                 <div style={{ fontSize: '16px', fontWeight: '800', color: '#0B0B0B', letterSpacing: '-0.01em' }}>Valid Certificate</div>
                 <div style={{ fontSize: '13px', color: '#0B0B0B', opacity: 0.8, marginTop: '2px' }}>This certificate is authentic and verified by Stuumo</div>
@@ -136,7 +137,7 @@ export default function VerifyCertificate() {
 
               {/* CERT HEADER */}
               <div style={{ background: '#F5F5F5', padding: '1.5rem', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
-                <div style={{ width: '52px', height: '52px', borderRadius: '14px', background: 'rgba(109,40,217,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px', margin: '0 auto 12px', border: '1px solid rgba(109,40,217,0.3)' }}>🏆</div>
+                <div style={{ width: '52px', height: '52px', borderRadius: '14px', background: 'rgba(109,40,217,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px', border: '1px solid rgba(109,40,217,0.3)', color: '#6D28D9' }}><Icon name="trophy" size={28} /></div>
                 <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '22px', fontWeight: '700', color: '#0B0B0B', marginBottom: '4px', letterSpacing: '-0.01em' }}>
                   Certificate of Completion
                 </div>
@@ -175,13 +176,13 @@ export default function VerifyCertificate() {
               {/* DETAILS GRID */}
               <div style={{ padding: '1.5rem', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: '10px' }}>
                 {[
-                  ['👩‍🏫', 'Issued by', cert.teacher?.profiles?.full_name],
-                  ['📝', 'Assignments', `${cert.sessions_completed} completed`],
-                  ['📅', 'Date issued', new Date(cert.issued_at).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })],
-                  ['🔑', 'Certificate code', cert.certificate_code],
+                  ['user', 'Issued by', cert.teacher?.profiles?.full_name],
+                  ['doc', 'Assignments', `${cert.sessions_completed} completed`],
+                  ['calendar', 'Date issued', new Date(cert.issued_at).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })],
+                  ['lock', 'Certificate code', cert.certificate_code],
                 ].map(([icon, label, value]) => (
                   <div key={label} style={{ background: GREY_BG, borderRadius: '12px', padding: '12px 14px', border: BORDER }}>
-                    <div style={{ fontSize: '10px', fontWeight: '800', color: TEXT_MUTED, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '5px' }}>{icon} {label}</div>
+                    <div style={{ fontSize: '10px', fontWeight: '800', color: TEXT_MUTED, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '5px', display: 'flex', alignItems: 'center', gap: '5px' }}><Icon name={icon} size={11} color={TEXT_MUTED} />{label}</div>
                     <div style={{ fontSize: '13px', fontWeight: '700', color: TEXT, fontFamily: label === 'Certificate code' ? 'monospace' : 'inherit', letterSpacing: label === 'Certificate code' ? '0.05em' : 'normal', wordBreak: 'break-all' }}>
                       {value}
                     </div>
@@ -193,7 +194,7 @@ export default function VerifyCertificate() {
               <div style={{ padding: '1rem 1.5rem', borderTop: BORDER, background: GREY_BG, display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                 <button onClick={copyLink}
                   style={{ flex: 1, padding: '11px', background: copied ? '#F5F5F5' : '#fff', color: copied ? '#0B0B0B' : BLUE, border: BORDER, borderRadius: '50px', fontSize: '13px', cursor: 'pointer', fontFamily: 'inherit', fontWeight: '700', transition: TRANSITION }}>
-                  {copied ? '✓ Link copied!' : '🔗 Copy verification link'}
+                  {copied ? 'Link copied!' : 'Copy verification link'}
                 </button>
                 <Link to="/teachers"
                   style={{ flex: 1, padding: '11px', background: GRADIENT_BLUE, color: '#fff', borderRadius: '50px', fontSize: '13px', textDecoration: 'none', fontWeight: '700', textAlign: 'center', boxShadow: '0 4px 12px rgba(0,0,0,0.25)' }}>
@@ -204,7 +205,7 @@ export default function VerifyCertificate() {
 
             {/* TRUST NOTE */}
             <div style={{ background: LIGHT_BLUE, borderRadius: '14px', padding: '1rem 1.25rem', marginTop: '1.25rem', border: '1px solid rgba(0,0,0,0.15)', display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
-              <span style={{ fontSize: '18px', flexShrink: 0 }}>🛡️</span>
+              <Icon name="shield" size={18} color="#6D28D9" style={{ flexShrink: 0 }} />
               <p style={{ fontSize: '13px', color: BLUE, margin: 0, lineHeight: '1.7', fontWeight: '500' }}>
                 This certificate was issued through Stuumo's verified tutoring platform. The teacher's credentials and teaching qualification were reviewed by our team before this certificate was issued.
               </p>

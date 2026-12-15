@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import Logo from '../components/Logo'
+import Icon from '../components/Icon'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import usePageMeta from '../hooks/usePageMeta'
@@ -713,7 +714,7 @@ export default function TeacherApplication() {
 
   if (existing?.application_status === 'approved' && !done) {
     return (
-      <StatusScreen icon="✅" title="Application approved!" color="#0B0B0B" bg="#F5F5F5"
+      <StatusScreen icon="checkCircle" title="Application approved!" color="#0B0B0B" bg="#F5F5F5"
         message="Congratulations — your teacher profile is live and learners can now find and book you."
         actions={[
           { label: 'Go to dashboard', onClick: () => navigate('/dashboard'), primary: true },
@@ -724,7 +725,7 @@ export default function TeacherApplication() {
 
   if (existing?.application_status === 'rejected' && !done) {
     return (
-      <StatusScreen icon="❌" title="Application not approved" color="#6D28D9" bg="#F5F5F5"
+      <StatusScreen icon="x" title="Application not approved" color="#6D28D9" bg="#F5F5F5"
         message={`Your application was not approved${existing.application_notes ? `: ${existing.application_notes}` : '. Please review your profile and resubmit.'}`}
         actions={[
           { label: 'Update & resubmit', onClick: () => setExisting(e => ({ ...e, application_status: 'draft' })), primary: true },
@@ -739,7 +740,7 @@ export default function TeacherApplication() {
     return (
       <Wrapper>
         <div style={{ textAlign: 'center', maxWidth: '480px', margin: '0 auto', padding: '3rem 1rem' }}>
-          <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: '#F5F5F5', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '40px', margin: '0 auto 1.5rem' }}>🎉</div>
+          <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: '#F5F5F5', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem', color: '#6D28D9' }}><Icon name="checkCircle" size={40} /></div>
           <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '26px', fontWeight: '700', color: '#0B0B0B', marginBottom: '1rem' }}>Application submitted!</h1>
           <p style={{ color: '#6B7280', fontSize: '16px', lineHeight: '1.7', marginBottom: '2rem' }}>
             Our team will review your profile and documents within <strong style={{ color: '#0B0B0B' }}>48 hours</strong>. You'll receive an email notification.
@@ -747,13 +748,13 @@ export default function TeacherApplication() {
           <div style={{ background: '#F5F5F5', borderRadius: '16px', padding: '1.5rem', marginBottom: '2rem', textAlign: 'left', border: '1px solid #E2E8F0' }}>
             <div style={{ fontSize: '13px', fontWeight: '700', color: '#6B7280', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '1rem' }}>What happens next</div>
             {[
-              ['🔍', 'Admin reviews your profile and uploaded documents'],
-              ['✉️', 'You receive an email with approval or feedback'],
-              ['🚀', 'Once approved, your profile goes live to learners'],
-              ['📅', 'Learners can find and book sessions with you'],
+              ['search', 'Admin reviews your profile and uploaded documents'],
+              ['chat', 'You receive an email with approval or feedback'],
+              ['upload', 'Once approved, your profile goes live to learners'],
+              ['calendar', 'Learners can find and book sessions with you'],
             ].map(([icon, text]) => (
               <div key={text} style={{ display: 'flex', gap: '12px', marginBottom: '10px', alignItems: 'flex-start' }}>
-                <span style={{ fontSize: '18px', flexShrink: 0 }}>{icon}</span>
+                <span style={{ flexShrink: 0, color: '#6D28D9', display: 'flex', marginTop: '1px' }}><Icon name={icon} size={17} /></span>
                 <span style={{ fontSize: '14px', color: '#0B0B0B', lineHeight: '1.5' }}>{text}</span>
               </div>
             ))}
@@ -795,7 +796,7 @@ export default function TeacherApplication() {
                   background: step > s.number ? '#0B0B0B' : step === s.number ? '#6D28D9' : '#E2E8F0',
                   color: step >= s.number ? '#fff' : '#9CA3AF',
                 }}>
-                  {step > s.number ? '✓' : s.number}
+                  {step > s.number ? <Icon name="check" size={14} strokeWidth={3} color="#fff" /> : s.number}
                 </div>
                 <div style={{ fontSize: '11px', fontWeight: step === s.number ? '700' : '400', color: step === s.number ? '#0B0B0B' : '#9CA3AF' }}>
                   {s.title}
@@ -819,7 +820,7 @@ export default function TeacherApplication() {
           {/* ── STEP 1 ── */}
           {step === 1 && (
             <div>
-              <StepHeader icon="📖" title="Your story" sub="Tell learners who you are and what makes you a great teacher" />
+              <StepHeader icon="book" title="Your story" sub="Tell learners who you are and what makes you a great teacher" />
               <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
                 <div>
                   <label style={lbl}>Bio / About you *</label>
@@ -827,7 +828,7 @@ export default function TeacherApplication() {
                     placeholder="Describe your teaching style, experience, and what you love about teaching..."
                     value={bio} onChange={e => setBio(e.target.value)} />
                   <div style={{ fontSize: '12px', color: bio.length < 80 ? '#0B0B0B' : '#0B0B0B', marginTop: '4px' }}>
-                    {bio.length < 80 ? `${80 - bio.length} more characters recommended` : '✓ Good length'}
+                    {bio.length < 80 ? `${80 - bio.length} more characters recommended` : 'Good length ✓'}
                   </div>
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: '14px' }}>
@@ -869,7 +870,7 @@ export default function TeacherApplication() {
           {step === 2 && (
             <div>
               <StepHeader
-                icon="📚"
+                icon="book"
                 title="What you teach"
                 sub="Select your teaching levels first — subjects will update automatically to match your selection and your country's curriculum"
               />
@@ -896,7 +897,7 @@ export default function TeacherApplication() {
                   </div>
                   {levels.length > 0 && (
                     <div style={{ fontSize: '12px', color: '#0B0B0B', marginTop: '10px', fontWeight: '600' }}>
-                      ✓ {levels.length} level{levels.length !== 1 ? 's' : ''} selected
+                      {levels.length} level{levels.length !== 1 ? 's' : ''} selected ✓
                     </div>
                   )}
                 </div>
@@ -914,7 +915,7 @@ export default function TeacherApplication() {
 
                   {levels.length === 0 ? (
                     <div style={{ padding: '2.5rem 1rem', textAlign: 'center', border: '2px dashed #E2E8F0', borderRadius: '12px', background: '#F5F5F5' }}>
-                      <div style={{ fontSize: '32px', marginBottom: '10px' }}>👆</div>
+                      <div style={{ marginBottom: '10px', color: '#C4B5FD', display: 'flex', justifyContent: 'center' }}><Icon name="search" size={30} strokeWidth={1.5} /></div>
                       <div style={{ fontSize: '14px', fontWeight: '700', color: '#0B0B0B', marginBottom: '4px' }}>
                         Select your teaching levels first
                       </div>
@@ -925,13 +926,13 @@ export default function TeacherApplication() {
                   ) : (
                     <>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 14px', background: '#F5F5F5', borderRadius: '8px', border: '1px solid #E2E8F0', fontSize: '13px', color: '#0B0B0B', marginBottom: '12px' }}>
-                        <span style={{ flexShrink: 0 }}>📋</span>
+                        <Icon name="clipboard" size={15} color="#6D28D9" style={{ flexShrink: 0 }} />
                         <span>
                           Showing <strong>{availableSubjects.length} subjects</strong> taught at{' '}
                           <strong>{levels.join(', ')}</strong> level{levels.length !== 1 ? 's' : ''} in <strong>{country}</strong>
                         </span>
                       </div>
-                      <input value={subjectSearch} onChange={e => setSubjectSearch(e.target.value)} placeholder="🔍 Search subjects..."
+                      <input value={subjectSearch} onChange={e => setSubjectSearch(e.target.value)} placeholder="Search subjects…"
                         style={{ ...inp, marginBottom: '10px' }} />
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', padding: '14px', border: '1.5px solid #E2E8F0', borderRadius: '12px', background: '#F5F5F5', maxHeight: '300px', overflowY: 'auto' }}>
                         {availableSubjects.filter(s => s.toLowerCase().includes(subjectSearch.toLowerCase())).map(s => (
@@ -951,7 +952,7 @@ export default function TeacherApplication() {
                       </div>
                       {subjects.length === 0 && (
                         <div style={{ fontSize: '12px', color: '#0B0B0B', marginTop: '8px', fontWeight: '600' }}>
-                          ⚠️ Select at least one subject to continue
+                          Select at least one subject to continue
                         </div>
                       )}
                     </>
@@ -971,7 +972,7 @@ export default function TeacherApplication() {
           {/* ── STEP 3 ── */}
           {step === 3 && (
             <div>
-              <StepHeader icon="🪪" title="Verify your identity" sub="Add your profile photo, upload your national ID, and any teaching certificates" />
+              <StepHeader icon="id" title="Verify your identity" sub="Add your profile photo, upload your national ID, and any teaching certificates" />
 
               {uploadMsg && (
                 <div style={{ background: uploadMsg.startsWith('✅') ? '#F5F5F5' : '#F5F5F5', color: uploadMsg.startsWith('✅') ? '#0B0B0B' : '#DC2626', padding: '10px 14px', borderRadius: '8px', fontSize: '13px', marginBottom: '1rem', display: 'flex', justifyContent: 'space-between', border: `1px solid ${uploadMsg.startsWith('✅') ? '#E2E8F0' : '#E2E8F0'}` }}>
@@ -997,7 +998,7 @@ export default function TeacherApplication() {
                   </div>
                 ) : (
                   <div style={{ border: '2px dashed #E2E8F0', borderRadius: '12px', padding: '1.25rem', background: '#F5F5F5', textAlign: 'center' }}>
-                    <div style={{ fontSize: '24px', marginBottom: '8px' }}>📷</div>
+                    <div style={{ marginBottom: '8px', color: '#6D28D9', display: 'flex', justifyContent: 'center' }}><Icon name="camera" size={24} /></div>
                     <input type="file" accept=".jpg,.jpeg,.png" onChange={e => uploadAvatar(e.target.files[0])} style={{ fontSize: '13px', cursor: 'pointer' }} />
                     <div style={{ fontSize: '12px', color: '#9CA3AF', marginTop: '6px' }}>A clear photo of your face · JPG or PNG</div>
                     {avatarUploading && <div style={{ fontSize: '13px', color: '#6B7280', marginTop: '6px' }}>⏳ Uploading...</div>}
@@ -1013,7 +1014,7 @@ export default function TeacherApplication() {
                 </div>
                 {uploadedDoc && uploadedDoc.status !== 'rejected' ? (
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 16px', background: '#F5F5F5', borderRadius: '10px', border: '1.5px solid #F5F5F5' }}>
-                    <span style={{ fontSize: '22px' }}>✅</span>
+                    <Icon name="checkCircle" size={22} color="#16803D" />
                     <div style={{ flex: 1 }}>
                       <div style={{ fontSize: '14px', fontWeight: '600', color: '#0B0B0B' }}>{uploadedDoc.document_type}</div>
                       <div style={{ fontSize: '12px', color: '#0B0B0B' }}>Uploaded · Pending review</div>
@@ -1023,7 +1024,7 @@ export default function TeacherApplication() {
                 ) : (
                   <div style={{ border: '1.5px solid #E2E8F0', borderRadius: '12px', padding: '1.25rem', background: '#F5F5F5' }}>
                     {uploadedDoc?.status === 'rejected' && (
-                      <div style={{ background: '#FEF2F2', border: '1px solid #FECACA', borderRadius: '8px', padding: '10px 12px', marginBottom: '10px', fontSize: '13px', color: '#991B1B', fontWeight: '600' }}>⚠️ Your previous document was declined. Please upload a corrected one.</div>
+                      <div style={{ background: '#FEF2F2', border: '1px solid #FECACA', borderRadius: '8px', padding: '10px 12px', marginBottom: '10px', fontSize: '13px', color: '#991B1B', fontWeight: '600' }}>Your previous document was declined. Please upload a corrected one.</div>
                     )}
                     <div style={{ marginBottom: '10px' }}>
                       <label style={lbl}>National ID type</label>
@@ -1040,10 +1041,10 @@ export default function TeacherApplication() {
                       <input type="date" style={inp} value={cardExpiry} min={new Date().toISOString().split('T')[0]} max="2100-12-31" onChange={e => setCardExpiry(e.target.value)} />
                     </div>
                     <div style={{ border: '2px dashed #E2E8F0', borderRadius: '8px', padding: '16px', background: '#fff', textAlign: 'center', marginBottom: '10px' }}>
-                      <div style={{ fontSize: '24px', marginBottom: '8px' }}>📎</div>
+                      <div style={{ marginBottom: '8px', color: '#6D28D9', display: 'flex', justifyContent: 'center' }}><Icon name="upload" size={24} /></div>
                       <input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={e => uploadDoc(e.target.files[0])} style={{ fontSize: '13px', cursor: 'pointer' }} />
                       <div style={{ fontSize: '12px', color: '#9CA3AF', marginTop: '6px' }}>PDF, JPG or PNG</div>
-                      {docFile && <div style={{ fontSize: '13px', color: '#0B0B0B', fontWeight: '600', marginTop: '6px' }}>📎 {docFile.name}</div>}
+                      {docFile && <div style={{ fontSize: '13px', color: '#0B0B0B', fontWeight: '600', marginTop: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px' }}><Icon name="clipboard" size={13} color="#6D28D9" />{docFile.name}</div>}
                     </div>
                     {uploading && <div style={{ fontSize: '13px', color: '#6B7280', textAlign: 'center' }}>⏳ Uploading...</div>}
                   </div>
@@ -1060,7 +1061,7 @@ export default function TeacherApplication() {
                   <div style={{ marginBottom: '12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     {uploadedCerts.map(c => (
                       <div key={c.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 14px', background: '#F5F5F5', borderRadius: '10px', border: '1.5px solid #F5F5F5' }}>
-                        <span style={{ fontSize: '20px' }}>{c.certificate_type === 'academic' ? '🎓' : '📋'}</span>
+                        <span style={{ color: '#6D28D9', display: 'flex' }}><Icon name={c.certificate_type === 'academic' ? 'cap' : 'clipboard'} size={20} /></span>
                         <div style={{ flex: 1 }}>
                           <div style={{ fontSize: '14px', fontWeight: '600', color: '#0B0B0B' }}>{c.certificate_name}</div>
                           <div style={{ fontSize: '12px', color: '#0B0B0B' }}>Uploaded · Pending review</div>
@@ -1072,13 +1073,13 @@ export default function TeacherApplication() {
                 )}
                 <div style={{ border: '1.5px solid #FECACA', borderRadius: '12px', padding: '1.25rem', background: '#FFF7F7', marginBottom: '12px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
-                    <span style={{ fontSize: '18px' }}>🎓</span>
+                    <Icon name="cap" size={18} color="#6D28D9" />
                     <h4 style={{ fontSize: '14px', fontWeight: '700', margin: 0, color: '#0B0B0B' }}>Academic certificate</h4>
                     <span style={{ fontSize: '11px', background: '#FEE2E2', color: '#991B1B', padding: '2px 8px', borderRadius: '20px', fontWeight: '700' }}>Required</span>
                   </div>
                   {educationLevel && <p style={{ fontSize: '12.5px', color: '#5B21B6', margin: '0 0 10px', fontWeight: '600' }}>For <strong>{educationLevel}</strong>, upload {EDU_CERT[educationLevel]}. Your category is confirmed once an admin approves it.</p>}
                   {uploadedCerts.some(c => c.certificate_type === 'academic') ? (
-                    <div style={{ fontSize: '13px', color: '#166534', fontWeight: '600', background: '#DCFCE7', border: '1px solid #BBF7D0', borderRadius: '8px', padding: '10px 12px' }}>✓ Academic certificate added. Only one is allowed — use Replace above to change it.</div>
+                    <div style={{ fontSize: '13px', color: '#166534', fontWeight: '600', background: '#DCFCE7', border: '1px solid #BBF7D0', borderRadius: '8px', padding: '10px 12px' }}>Academic certificate added. Only one is allowed — use Replace above to change it.</div>
                   ) : (
                     <>
                       <label style={lbl}>Certificate name</label>
@@ -1092,12 +1093,12 @@ export default function TeacherApplication() {
 
                 <div style={{ border: '1.5px solid #E2E8F0', borderRadius: '12px', padding: '1.25rem', background: '#F5F5F5' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
-                    <span style={{ fontSize: '18px' }}>📋</span>
+                    <Icon name="clipboard" size={18} color="#6D28D9" />
                     <h4 style={{ fontSize: '14px', fontWeight: '700', margin: 0, color: '#0B0B0B' }}>Teaching licence</h4>
                     <span style={{ fontSize: '11px', background: '#fff', color: '#6B7280', padding: '2px 8px', borderRadius: '20px', fontWeight: '700', border: '1px solid #E2E8F0' }}>Optional</span>
                   </div>
                   {uploadedCerts.some(c => c.certificate_type === 'teaching') ? (
-                    <div style={{ fontSize: '13px', color: '#166534', fontWeight: '600', background: '#DCFCE7', border: '1px solid #BBF7D0', borderRadius: '8px', padding: '10px 12px' }}>✓ Teaching licence added. Only one is allowed — use Replace above to change it.</div>
+                    <div style={{ fontSize: '13px', color: '#166534', fontWeight: '600', background: '#DCFCE7', border: '1px solid #BBF7D0', borderRadius: '8px', padding: '10px 12px' }}>Teaching licence added. Only one is allowed — use Replace above to change it.</div>
                   ) : (
                     <>
                       <label style={lbl}>Licence name</label>
@@ -1118,7 +1119,7 @@ export default function TeacherApplication() {
           {/* ── STEP 4 ── */}
           {step === 4 && (
             <div>
-              <StepHeader icon="📋" title="Review & submit" sub="Check your application details before submitting" />
+              <StepHeader icon="clipboard" title="Review & submit" sub="Check your application details before submitting" />
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '1.5rem' }}>
                 <ReviewSection title="Your story" onEdit={() => setStep(1)}>
                   <ReviewRow label="Bio" value={bio || '—'} />
@@ -1131,17 +1132,17 @@ export default function TeacherApplication() {
                   <ReviewRow label="Subjects" value={subjects.length ? subjects.join(', ') : '—'} />
                 </ReviewSection>
                 <ReviewSection title="Verification" onEdit={() => setStep(3)}>
-                  <ReviewRow label="Profile photo" value={avatarUrl ? 'Added ✓' : '⚠️ Not added (required)'} alert={!avatarUrl} />
-                  <ReviewRow label="ID document" value={uploadedDoc ? `${uploadedDoc.document_type} ✓` : '⚠️ Not uploaded (required)'} alert={!uploadedDoc} />
+                  <ReviewRow label="Profile photo" value={avatarUrl ? 'Added' : 'Not added (required)'} alert={!avatarUrl} />
+                  <ReviewRow label="ID document" value={uploadedDoc ? uploadedDoc.document_type : 'Not uploaded (required)'} alert={!uploadedDoc} />
                   <ReviewRow label="Certificates" value={uploadedCerts.length ? `${uploadedCerts.length} uploaded` : 'None (recommended)'} />
                 </ReviewSection>
               </div>
 
               <div style={{ background: '#fff', borderRadius: '12px', padding: '1.25rem', border: '1.5px solid #E2E8F0', marginBottom: '1.5rem' }}>
-                <div style={{ fontSize: '15px', fontWeight: '700', color: '#0B0B0B', marginBottom: '4px' }}>💳 Payout details</div>
+                <div style={{ fontSize: '15px', fontWeight: '700', color: '#0B0B0B', marginBottom: '4px' }}>Payout details</div>
                 <div style={{ fontSize: '13px', color: '#6B7280', marginBottom: '14px' }}>How you'd like to receive your earnings. Required so we can pay you.</div>
                 <div style={{ display: 'flex', gap: '10px', marginBottom: '16px' }}>
-                  {[['bank', '🏦 Bank account'], ['momo', '📱 Mobile money']].map(([val, label]) => (
+                  {[['bank', 'Bank account'], ['momo', 'Mobile money']].map(([val, label]) => (
                     <button key={val} type="button" onClick={() => setPayoutMethod(val)}
                       style={{ flex: 1, padding: '11px', borderRadius: '10px', border: payoutMethod === val ? '1.5px solid #6D28D9' : '1.5px solid #E2E8F0', background: payoutMethod === val ? 'rgba(109,40,217,0.08)' : '#fff', color: payoutMethod === val ? '#6D28D9' : '#6B7280', fontWeight: '700', fontSize: '14px', cursor: 'pointer', fontFamily: 'inherit' }}>
                       {label}
@@ -1196,7 +1197,7 @@ export default function TeacherApplication() {
 
               {(!uploadedDoc || !avatarUrl) && (
                 <div style={{ background: '#F5F5F5', borderRadius: '10px', padding: '12px 14px', border: '1px solid #0B0B0B', fontSize: '13px', color: '#0B0B0B', marginBottom: '1rem' }}>
-                  ⚠️ Please add your profile photo and upload your national ID before submitting.
+                  Please add your profile photo and upload your national ID before submitting.
                 </div>
               )}
 
@@ -1213,7 +1214,7 @@ export default function TeacherApplication() {
                 </button>
                 <button onClick={submitApplication} disabled={saving || !uploadedDoc || !avatarUrl || !payoutValid}
                   style={{ flex: 1, padding: '13px', background: (saving || !uploadedDoc || !avatarUrl || !payoutValid) ? '#E2E8F0' : '#6D28D9', color: (saving || !uploadedDoc || !avatarUrl || !payoutValid) ? '#9CA3AF' : '#fff', border: 'none', borderRadius: '12px', fontSize: '15px', fontWeight: '700', cursor: (saving || !uploadedDoc || !avatarUrl || !payoutValid) ? 'not-allowed' : 'pointer', fontFamily: 'inherit' }}>
-                  {saving ? 'Submitting...' : '🚀 Submit application'}
+                  {saving ? 'Submitting…' : 'Submit application'}
                 </button>
               </div>
             </div>
@@ -1238,7 +1239,7 @@ function StepHeader({ icon, title, sub }) {
   return (
     <div style={{ marginBottom: '1.5rem', paddingBottom: '1.25rem', borderBottom: '2px solid #F5F5F5' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
-        <span style={{ fontSize: '24px' }}>{icon}</span>
+        <span style={{ color: '#6D28D9', display: 'flex' }}><Icon name={icon} size={24} /></span>
         <h2 style={{ fontSize: '20px', fontWeight: '700', color: '#0B0B0B', margin: 0 }}>{title}</h2>
       </div>
       <p style={{ fontSize: '14px', color: '#6B7280', margin: 0, lineHeight: '1.6' }}>{sub}</p>
@@ -1288,7 +1289,7 @@ function StatusScreen({ icon, title, color, bg, message, actions }) {
   return (
     <div style={{ minHeight: '100vh', background: '#F5F5F5', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem 1rem', fontFamily: 'Inter, system-ui, sans-serif' }}>
       <div style={{ background: '#fff', borderRadius: '20px', padding: '2.5rem', maxWidth: '480px', width: '100%', textAlign: 'center', boxShadow: '0 4px 24px rgba(0,0,0,0.08)', border: '1px solid #E2E8F0' }}>
-        <div style={{ width: '72px', height: '72px', borderRadius: '50%', background: bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '36px', margin: '0 auto 1.25rem' }}>{icon}</div>
+        <div style={{ width: '72px', height: '72px', borderRadius: '50%', background: bg, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem', color: color }}><Icon name={icon} size={36} /></div>
         <h2 style={{ fontSize: '22px', fontWeight: '700', color: '#0B0B0B', marginBottom: '1rem' }}>{title}</h2>
         <p style={{ fontSize: '15px', color: '#6B7280', lineHeight: '1.7', marginBottom: '1.5rem' }}>{message}</p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate, Link, useSearchParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
+import Icon from '../components/Icon'
 import Logo from '../components/Logo'
 
 const inp = { width: '100%', padding: '12px 16px', border: '1.5px solid #E2E8F0', borderRadius: '10px', fontSize: '16px', color: '#0B0B0B', background: '#fff', outline: 'none', fontFamily: 'inherit', boxSizing: 'border-box' }
@@ -83,7 +84,7 @@ export default function SetPassword() {
         <div style={{ background: '#fff', borderRadius: '20px', padding: '2rem', boxShadow: '0 4px 24px rgba(0,0,0,0.08)', border: '1px solid #E2E8F0' }}>
           {done ? (
             <div style={{ textAlign: 'center' }}>
-              <div style={{ fontSize: '40px', marginBottom: '1rem' }}>✅</div>
+              <div style={{ marginBottom: '1rem', color: '#16803D', display: 'flex', justifyContent: 'center' }}><Icon name="checkCircle" size={40} /></div>
               <h1 style={{ fontSize: '22px', fontWeight: '700', color: '#0B0B0B', marginBottom: '0.75rem' }}>{mode === 'create' ? 'Password created!' : 'Password updated!'}</h1>
               <p style={{ fontSize: '14px', color: '#6B7280', marginBottom: '1.5rem', lineHeight: '1.6' }}>You are now signed in to your Stuumo account.</p>
               <button onClick={() => navigate('/dashboard')} style={{ width: '100%', padding: '14px', background: '#6D28D9', color: '#fff', border: 'none', borderRadius: '12px', fontSize: '15px', fontWeight: '700', cursor: 'pointer', fontFamily: 'inherit' }}>Go to dashboard</button>

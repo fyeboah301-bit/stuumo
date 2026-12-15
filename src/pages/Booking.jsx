@@ -54,7 +54,7 @@ const deriveBookingState = ({ status, isPaid, isFree, amount, past }) => {
   if (status === 'pending')   return { label: '⏳ Pending teacher review', bg: '#F5F5F5', color: '#0B0B0B' }
   if (status === 'completed') return { label: '✓ Completed', bg: '#F5F5F5', color: '#6B7280', muted: true }
   if (status === 'confirmed') {
-    if (amount > 0 && !isPaid && !isFree) return { label: '💳 Action needed · Pay now', bg: '#F5F5F5', color: '#0B0B0B', urgent: true }
+    if (amount > 0 && !isPaid && !isFree) return { label: 'Action needed · Pay now', bg: '#F5F5F5', color: '#0B0B0B', urgent: true }
     if (past) return { label: '✓ Completed', bg: '#F5F5F5', color: '#6B7280', muted: true }
     return { label: '✓ Upcoming', bg: '#F5F5F5', color: '#0B0B0B' }
   }

@@ -6,6 +6,7 @@ import {
   TEXT, TEXT_MUTED, GRADIENT_BLUE, GRADIENT_HERO,
   SHADOW_LG, SHADOW_BLUE, SHADOW_YELLOW, TRANSITION, BORDER,
 } from '../styles/colors'
+import Icon from '../components/Icon'
 
 export default function NotFound() {
   const { user } = useAuth()
@@ -41,7 +42,7 @@ export default function NotFound() {
               404
             </div>
             <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '80px', height: '80px', borderRadius: '50%', background: GRADIENT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '36px', boxShadow: SHADOW_BLUE }}>
-              🔍
+              <Icon name="search" size={44} color="#6D28D9" />
             </div>
           </div>
 
@@ -61,7 +62,7 @@ export default function NotFound() {
             </button>
             <Link to="/"
               style={{ padding: '13px', background: '#fff', color: TEXT, border: BORDER, borderRadius: '50px', fontSize: '14px', textDecoration: 'none', fontWeight: '600', transition: TRANSITION, display: 'block' }}>
-              🏠 Return to home
+              <Icon name="home" size={16} color="#fff" style={{marginRight:7,verticalAlign:'-2px'}} />Return to home
             </Link>
           </div>
 
@@ -72,16 +73,16 @@ export default function NotFound() {
             </p>
             <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: '8px' }}>
               {[
-                { to: '/teachers', icon: '👩‍🏫', label: 'Find teachers' },
-                { to: '/sessions', icon: '🎥', label: 'Live sessions' },
-                { to: '/register', icon: '✏️', label: 'Sign up' },
-                { to: '/login',    icon: '🔑', label: 'Log in' },
+                { to: '/teachers', icon: 'search', label: 'Find teachers' },
+                { to: '/sessions', icon: 'video', label: 'Live sessions' },
+                { to: '/register', icon: 'edit', label: 'Sign up' },
+                { to: '/login',    icon: 'user', label: 'Log in' },
               ].map(({ to, icon, label }) => (
                 <Link key={to} to={to}
                   style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '12px 14px', background: GREY_BG, borderRadius: '12px', border: BORDER, textDecoration: 'none', transition: TRANSITION, color: TEXT }}
                   onMouseEnter={e => { e.currentTarget.style.background = LIGHT_BLUE; e.currentTarget.style.borderColor = 'rgba(0,0,0,0.2)' }}
                   onMouseLeave={e => { e.currentTarget.style.background = GREY_BG; e.currentTarget.style.borderColor = GREY_BG }}>
-                  <span style={{ fontSize: '20px' }}>{icon}</span>
+                  <span style={{ color: '#6D28D9', display: 'flex' }}><Icon name={icon} size={20} /></span>
                   <span style={{ fontSize: '13px', fontWeight: '700', color: BLUE }}>{label}</span>
                 </Link>
               ))}

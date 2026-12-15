@@ -8,6 +8,7 @@ import {
   SHADOW_LG, SHADOW_XL, SHADOW_BLUE, SHADOW_YELLOW,
   TRANSITION, BORDER,
 } from '../styles/colors'
+import Icon from '../components/Icon'
 import NavBar from '../components/NavBar'
 import Footer from '../components/Footer'
 import usePageMeta from '../hooks/usePageMeta'
@@ -29,8 +30,8 @@ function useIsMobile() {
 
 const STATUS = {
   pending:   { bg: '#F5F5F5', color: '#0B0B0B', label: '⏳ Pending',   border: '#E2E8F0' },
-  confirmed: { bg: '#F5F5F5', color: '#0B0B0B', label: '✅ Confirmed', border: '#E2E8F0' },
-  declined:  { bg: '#F5F5F5', color: '#6D28D9', label: '✗ Declined',  border: '#E2E8F0' },
+  confirmed: { bg: '#F5F5F5', color: '#0B0B0B', label: 'Confirmed', border: '#E2E8F0' },
+  declined:  { bg: '#F5F5F5', color: '#6D28D9', label: 'Declined',  border: '#E2E8F0' },
   cancelled: { bg: '#F5F5F5', color: '#6B7280', label: '⊘ Cancelled', border: '#E2E8F0' },
 }
 
@@ -149,7 +150,7 @@ export default function BookingRequests() {
         <div style={{ maxWidth: '960px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
           <div style={{ marginBottom: '1.75rem' }}>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#F5F5F5', border: '1px solid #E2E8F0', color: YELLOW, fontSize: '11px', fontWeight: '700', letterSpacing: '0.08em', textTransform: 'uppercase', padding: '4px 14px', borderRadius: '50px', marginBottom: '12px' }}>
-              📋 Teacher dashboard
+              <Icon name="clipboard" size={16} style={{marginRight:7,verticalAlign:'-2px'}} />Teacher dashboard
             </div>
             <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '26px' : '36px', color: '#0B0B0B', marginBottom: '8px', fontWeight: '700', letterSpacing: '-0.02em', lineHeight: '1.15' }}>
               Booking Requests
@@ -161,12 +162,12 @@ export default function BookingRequests() {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '10px' }}>
             {[
-              ['⏳', pending.length, 'Pending'],
-              ['✅', confirmed.length, 'Confirmed'],
-              ['✗', declined.length, 'Declined'],
+              ['clock', pending.length, 'Pending'],
+              ['checkCircle', confirmed.length, 'Confirmed'],
+              ['x', declined.length, 'Declined'],
             ].map(([icon, count, label]) => (
               <div key={label} style={{ background: 'rgba(0,0,0,0.1)', backdropFilter: 'blur(4px)', borderRadius: '14px', padding: isMobile ? '1rem' : '1.25rem', textAlign: 'center', border: '1px solid rgba(0,0,0,0.15)' }}>
-                <div style={{ fontSize: isMobile ? '20px' : '24px', marginBottom: '6px' }}>{icon}</div>
+                <div style={{ marginBottom: '6px', color: '#fff', display: 'flex', justifyContent: 'center' }}><Icon name={icon} size={isMobile ? 20 : 24} /></div>
                 <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '26px' : '34px', fontWeight: '700', color: YELLOW, lineHeight: 1 }}>{count}</div>
                 <div style={{ fontSize: '11px', color: 'rgba(0,0,0,0.65)', marginTop: '5px', textTransform: 'uppercase', letterSpacing: '0.07em', fontWeight: '600' }}>{label}</div>
               </div>
@@ -187,8 +188,8 @@ export default function BookingRequests() {
         <div style={{ display: 'flex', gap: '4px', marginBottom: '1.5rem', background: '#fff', padding: '4px', borderRadius: '24px', border: BORDER, maxWidth: '100%', flexWrap: 'wrap', boxShadow: SHADOW_LG }}>
           {[
             ['pending', '⏳ Pending', pending.length],
-            ['upcoming', '📅 Upcoming', upcomingList.length],
-            ['past', '✓ Past', pastList.length],
+            ['upcoming', 'Upcoming', upcomingList.length],
+            ['past', 'Past', pastList.length],
           ].map(([key, label, count]) => (
             <button key={key} onClick={() => setTab(key)}
               style={{ padding: '9px 22px', border: 'none', borderRadius: '50px', fontSize: '13px', cursor: 'pointer', fontFamily: 'inherit', background: tab === key ? '#6D28D9' : 'transparent', color: tab === key ? '#fff' : TEXT_MUTED, fontWeight: tab === key ? '700' : '400', display: 'flex', alignItems: 'center', gap: '7px', boxShadow: tab === key ? SHADOW_BLUE : 'none', transition: TRANSITION }}>
@@ -200,7 +201,7 @@ export default function BookingRequests() {
 
         {tab === 'pending' && pending.length > 0 && (
           <div style={{ background: '#F5F5F5', borderRadius: '14px', padding: '12px 16px', marginBottom: '1.25rem', border: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <span style={{ fontSize: '20px', flexShrink: 0 }}>⚡</span>
+            <Icon name="star" size={20} color="#6D28D9" style={{ flexShrink: 0 }} />
             <p style={{ fontSize: '13px', color: '#0B0B0B', margin: 0, fontWeight: '600', lineHeight: '1.6' }}>
               You have <strong>{pending.length}</strong> pending request{pending.length !== 1 ? 's' : ''}. Respond promptly — parents appreciate quick replies.
             </p>
@@ -223,7 +224,7 @@ export default function BookingRequests() {
           </div>
         ) : displayed.length === 0 ? (
           <div style={{ background: '#fff', borderRadius: '20px', border: BORDER, padding: '5rem 2rem', textAlign: 'center', boxShadow: SHADOW_LG }}>
-            <div style={{ width: '72px', height: '72px', borderRadius: '50%', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '36px', margin: '0 auto 1rem' }}>📭</div>
+            <div style={{ width: '72px', height: '72px', borderRadius: '50%', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem', color: '#6D28D9' }}><Icon name="clipboard" size={36} /></div>
             <h3 style={{ fontSize: '18px', fontWeight: '700', color: TEXT, marginBottom: '8px', letterSpacing: '-0.01em' }}>No {tab === 'pending' ? 'pending requests' : tab === 'upcoming' ? 'upcoming sessions' : 'past sessions'}</h3>
             <p style={{ fontSize: '14px', color: TEXT_MUTED, lineHeight: '1.6' }}>
               {tab === 'pending' ? 'New booking requests will appear here when parents and learners reach out.' : tab === 'upcoming' ? 'Accepted sessions that are still to come will appear here.' : 'Completed, declined and cancelled sessions will appear here.'}
@@ -262,7 +263,7 @@ export default function BookingRequests() {
                   )}
                   {isConfirmed && (
                     <div style={{ background: '#F5F5F5', padding: '6px 18px', fontSize: '12px', fontWeight: '800', color: '#0B0B0B', borderBottom: '1px solid #E2E8F0' }}>
-                      {isPast ? '✅ Confirmed · Completed' : '✅ Confirmed · Upcoming'}
+                      {isPast ? 'Confirmed · Completed' : 'Confirmed · Upcoming'}
                     </div>
                   )}
 
@@ -282,7 +283,7 @@ export default function BookingRequests() {
                               {booking.profiles?.full_name}
                             </h4>
                             <div style={{ fontSize: '13px', color: TEXT_MUTED, marginTop: '2px' }}>
-                              📍 {booking.profiles?.city}, {booking.profiles?.country}
+                              <Icon name="pin" size={13} style={{marginRight:5,verticalAlign:'-2px'}} />{booking.profiles?.city}, {booking.profiles?.country}
                             </div>
                           </div>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
@@ -297,16 +298,16 @@ export default function BookingRequests() {
                             <span style={{ fontSize: '12px', background: LIGHT_BLUE, color: BLUE, padding: '3px 11px', borderRadius: '50px', fontWeight: '700' }}>{booking.subject}</span>
                           )}
                           {sessionWhen && (
-                            <span style={{ fontSize: '12px', fontWeight: '700', color: BLUE, background: LIGHT_BLUE, padding: '3px 11px', borderRadius: '50px', border: '1px solid #E2E8F0' }}>🗓️ {sessionWhen}</span>
+                            <span style={{ fontSize: '12px', fontWeight: '700', color: BLUE, background: LIGHT_BLUE, padding: '3px 11px', borderRadius: '50px', border: '1px solid #E2E8F0', display: 'inline-flex', alignItems: 'center', gap: '5px' }}><Icon name="calendar" size={12} color={BLUE} />{sessionWhen}</span>
                           )}
                           <span style={{ fontSize: '12px', color: TEXT_MUTED }}>
-                            📅 {new Date(booking.created_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}
+                            <Icon name="calendar" size={12} color={TEXT_MUTED} style={{marginRight:5,verticalAlign:'-2px'}} />{new Date(booking.created_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}
                           </span>
                           {booking.amount > 0 && (
                             <span style={{ fontSize: '13px', fontWeight: '700', color: BLUE, fontFamily: 'Inter, system-ui, sans-serif' }}>GH₵ {booking.amount}</span>
                           )}
                           {booking.payment_status === 'paid' && (
-                            <span style={{ fontSize: '12px', background: '#F5F5F5', color: '#0B0B0B', padding: '3px 10px', borderRadius: '50px', fontWeight: '700' }}>💳 Paid</span>
+                            <span style={{ fontSize: '12px', background: '#F5F5F5', color: '#0B0B0B', padding: '3px 10px', borderRadius: '50px', fontWeight: '700', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="checkCircle" size={12} color="#16803D" />Paid</span>
                           )}
                         </div>
                       </div>
@@ -328,12 +329,12 @@ export default function BookingRequests() {
                         <div style={{ fontSize: '11px', fontWeight: '800', color: TEXT_MUTED, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '10px' }}>Session details</div>
                         <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '8px' }}>
                           {[
-                            ...(booking.session_date ? [['🗓️', 'Scheduled', new Date(booking.session_date + 'T00:00:00').toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + (booking.start_time ? ` at ${booking.start_time.slice(0, 5)}` : '')]] : []),
-                            ['📍', 'Location', [booking.profiles?.city, booking.profiles?.country].filter(Boolean).join(', ')],
-                            ['📅', 'Requested', new Date(booking.created_at).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })],
+                            ...(booking.session_date ? [['calendar', 'Scheduled', new Date(booking.session_date + 'T00:00:00').toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + (booking.start_time ? ` at ${booking.start_time.slice(0, 5)}` : '')]] : []),
+                            ['pin', 'Location', [booking.profiles?.city, booking.profiles?.country].filter(Boolean).join(', ')],
+                            ['calendar', 'Requested', new Date(booking.created_at).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })],
                           ].map(([icon, label, value]) => (
                             <div key={label} style={{ background: GREY_BG, borderRadius: '10px', padding: '10px 14px', border: BORDER }}>
-                              <div style={{ fontSize: '11px', fontWeight: '700', color: TEXT_MUTED, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '4px' }}>{icon} {label}</div>
+                              <div style={{ fontSize: '11px', fontWeight: '700', color: TEXT_MUTED, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '5px' }}><Icon name={icon} size={12} color={TEXT_MUTED} />{label}</div>
                               <div style={{ fontSize: '14px', fontWeight: '600', color: TEXT }}>{value || '—'}</div>
                             </div>
                           ))}
@@ -346,11 +347,11 @@ export default function BookingRequests() {
                           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                             <button onClick={() => updateStatus(booking.id, 'confirmed')} disabled={updating === booking.id}
                               style={{ flex: 1, padding: '13px 24px', background: '#F5F5F5', color: '#0B0B0B', border: '2px solid #E2E8F0', borderRadius: '50px', fontSize: '14px', cursor: updating === booking.id ? 'not-allowed' : 'pointer', fontFamily: 'inherit', fontWeight: '800', transition: TRANSITION, minWidth: '140px' }}>
-                              {updating === booking.id ? '⏳ Updating...' : '✓ Accept session'}
+                              {updating === booking.id ? 'Updating…' : 'Accept session'}
                             </button>
                             <button onClick={() => updateStatus(booking.id, 'declined')} disabled={updating === booking.id}
                               style={{ flex: 1, padding: '13px 24px', background: '#F5F5F5', color: '#6D28D9', border: '2px solid #E2E8F0', borderRadius: '50px', fontSize: '14px', cursor: updating === booking.id ? 'not-allowed' : 'pointer', fontFamily: 'inherit', fontWeight: '800', transition: TRANSITION, minWidth: '140px' }}>
-                              {updating === booking.id ? '⏳ Updating...' : '✗ Decline'}
+                              {updating === booking.id ? 'Updating…' : 'Decline'}
                             </button>
                           </div>
                           <p style={{ fontSize: '12px', color: TEXT_MUTED, marginTop: '10px', lineHeight: '1.6' }}>
@@ -365,17 +366,17 @@ export default function BookingRequests() {
                           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                             <Link to={`/messages?booking=${booking.id}`}
                               style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', padding: '11px 20px', background: '#fff', color: BLUE, border: BORDER, borderRadius: '50px', fontSize: '13px', textDecoration: 'none', fontWeight: '700', transition: TRANSITION }}>
-                              💬 Message {booking.profiles?.full_name?.split(' ')[0]}
+                              <Icon name="chat" size={15} style={{marginRight:6,verticalAlign:'-2px'}} />Message {booking.profiles?.full_name?.split(' ')[0]}
                             </Link>
                             {booking.room_id && !isPast && (
                               <Link to={`/call/${booking.room_id}`}
                                 style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', padding: '11px 20px', background: 'linear-gradient(135deg, #6D28D9 0%, #6D28D9 100%)', color: '#fff', borderRadius: '50px', fontSize: '13px', fontWeight: '800', textDecoration: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.15)' }}>
-                                🎥 Join session
+                                <Icon name="video" size={14} color="#fff" style={{marginRight:6,verticalAlign:'-2px'}} />Join session
                               </Link>
                             )}
                             <Link to="/assignments"
                               style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', padding: '11px 20px', background: '#fff', color: TEXT_MUTED, border: BORDER, borderRadius: '50px', fontSize: '13px', textDecoration: 'none', fontWeight: '600' }}>
-                              📝 Set assignment
+                              <Icon name="doc" size={15} style={{marginRight:6,verticalAlign:'-2px'}} />Set assignment
                             </Link>
                             {!isPast && (
                               <button onClick={() => { setCancelReason(''); setCancelTarget(booking) }}
@@ -410,7 +411,7 @@ export default function BookingRequests() {
             </p>
             {cancelTarget.payment_status === 'paid' && (
               <div style={{ background: '#F5F5F5', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '11px 14px', marginBottom: '1rem', fontSize: '13px', color: '#0B0B0B', lineHeight: '1.6' }}>
-                💳 This session was paid for. The learner will be refunded — your team handles the refund.
+                This session was paid for. The learner will be refunded — your team handles the refund.
               </div>
             )}
             <label style={{ fontSize: '12px', fontWeight: '700', color: TEXT_MUTED, textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '6px' }}>Reason (optional)</label>
