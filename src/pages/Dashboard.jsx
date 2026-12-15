@@ -26,13 +26,16 @@ const btnPrimary = { padding: '12px 24px', background: '#6D28D9', color: '#fff',
 const btnYellow = { padding: '12px 24px', background: YELLOW, color: '#FFFFFF', border: 'none', borderRadius: '10px', fontSize: '14px', cursor: 'pointer', fontFamily: 'inherit', fontWeight: '700', width: '100%' }
 
 function SectionCard({ title, icon, color, children }) {
+  const onColor = !!color
   return (
-    <div style={{ background: '#fff', borderRadius: '16px', border: '1px solid #E2E8F0', overflow: 'hidden', boxShadow: '0 2px 12px rgba(0,0,0,0.04)', marginBottom: '1.25rem' }}>
-      <div style={{ background: '#F5F5F5', borderBottom: '1px solid #E2E8F0', padding: '1rem 1.5rem', display: 'flex', alignItems: 'center', gap: '10px' }}>
-        <span style={{ fontSize: '20px' }}>{icon}</span>
-        <h3 style={{ color: '#0B0B0B', fontSize: '15px', fontWeight: '700', margin: 0 }}>{title}</h3>
+    <div style={{ background: '#fff', borderRadius: '18px', border: '1px solid #ECEAF1', overflow: 'hidden', boxShadow: '0 3px 14px rgba(23,16,40,0.05)', marginBottom: '1.25rem' }}>
+      <div style={{ background: onColor ? color : '#fff', borderBottom: '1px solid #ECEAF1', padding: '0.95rem 1.4rem', display: 'flex', alignItems: 'center', gap: '11px' }}>
+        <div style={{ width: '32px', height: '32px', borderRadius: '9px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: onColor ? 'rgba(255,255,255,0.18)' : PURPLE_TINT, color: onColor ? '#fff' : '#6D28D9' }}>
+          <Icon name={icon} size={17} />
+        </div>
+        <h3 style={{ color: onColor ? '#fff' : '#17141D', fontSize: '15px', fontWeight: '700', margin: 0 }}>{title}</h3>
       </div>
-      <div style={{ padding: '1.5rem' }}>{children}</div>
+      <div style={{ padding: '1.4rem' }}>{children}</div>
     </div>
   )
 }
@@ -102,24 +105,25 @@ export default function Dashboard() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
             <AvatarUpload userId={user?.id} currentUrl={profile?.avatar_url} initial={profile?.full_name?.charAt(0)} onUpdate={refreshProfile} role={profile?.role} pendingUrl={profile?.pending_avatar_url} />
             <div>
-              <p style={{ fontSize: '12px', color: 'rgba(0,0,0,0.65)', margin: '0 0 4px', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: '600' }}>
-                {isTeacher ? '🎓 Teacher' : profile?.role === 'parent' ? '👨‍👩‍👧 Parent' : '📚 Learner'}
+              <p style={{ fontSize: '12px', color: '#6D28D9', margin: '0 0 4px', textTransform: 'uppercase', letterSpacing: '0.6px', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <Icon name={isTeacher ? 'cap' : profile?.role === 'parent' ? 'users' : 'book'} size={14} />
+                {isTeacher ? 'Teacher' : profile?.role === 'parent' ? 'Parent' : 'Learner'}
               </p>
               <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '20px' : '26px', fontWeight: '700', color: '#0B0B0B', margin: 0 }}>
-                Welcome back, {profile?.full_name?.split(' ')[0]} 👋
+                Welcome back, {profile?.full_name?.split(' ')[0]}
               </h1>
-              <p style={{ fontSize: '13px', color: 'rgba(0,0,0,0.65)', margin: '4px 0 0' }}>
-                {profile?.city && profile?.country ? `📍 ${profile.city}, ${profile.country}` : profile?.email}
+              <p style={{ fontSize: '13px', color: TEXT_MUTED, margin: '5px 0 0', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                {profile?.city && profile?.country ? (<><Icon name="pin" size={13} color={TEXT_MUTED} />{profile.city}, {profile.country}</>) : profile?.email}
               </p>
             </div>
           </div>
           {!isTeacher && (
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-              <Link to="/teachers" style={{ padding: '9px 16px', background: 'rgba(0,0,0,0.15)', color: '#0B0B0B', borderRadius: '8px', fontSize: '13px', textDecoration: 'none', fontWeight: '600', border: '1px solid rgba(0,0,0,0.3)' }}>
-                🔍 Find teachers
+              <Link to="/teachers" style={{ display: 'flex', alignItems: 'center', gap: '7px', padding: '9px 16px', background: PURPLE_TINT, color: '#6D28D9', borderRadius: '10px', fontSize: '13px', textDecoration: 'none', fontWeight: '700' }}>
+                <Icon name="search" size={16} /> Find teachers
               </Link>
-              <Link to="/sessions" style={{ padding: '9px 16px', background: YELLOW, color: '#FFFFFF', borderRadius: '8px', fontSize: '13px', textDecoration: 'none', fontWeight: '700' }}>
-                🎥 Live sessions
+              <Link to="/sessions" style={{ display: 'flex', alignItems: 'center', gap: '7px', padding: '9px 16px', background: YELLOW, color: '#FFFFFF', borderRadius: '10px', fontSize: '13px', textDecoration: 'none', fontWeight: '700' }}>
+                <Icon name="video" size={16} color="#fff" /> Live sessions
               </Link>
             </div>
           )}
@@ -361,13 +365,13 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
   return (
     <div>
       {/* ── Attention hero ─────────────────────────────────────────── */}
-      <div style={{ position: 'relative', overflow: 'hidden', background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '20px', padding: '1.75rem', marginBottom: '1.25rem', boxShadow: '0 12px 32px rgba(0,0,0,0.22)' }}>
+      <div style={{ position: 'relative', overflow: 'hidden', background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '20px', padding: '1.75rem', marginBottom: '1.25rem', boxShadow: '0 10px 30px rgba(23,16,40,0.08)' }}>
         <div style={{ position: 'relative' }}>
           <div style={{ fontSize: '11px', fontWeight: '800', letterSpacing: '0.08em', textTransform: 'uppercase', color: YELLOW, marginBottom: '10px' }}>{hero.eyebrow}</div>
           <h2 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '24px', fontWeight: '700', color: '#0B0B0B', margin: '0 0 8px', lineHeight: 1.2, letterSpacing: '-0.01em', maxWidth: '520px' }}>{hero.title}</h2>
           {hero.isSession ? (
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: '#EDE9FE', border: '1px solid #DDD6FE', color: '#5B21B6', borderRadius: '10px', padding: '8px 14px', fontSize: '16px', fontWeight: '800', margin: '2px 0 18px' }}>
-              <span style={{ fontSize: '16px' }}>📅</span>{hero.sub}
+              <Icon name="calendar" size={16} color="#5B21B6" />{hero.sub}
             </div>
           ) : (
             <p style={{ fontSize: '14px', color: 'rgba(0,0,0,0.75)', margin: '0 0 18px', lineHeight: 1.6, maxWidth: '460px' }}>{hero.sub}</p>
@@ -393,7 +397,7 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
       {videoStatus === 'none' && (
         <div style={{ position: 'relative', overflow: 'hidden', background: 'linear-gradient(135deg, #6D28D9 0%, #5B21B6 100%)', borderRadius: '18px', padding: '1.5rem 1.6rem', marginBottom: '1.25rem', boxShadow: '0 10px 28px rgba(109,40,217,0.28)' }}>
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: '16px', flexWrap: 'wrap' }}>
-            <div style={{ width: '52px', height: '52px', borderRadius: '14px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '26px', background: 'rgba(255,255,255,0.16)' }}>🎥</div>
+            <div style={{ width: '52px', height: '52px', borderRadius: '14px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(255,255,255,0.16)', color: '#fff' }}><Icon name="video" size={26} /></div>
             <div style={{ flex: '1 1 280px', minWidth: 0 }}>
               <div style={{ fontSize: '11px', fontWeight: '800', letterSpacing: '0.08em', textTransform: 'uppercase', color: YELLOW, marginBottom: '8px' }}>Boost your bookings</div>
               <h3 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '19px', fontWeight: '700', color: '#fff', margin: '0 0 8px', lineHeight: 1.25 }}>Add a 30-second introductory video</h3>
@@ -465,7 +469,7 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
         const fmtB = (b) => new Date(b.created_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })
         const filteredB = q ? recentBookings.filter(b => `${b.subject || 'private session'} ${fmtB(b)} ${b.status || ''}`.toLowerCase().includes(q)) : recentBookings
         return (
-        <SectionCard title="Recent bookings" icon="📅">
+        <SectionCard title="Recent bookings" icon="calendar">
           <input value={bookingSearch} onChange={e => setBookingSearch(e.target.value)} placeholder="Search by subject, date or status…"
             style={{ width: '100%', boxSizing: 'border-box', padding: '10px 14px', border: '1px solid #E2E8F0', borderRadius: '10px', fontSize: '13px', color: '#0B0B0B', background: '#fff', outline: 'none', fontFamily: 'inherit' }} />
           <div style={{ maxHeight: '280px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '10px' }}>
@@ -653,7 +657,7 @@ function TeacherEarnings({ userId }) {
 
   return (
     <div>
-      <SectionCard title="Earnings overview" icon="💰" color="linear-gradient(135deg, #4B5563 0%, #6B7280 100%)">
+      <SectionCard title="Earnings overview" icon="wallet" color="linear-gradient(135deg, #4B5563 0%, #6B7280 100%)">
         <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: '10px', marginBottom: earnings && bookings.length > 0 ? '1.25rem' : 0 }}>
           {[
             ['Gross earnings', `GH₵ ${(earnings?.totalGross || 0).toFixed(2)}`, '#0B0B0B', GREY_BG],
@@ -735,7 +739,7 @@ function TeacherBioSection({ userId }) {
   }
 
   return (
-    <SectionCard title="About me" icon="✏️">
+    <SectionCard title="About me" icon="edit">
       <StatusMessage message={message} onClose={() => setMessage('')} />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
         <div>
@@ -808,7 +812,7 @@ function TeacherDocuments({ userId }) {
   const statusStyle = (s) => ({ approved: { bg: '#F5F5F5', color: '#0B0B0B', label: '✓ Approved' }, declined: { bg: '#F5F5F5', color: '#6D28D9', label: '✗ Declined' }, pending: { bg: '#F5F5F5', color: '#0B0B0B', label: '⏳ Pending' } }[s] || { bg: GREY_BG, color: TEXT_MUTED, label: s })
 
   return (
-    <SectionCard title="ID & Background check" icon="🪪" color="linear-gradient(135deg, #4B5563 0%, #6B7280 100%)">
+    <SectionCard title="ID & Background check" icon="id" color="linear-gradient(135deg, #4B5563 0%, #6B7280 100%)">
       <StatusMessage message={message} onClose={() => setMessage('')} />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
         <div>
@@ -893,7 +897,7 @@ function Qualifications({ userId }) {
   }
 
   return (
-    <SectionCard title="Qualifications" icon="🎓" color="linear-gradient(135deg, #4B5563 0%, #6B7280 100%)">
+    <SectionCard title="Qualifications" icon="cap" color="linear-gradient(135deg, #4B5563 0%, #6B7280 100%)">
       <p style={{ fontSize: '13px', color: TEXT_MUTED, margin: '0 0 14px', lineHeight: 1.5 }}>
         🔒 Reviewed by Stuumo before the “Verified” badge shows on your public profile. Add your academic degrees and teaching certificates here.
       </p>
@@ -1007,7 +1011,7 @@ function PitchVideos({ userId, profile }) {
   }
 
   return (
-    <SectionCard title="Introductory video" icon="🎥">
+    <SectionCard title="Introductory video" icon="video">
       <p style={{ fontSize: '13px', color: TEXT_MUTED, margin: '0 0 14px', lineHeight: 1.5 }}>✨ A quick intro so learners can get a feel for you before booking. Our team reviews each video before it goes live on your profile.</p>
       <StatusMessage message={message} onClose={() => setMessage('')} />
       <div style={{ background: LIGHT_BLUE, borderRadius: '10px', padding: '10px 14px', marginBottom: '14px', fontSize: '13px', color: BLUE }}>
@@ -1084,7 +1088,7 @@ function AvailabilitySchedule({ userId }) {
   const slotsByDay = days.reduce((acc, day) => { acc[day] = slots.filter(s => s.day_of_week === day); return acc }, {})
 
   return (
-    <SectionCard title="Weekly availability" icon="📅" color="linear-gradient(135deg, #4B5563 0%, #6B7280 100%)">
+    <SectionCard title="Weekly availability" icon="calendar" color="linear-gradient(135deg, #4B5563 0%, #6B7280 100%)">
       <StatusMessage message={message} onClose={() => setMessage('')} />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '1.5rem' }}>
         <div>
@@ -1203,7 +1207,7 @@ function ReferCard({ userId, profile }) {
   const link = `${window.location.origin}/register?ref=${code}`
   const copy = (text, key) => { try { navigator.clipboard?.writeText(text) } catch (e) {} setCopied(key); setTimeout(() => setCopied(''), 1500) }
   return (
-    <SectionCard title="Refer & Earn" icon="🎁" color="linear-gradient(135deg, #6D28D9 0%, #5B21B6 100%)">
+    <SectionCard title="Refer & Earn" icon="gift" color="linear-gradient(135deg, #6D28D9 0%, #5B21B6 100%)">
       <p style={{ fontSize: '13px', color: TEXT_MUTED, margin: '0 0 14px', lineHeight: 1.6 }}>Invite friends to Stuumo. When they book their first session, you both earn a reward.</p>
       <div style={{ display: 'flex', gap: '10px', marginBottom: '14px' }}>
         {[['Invited', stats.total], ['Rewards earned', stats.earned]].map(([label, value]) => (

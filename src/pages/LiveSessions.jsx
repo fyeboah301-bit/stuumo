@@ -10,6 +10,7 @@ import {
   SHADOW_LG, SHADOW_XL, SHADOW_BLUE, SHADOW_YELLOW,
   TRANSITION, BORDER,
 } from '../styles/colors'
+import Icon from '../components/Icon'
 import NavBar from '../components/NavBar'
 import PublicNav from '../components/PublicNav'
 import Footer from '../components/Footer'
@@ -52,7 +53,7 @@ function Countdown({ targetDate }) {
   const t = useCountdown(targetDate)
   if (!t) return (
     <span style={{ fontSize: '12px', background: '#F5F5F5', color: '#0B0B0B', padding: '4px 12px', borderRadius: '50px', fontWeight: '800' }}>
-      🟢 Starting soon
+      Starting soon
     </span>
   )
   const pad = n => String(n).padStart(2, '0')
@@ -288,7 +289,7 @@ export default function LiveSessions() {
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem', marginBottom: !isTeacher ? '1.75rem' : 0, flexWrap: 'wrap' }}>
             <div>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#F5F5F5', border: '1px solid #E2E8F0', color: YELLOW, fontSize: '11px', fontWeight: '700', letterSpacing: '0.08em', textTransform: 'uppercase', padding: '4px 14px', borderRadius: '50px', marginBottom: '12px' }}>
-                🎥 {isTeacher ? 'Teacher dashboard' : `${upcomingSessions.length} upcoming session${upcomingSessions.length !== 1 ? 's' : ''}`}
+                <Icon name="video" size={16} style={{marginRight:7,verticalAlign:'-2px'}} />{isTeacher ? 'Teacher dashboard' : `${upcomingSessions.length} upcoming session${upcomingSessions.length !== 1 ? 's' : ''}`}
               </div>
               <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '28px' : '42px', color: '#0B0B0B', marginBottom: '8px', fontWeight: '700', letterSpacing: '-0.02em', lineHeight: '1.15' }}>
                 {isTeacher ? 'My Live Sessions' : 'Live Online Sessions'}
@@ -308,7 +309,7 @@ export default function LiveSessions() {
           {!isTeacher && (
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               <div style={{ flex: 1, minWidth: '220px', display: 'flex', alignItems: 'center', background: '#fff', borderRadius: '50px', padding: '0 16px', boxShadow: SHADOW_XL }}>
-                <span style={{ fontSize: '16px', marginRight: '8px' }}>🔍</span>
+                <Icon name="search" size={16} color={TEXT_MUTED} style={{ marginRight: '8px' }} />
                 <input
                   style={{ flex: 1, border: 'none', outline: 'none', fontSize: '14px', fontFamily: 'inherit', padding: '13px 0', color: TEXT, background: 'transparent' }}
                   placeholder="Search sessions, subjects, teachers..."
@@ -344,7 +345,7 @@ export default function LiveSessions() {
         {showForm && (
           <div style={{ background: '#fff', borderRadius: '20px', border: BORDER, overflow: 'hidden', marginBottom: '1.5rem', boxShadow: SHADOW_XL }}>
             <div style={{ background: '#F5F5F5', padding: '1.25rem 1.5rem', display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(0,0,0,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', flexShrink: 0 }}>🎥</div>
+              <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(0,0,0,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: '#fff' }}><Icon name="video" size={22} /></div>
               <div>
                 <h3 style={{ color: '#0B0B0B', fontSize: '16px', fontWeight: '700', margin: 0 }}>Create a new live session</h3>
                 <p style={{ color: 'rgba(0,0,0,0.7)', fontSize: '13px', margin: 0 }}>A video call room is auto-created</p>
@@ -386,7 +387,7 @@ export default function LiveSessions() {
                 </div>
               </div>
               <div style={{ background: LIGHT_BLUE, borderRadius: '12px', padding: '12px 16px', fontSize: '13px', color: BLUE, display: 'flex', alignItems: 'center', gap: '10px', border: '1px solid rgba(0,0,0,0.15)' }}>
-                <span style={{ fontSize: '18px', flexShrink: 0 }}>🎥</span>
+                <Icon name="video" size={18} color="#6D28D9" style={{ flexShrink: 0 }} />
                 A video call room will be automatically created for this session.
               </div>
               <button type="submit" style={{ padding: '14px', background: YELLOW, color: '#FFFFFF', border: 'none', borderRadius: '50px', fontSize: '15px', cursor: 'pointer', fontFamily: 'inherit', fontWeight: '800', boxShadow: SHADOW_YELLOW, transition: TRANSITION }}>
@@ -411,13 +412,13 @@ export default function LiveSessions() {
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: '15px', fontWeight: '700', color: TEXT, marginBottom: '3px' }}>{session.title}</div>
-                    <div style={{ fontSize: '12px', color: TEXT_MUTED }}>🕐 {session.start_time} – {session.end_time} · 👩‍🏫 {session.teachers?.profiles?.full_name}</div>
+                    <div style={{ fontSize: '12px', color: TEXT_MUTED }}>{session.start_time} – {session.end_time} · {session.teachers?.profiles?.full_name}</div>
                   </div>
                   <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexShrink: 0, flexWrap: 'wrap' }}>
                     <Countdown targetDate={`${session.session_date}T${session.start_time}`} />
                     {session.room_id && (
                       <Link to={`/call/${session.room_id}`} style={{ padding: '9px 18px', background: 'linear-gradient(135deg, #6D28D9 0%, #6D28D9 100%)', color: '#fff', borderRadius: '50px', fontSize: '13px', textDecoration: 'none', fontWeight: '800', boxShadow: '0 4px 12px rgba(0,0,0,0.15)' }}>
-                        🎥 Join
+                        <Icon name="video" size={14} color="#fff" style={{marginRight:6,verticalAlign:'-2px'}} />Join
                       </Link>
                     )}
                   </div>
@@ -428,7 +429,7 @@ export default function LiveSessions() {
         )}
 
         <div style={{ display: 'flex', gap: '4px', marginBottom: '1.25rem', background: '#fff', padding: '4px', borderRadius: '24px', border: BORDER, maxWidth: '100%', flexWrap: 'wrap', boxShadow: SHADOW_LG }}>
-          {[['upcoming', '📅 Upcoming', upcomingSessions.length], ['completed', '✓ Completed', completedSessions.length]].map(([key, label, count]) => (
+          {[['upcoming', 'Upcoming', upcomingSessions.length], ['completed', 'Completed', completedSessions.length]].map(([key, label, count]) => (
             <button key={key} onClick={() => setTab(key)}
               style={{ padding: '9px 22px', border: 'none', borderRadius: '50px', fontSize: '13px', cursor: 'pointer', fontFamily: 'inherit', background: tab === key ? '#6D28D9' : 'transparent', color: tab === key ? '#fff' : TEXT_MUTED, fontWeight: tab === key ? '700' : '400', display: 'flex', alignItems: 'center', gap: '7px', boxShadow: tab === key ? SHADOW_BLUE : 'none', transition: TRANSITION }}>
               {label}
@@ -469,7 +470,7 @@ export default function LiveSessions() {
           </div>
         ) : displayed.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '5rem 2rem', background: '#fff', borderRadius: '20px', border: BORDER, boxShadow: SHADOW_LG }}>
-            <div style={{ width: '72px', height: '72px', borderRadius: '50%', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '36px', margin: '0 auto 1rem' }}>📅</div>
+            <div style={{ width: '72px', height: '72px', borderRadius: '50%', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem', color: '#6D28D9' }}><Icon name="calendar" size={36} /></div>
             <h3 style={{ fontSize: '20px', fontWeight: '700', color: TEXT, marginBottom: '8px' }}>
               {isTeacher ? `No ${tab} sessions` : 'No sessions found'}
             </h3>
@@ -487,7 +488,7 @@ export default function LiveSessions() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
             {isParent && children.length === 0 && (
               <div style={{ background: '#fff', borderRadius: '16px', border: BORDER, padding: '14px 18px', display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', boxShadow: SHADOW_LG }}>
-                <span style={{ fontSize: '16px' }}>👶</span>
+                <Icon name="user" size={15} color="#6D28D9" />
                 <span style={{ fontSize: '13px', color: TEXT_MUTED }}>Add a child to your account to enrol them in live sessions.</span>
                 <Link to="/progress" style={{ fontSize: '13px', fontWeight: '800', color: BLUE, textDecoration: 'none' }}>Add a child →</Link>
               </div>
@@ -561,16 +562,16 @@ export default function LiveSessions() {
                               </div>
                             )}
                             <span style={{ fontSize: '13px', color: TEXT_MUTED, fontWeight: '600' }}>{session.teachers.profiles.full_name}</span>
-                            {avgRating && <span style={{ fontSize: '12px', color: '#0B0B0B', fontWeight: '700', background: '#F5F5F5', padding: '1px 7px', borderRadius: '50px' }}>⭐ {avgRating}</span>}
+                            {avgRating && <span style={{ fontSize: '12px', color: '#0B0B0B', fontWeight: '700', background: '#F5F5F5', padding: '1px 7px', borderRadius: '50px' }}><Icon name="star" size={11} color="#6D28D9" style={{marginRight:3,verticalAlign:'-1px'}} />{avgRating}</span>}
                           </div>
                         )}
                       </div>
 
                       <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', alignItems: 'center', marginBottom: '12px' }}>
-                        <span style={{ fontSize: '13px', color: TEXT_MUTED, fontWeight: '500' }}>🕐 {session.start_time} – {session.end_time}</span>
+                        <span style={{ fontSize: '13px', color: TEXT_MUTED, fontWeight: '500', display: 'inline-flex', alignItems: 'center', gap: '5px' }}><Icon name="clock" size={13} color={TEXT_MUTED} />{session.start_time} – {session.end_time}</span>
                         {isUpcoming && profile?.role === 'teacher' && <>
                           <span style={{ fontSize: '13px', color: TEXT_MUTED }}>·</span>
-                          <span style={{ fontSize: '13px', color: TEXT_MUTED, fontWeight: '500' }}>👥 {enrolledCount}/{session.max_spots} enrolled</span>
+                          <span style={{ fontSize: '13px', color: TEXT_MUTED, fontWeight: '500', display: 'inline-flex', alignItems: 'center', gap: '5px' }}><Icon name="users" size={13} color={TEXT_MUTED} />{enrolledCount}/{session.max_spots} enrolled</span>
                         </>}
                       </div>
 
@@ -587,13 +588,13 @@ export default function LiveSessions() {
                             {canSeeLink && session.room_id && (
                               <Link to={`/call/${session.room_id}`}
                                 style={{ padding: '10px 20px', background: 'linear-gradient(135deg, #6D28D9 0%, #6D28D9 100%)', color: '#fff', borderRadius: '50px', fontSize: '13px', fontWeight: '800', textDecoration: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', transition: TRANSITION }}>
-                                🎥 Join call
+                                <Icon name="video" size={14} color="#fff" style={{marginRight:6,verticalAlign:'-2px'}} />Join call
                               </Link>
                             )}
                             {!isTeacher && isParent && !pickerOpen && eligibleKids.length > 0 && (
                               <button onClick={() => openPicker(session)} disabled={isFull}
                                 style={{ padding: '10px 20px', background: isFull ? GREY_BG : YELLOW, color: isFull ? TEXT_MUTED : '#fff', border: 'none', borderRadius: '50px', fontSize: '13px', cursor: isFull ? 'not-allowed' : 'pointer', fontFamily: 'inherit', fontWeight: '800', boxShadow: !isFull ? SHADOW_YELLOW : 'none', transition: TRANSITION }}>
-                                {isFull ? 'Session full' : isEnrolled ? '➕ Enrol another child' : (isFree ? '🎓 Enrol a child' : `💳 Enrol a child · GH₵ ${session.price} each`)}
+                                {isFull ? 'Session full' : isEnrolled ? 'Enrol another child' : (isFree ? 'Enrol a child' : `Enrol a child · GH₵ ${session.price} each`)}
                               </button>
                             )}
                             {!isTeacher && isParent && pickerOpen && (
@@ -622,7 +623,7 @@ export default function LiveSessions() {
                             {!isTeacher && !isParent && !isEnrolled && (
                               <button onClick={() => enrollChildren(session, [user.id])} disabled={isFull || enrolling === session.id}
                                 style={{ padding: '10px 20px', background: isFull ? GREY_BG : YELLOW, color: isFull ? TEXT_MUTED : '#fff', border: 'none', borderRadius: '50px', fontSize: '13px', cursor: isFull ? 'not-allowed' : 'pointer', fontFamily: 'inherit', fontWeight: '800', boxShadow: !isFull ? SHADOW_YELLOW : 'none', transition: TRANSITION }}>
-                                {enrolling === session.id ? '⏳ Processing...' : isFull ? 'Session full' : isFree ? '🎓 Enroll free' : `💳 Enroll · GH₵ ${session.price}`}
+                                {enrolling === session.id ? 'Processing…' : isFull ? 'Session full' : isFree ? 'Enroll free' : `Enroll · GH₵ ${session.price}`}
                               </button>
                             )}
                             {isEnrolled && (
@@ -633,7 +634,7 @@ export default function LiveSessions() {
                       )}
 
                       {!isUpcoming && (
-                        <span style={{ fontSize: '12px', color: TEXT_MUTED, background: '#F5F5F5', padding: '5px 12px', borderRadius: '50px', fontWeight: '600' }}>✓ Session completed</span>
+                        <span style={{ fontSize: '12px', color: TEXT_MUTED, background: '#F5F5F5', padding: '5px 12px', borderRadius: '50px', fontWeight: '600' }}>Session completed</span>
                       )}
                     </div>
                   </div>
@@ -645,7 +646,7 @@ export default function LiveSessions() {
 
         {!isTeacher && !loading && displayed.length > 0 && (
           <div style={{ background: '#fff', borderRadius: '16px', padding: '1rem 1.25rem', marginTop: '1.25rem', border: BORDER, display: 'flex', gap: '12px', alignItems: 'flex-start', boxShadow: SHADOW_LG }}>
-            <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px', flexShrink: 0 }}>🔒</div>
+            <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: '#6D28D9' }}><Icon name="lock" size={18} /></div>
             <p style={{ fontSize: '13px', color: TEXT_MUTED, margin: 0, lineHeight: '1.7' }}>
               Video call links are only visible to enrolled students. Enroll to access the session link and join the class live.
             </p>

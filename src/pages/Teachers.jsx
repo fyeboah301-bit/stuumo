@@ -12,6 +12,7 @@ import {
   TEXT, TEXT_MUTED, GRADIENT_BLUE, SHADOW_LG, SHADOW_XL,
   SHADOW_BLUE, SHADOW_YELLOW, TRANSITION, BORDER,
 } from '../styles/colors'
+import Icon from '../components/Icon'
 import teacherImg from '../assets/images/teacher.png'
 
 const SUBJECTS = ['Mathematics', 'English', 'Physics', 'Chemistry', 'Biology', 'ICT', 'French', 'Economics', 'History', 'Geography']
@@ -278,7 +279,7 @@ export default function Teachers() {
             Search from verified, certificate-checked teachers across Ghana
           </p>
           <div style={{ background: '#fff', borderRadius: '16px', display: 'flex', alignItems: 'center', boxShadow: SHADOW_XL, overflow: 'hidden', maxWidth: '600px' }}>
-            <div style={{ padding: '0 16px', fontSize: '18px', color: TEXT_MUTED, flexShrink: 0 }}>🔍</div>
+            <div style={{ padding: '0 14px 0 16px', color: TEXT_MUTED, flexShrink: 0, display: 'flex' }}><Icon name="search" size={18} color={TEXT_MUTED} /></div>
             <input
               style={{ flex: 1, padding: '16px 0', border: 'none', fontSize: '15px', fontFamily: 'inherit', outline: 'none', color: TEXT, background: 'transparent' }}
               placeholder="Search by name, subject or city..."
@@ -323,7 +324,7 @@ export default function Teachers() {
               {isMobile && (
                 <button onClick={() => setShowMobileFilters(true)}
                   style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 16px', background: '#fff', border: BORDER, borderRadius: '50px', fontSize: '13px', cursor: 'pointer', fontFamily: 'inherit', fontWeight: '600', color: TEXT, boxShadow: '0 1px 4px rgba(0,0,0,0.06)' }}>
-                  ⚙ Filters {activeFilterCount > 0 && <span style={{ background: '#6D28D9', color: '#fff', borderRadius: '50%', width: '18px', height: '18px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', fontWeight: '800' }}>{activeFilterCount}</span>}
+                  <Icon name="settings" size={15} /> Filters {activeFilterCount > 0 && <span style={{ background: '#6D28D9', color: '#fff', borderRadius: '50%', width: '18px', height: '18px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', fontWeight: '800' }}>{activeFilterCount}</span>}
                 </button>
               )}
             </div>
@@ -348,7 +349,7 @@ export default function Teachers() {
               </div>
             ) : filtered.length === 0 ? (
               <div style={{ textAlign: 'center', padding: '5rem 2rem', background: '#fff', borderRadius: '20px', border: BORDER, boxShadow: SHADOW_LG }}>
-                <div style={{ fontSize: '52px', marginBottom: '1rem' }}>🔍</div>
+                <div style={{ marginBottom: '1rem', color: '#C4B5FD', display: 'flex', justifyContent: 'center' }}><Icon name="search" size={48} strokeWidth={1.5} /></div>
                 <h3 style={{ fontSize: '20px', fontWeight: '700', color: TEXT, marginBottom: '8px', letterSpacing: '-0.01em' }}>No teachers found</h3>
                 <p style={{ fontSize: '14px', color: TEXT_MUTED, marginBottom: '1.5rem' }}>Try adjusting your search or filters</p>
                 <button onClick={clearFilters}
@@ -404,7 +405,7 @@ function SubjectSelect({ value, onChange }) {
       <button onClick={() => { setOpen(o => !o); setQ('') }}
         style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', padding: '10px 16px', borderRadius: '12px', border: `1px solid ${value !== 'All' ? '#6D28D9' : GREY_LIGHT}`, background: '#fff', fontSize: '14px', color: TEXT, cursor: 'pointer', fontFamily: 'inherit', fontWeight: value !== 'All' ? '700' : '500' }}>
         <span style={{ display: 'flex', alignItems: 'center', gap: '8px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-          <span>🔍</span>{label}
+          <Icon name="search" size={15} color={TEXT_MUTED} />{label}
         </span>
         <span style={{ color: TEXT_MUTED, fontSize: '12px', transform: open ? 'rotate(180deg)' : 'none', transition: TRANSITION }}>▾</span>
       </button>
@@ -477,9 +478,9 @@ function TeacherCard({ teacher, selectedSubject, setSelectedSubject }) {
       <div style={{ padding: '1.5rem' }}>
         {(isVerifiedPro || isTopRated || isNew) && (
           <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '12px' }}>
-            {isVerifiedPro && <span style={{ fontSize: '11px', background: '#F5F5F5', color: '#0B0B0B', padding: '3px 10px', borderRadius: '50px', fontWeight: '800' }}>🏅 Verified Pro</span>}
-            {isTopRated && <span style={{ fontSize: '11px', background: '#F5F5F5', color: '#0B0B0B', padding: '3px 10px', borderRadius: '50px', fontWeight: '800' }}>⭐ Top Rated</span>}
-            {isNew && <span style={{ fontSize: '11px', background: '#F5F5F5', color: '#0B0B0B', padding: '3px 10px', borderRadius: '50px', fontWeight: '800' }}>✨ New</span>}
+            {isVerifiedPro && <span style={{ fontSize: '11px', background: '#F5F5F5', color: '#0B0B0B', padding: '3px 10px', borderRadius: '50px', fontWeight: '800' }}><Icon name="shield" size={11} style={{marginRight:4,verticalAlign:"-1px"}} />Verified Pro</span>}
+            {isTopRated && <span style={{ fontSize: '11px', background: '#F5F5F5', color: '#0B0B0B', padding: '3px 10px', borderRadius: '50px', fontWeight: '800' }}><Icon name="star" size={11} style={{marginRight:4,verticalAlign:"-1px"}} />Top Rated</span>}
+            {isNew && <span style={{ fontSize: '11px', background: '#F5F5F5', color: '#0B0B0B', padding: '3px 10px', borderRadius: '50px', fontWeight: '800' }}><Icon name="plus" size={11} style={{marginRight:4,verticalAlign:"-1px"}} />New</span>}
           </div>
         )}
         <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start', marginBottom: '14px' }}>
@@ -492,7 +493,7 @@ function TeacherCard({ teacher, selectedSubject, setSelectedSubject }) {
               </div>
             )}
             {teacher.is_verified && (
-              <div style={{ position: 'absolute', bottom: '2px', right: '2px', background: '#6D28D9', borderRadius: '50%', width: '22px', height: '22px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', border: '2px solid #fff', color: '#FFFFFF', fontWeight: '800' }}>✓</div>
+              <div style={{ position: 'absolute', bottom: '2px', right: '2px', background: '#6D28D9', borderRadius: '50%', width: '22px', height: '22px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', border: '2px solid #fff', color: '#FFFFFF' }}><Icon name="check" size={12} strokeWidth={3} /></div>
             )}
             {teacher.years_experience > 0 && (
               <div style={{ position: 'absolute', top: '-4px', right: '-4px', background: YELLOW, borderRadius: '50px', padding: '2px 7px', fontSize: '10px', fontWeight: '800', color: '#FFFFFF', border: '2px solid #fff', whiteSpace: 'nowrap' }}>
@@ -512,16 +513,16 @@ function TeacherCard({ teacher, selectedSubject, setSelectedSubject }) {
                 <span style={{ fontSize: '12px', color: '#0B0B0B', background: '#F5F5F5', padding: '3px 10px', borderRadius: '50px', fontWeight: '700', flexShrink: 0 }}>Free first lesson</span>
               )}
             </div>
-            <div style={{ fontSize: '13px', color: TEXT_MUTED, marginBottom: '8px' }}>📍 {teacher.profiles?.city}, {teacher.profiles?.country}</div>
+            <div style={{ fontSize: '13px', color: TEXT_MUTED, marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '5px' }}><Icon name="pin" size={13} color={TEXT_MUTED} />{teacher.profiles?.city}, {teacher.profiles?.country}</div>
             {avgRating && (
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px', flexWrap: 'wrap' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '4px', background: '#F5F5F5', padding: '3px 10px', borderRadius: '50px', border: '1px solid #E2E8F0' }}>
-                  <span style={{ fontSize: '13px' }}>⭐</span>
+                  <Icon name="star" size={13} color="#6D28D9" />
                   <span style={{ fontSize: '13px', fontWeight: '800', color: '#0B0B0B' }}>{avgRating}</span>
                   <span style={{ fontSize: '12px', color: '#0B0B0B' }}>({teacher.reviews.length})</span>
                 </div>
-                {approvedCerts.length > 0 && <span style={{ fontSize: '12px', color: TEXT_MUTED }}>📋 {approvedCerts.length} cert{approvedCerts.length !== 1 ? 's' : ''}</span>}
-                {teacher.pitch_videos?.some(v => v.status === 'approved' && !v.deleted_at) && <span style={{ fontSize: '12px', color: TEXT_MUTED }}>🎬 Video</span>}
+                {approvedCerts.length > 0 && <span style={{ fontSize: '12px', color: TEXT_MUTED, display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="clipboard" size={12} color={TEXT_MUTED} />{approvedCerts.length} cert{approvedCerts.length !== 1 ? 's' : ''}</span>}
+                {teacher.pitch_videos?.some(v => v.status === 'approved' && !v.deleted_at) && <span style={{ fontSize: '12px', color: TEXT_MUTED, display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="video" size={12} color={TEXT_MUTED} />Video</span>}
                 {teacher.languages?.length > 0 && <span style={{ fontSize: '12px', color: TEXT_MUTED }}>🗣 {teacher.languages.slice(0, 2).join(', ')}</span>}
               </div>
             )}

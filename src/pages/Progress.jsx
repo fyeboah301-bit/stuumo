@@ -8,6 +8,7 @@ import {
   SHADOW_LG, SHADOW_XL, SHADOW_BLUE, SHADOW_YELLOW,
   TRANSITION, BORDER,
 } from '../styles/colors'
+import Icon from '../components/Icon'
 import NavBar from '../components/NavBar'
 import Footer from '../components/Footer'
 import CreateChildForm from '../components/CreateChildForm'
@@ -124,7 +125,7 @@ export default function Progress() {
   const AddCard = () => (
     <div style={{ background: '#fff', borderRadius: '18px', border: BORDER, overflow: 'hidden', marginBottom: '1.5rem', boxShadow: SHADOW_LG }}>
       <div style={{ background: '#F5F5F5', padding: '1rem 1.25rem', display: 'flex', alignItems: 'center', gap: '10px' }}>
-        <span style={{ fontSize: '18px' }}>👶</span>
+        <Icon name="user" size={17} color="#6D28D9" />
         <div><h3 style={{ color: '#0B0B0B', fontSize: '14px', fontWeight: '700', margin: 0 }}>Add a child</h3>
           <p style={{ color: 'rgba(0,0,0,0.65)', fontSize: '12px', margin: '2px 0 0' }}>No extra login needed — you manage everything from here.</p></div>
       </div>
@@ -151,7 +152,7 @@ export default function Progress() {
             <button onClick={() => { setSelectedChild(null); setShowAdd(false) }} style={{ background: 'none', border: 'none', color: BLUE, fontSize: '13px', fontWeight: '700', cursor: 'pointer', fontFamily: 'inherit', padding: 0, marginBottom: '10px' }}>‹ All children</button>
           )}
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#EDE9FE', border: '1px solid #DDD6FE', color: '#5B21B6', fontSize: '11px', fontWeight: '700', letterSpacing: '0.08em', textTransform: 'uppercase', padding: '4px 14px', borderRadius: '50px', marginBottom: '10px' }}>
-            👨‍👩‍👧 My Children
+            <Icon name="users" size={13} /> My Children
           </div>
           <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '26px' : '34px', color: '#0B0B0B', margin: 0, fontWeight: '700', letterSpacing: '-0.02em', lineHeight: '1.15' }}>
             {selectedChild ? selectedChild.full_name : 'My Children'}
@@ -176,7 +177,7 @@ export default function Progress() {
           <>
             <AddCard />
             <div style={{ background: '#fff', borderRadius: '20px', border: BORDER, padding: '3.5rem 2rem', textAlign: 'center', boxShadow: SHADOW_LG }}>
-              <div style={{ width: '76px', height: '76px', borderRadius: '50%', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '36px', margin: '0 auto 1.1rem' }}>👨‍👩‍👧</div>
+              <div style={{ width: '76px', height: '76px', borderRadius: '50%', background: '#F2ECFD', color: '#6D28D9', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.1rem' }}><Icon name="users" size={34} strokeWidth={1.6} /></div>
               <h3 style={{ fontSize: '19px', fontWeight: '700', color: TEXT, marginBottom: '8px' }}>No children added yet</h3>
               <p style={{ fontSize: '14px', color: TEXT_MUTED, maxWidth: '340px', margin: '0 auto', lineHeight: '1.7' }}>Add your child above to start booking lessons and tracking their progress.</p>
             </div>
@@ -251,7 +252,7 @@ export default function Progress() {
                 <div style={{ marginBottom: '2rem' }}>
                   <SectionHead title="Sessions" count={data.bookings.length} />
                   {data.bookings.length === 0 ? (
-                    <Empty icon="📅" title="No sessions yet" desc="When a teacher accepts a booking for this child, it will appear here." />
+                    <Empty icon="calendar" title="No sessions yet" desc="When a teacher accepts a booking for this child, it will appear here." />
                   ) : (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                       {sortedBookings.map(b => {
@@ -265,12 +266,12 @@ export default function Progress() {
                             )}
                             <div style={{ flex: 1, minWidth: 0 }}>
                               <div style={{ fontSize: '15px', fontWeight: '700', color: TEXT, marginBottom: '3px' }}>{b.subject}</div>
-                              <div style={{ fontSize: '13px', color: TEXT_MUTED }}>👩‍🏫 {b.teachers?.profiles?.full_name}{b.session_date ? ` · 📅 ${fmtDate(b.session_date)}${b.start_time ? ' · ' + b.start_time : ''}` : ''}</div>
+                              <div style={{ fontSize: '13px', color: TEXT_MUTED }}>{b.teachers?.profiles?.full_name}{b.session_date ? ` · ${fmtDate(b.session_date)}${b.start_time ? ' · ' + b.start_time : ''}` : ''}</div>
                             </div>
                             {b.amount > 0 && (
                               <div style={{ textAlign: 'right', flexShrink: 0 }}>
                                 <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '16px', fontWeight: '700', color: BLUE }}>GH₵ {b.amount}</div>
-                                {b.payment_status === 'paid' && <div style={{ fontSize: '11px', color: '#0B0B0B', fontWeight: '700' }}>✅ Paid</div>}
+                                {b.payment_status === 'paid' && <div style={{ fontSize: '11px', color: '#16803D', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '4px' }}><Icon name="checkCircle" size={13} color="#16803D" />Paid</div>}
                               </div>
                             )}
                             <span style={{ fontSize: '12px', fontWeight: '700', color: sc.color, background: sc.bg, padding: '4px 12px', borderRadius: '50px', border: BORDER, textTransform: 'capitalize', flexShrink: 0 }}>{b.status}</span>
@@ -292,7 +293,7 @@ export default function Progress() {
                     )}
                   </div>
                   {data.assignments.length === 0 ? (
-                    <Empty icon="📝" title="No assignments yet" desc="Assignments, grades and teacher feedback will show here." />
+                    <Empty icon="doc" title="No assignments yet" desc="Assignments, grades and teacher feedback will show here." />
                   ) : (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                       {data.assignments.map(a => {
@@ -307,7 +308,7 @@ export default function Progress() {
                                 <h4 style={{ fontSize: '15px', fontWeight: '700', color: TEXT, margin: '0 0 4px' }}>{a.title}</h4>
                                 <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
                                   {a.subject && <span style={{ fontSize: '12px', background: LIGHT_BLUE, color: BLUE, padding: '2px 9px', borderRadius: '50px', fontWeight: '700' }}>{a.subject}</span>}
-                                  {a.due_date && <span style={{ fontSize: '12px', color: TEXT_MUTED }}>📅 Due {fmtDate(a.due_date)}</span>}
+                                  {a.due_date && <span style={{ fontSize: '12px', color: TEXT_MUTED, display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="calendar" size={12} color={TEXT_MUTED} />Due {fmtDate(a.due_date)}</span>}
                                 </div>
                               </div>
                               {isGraded ? (
@@ -318,7 +319,7 @@ export default function Progress() {
                               ) : sub ? (
                                 <span style={{ fontSize: '12px', background: '#F5F5F5', color: '#0B0B0B', padding: '4px 12px', borderRadius: '50px', fontWeight: '700', flexShrink: 0, border: BORDER }}>⏳ Awaiting grade</span>
                               ) : (
-                                <span style={{ fontSize: '12px', background: LIGHT_BLUE, color: BLUE, padding: '4px 12px', borderRadius: '50px', fontWeight: '700', flexShrink: 0 }}>📋 Pending</span>
+                                <span style={{ fontSize: '12px', background: LIGHT_BLUE, color: BLUE, padding: '4px 12px', borderRadius: '50px', fontWeight: '700', flexShrink: 0 }}><Icon name="clock" size={12} style={{marginRight:4,verticalAlign:"-1px"}} />Pending</span>
                               )}
                             </div>
                             {isGraded && scorePercent !== null && (
@@ -343,7 +344,7 @@ export default function Progress() {
                 <div>
                   <SectionHead title="Certificates" count={data.certificates.length} />
                   {data.certificates.length === 0 ? (
-                    <Empty icon="🏆" title="No certificates yet" desc={`${selectedChild.full_name} earns certificates by completing assignments and scoring 60% or above.`} />
+                    <Empty icon="trophy" title="No certificates yet" desc={`${selectedChild.full_name} earns certificates by completing assignments and scoring 60% or above.`} />
                   ) : (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                       {data.certificates.map(c => {
@@ -355,7 +356,7 @@ export default function Progress() {
                                 <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '16px', fontWeight: '700', color: '#0B0B0B' }}>Certificate of Completion</div>
                                 <div style={{ fontSize: '11px', color: 'rgba(0,0,0,0.6)', marginTop: '2px', fontWeight: '500' }}>Stuumo · Verified. Trusted.</div>
                               </div>
-                              <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: 'rgba(109,40,217,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', border: '1px solid rgba(109,40,217,0.3)' }}>🏆</div>
+                              <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: '#F2ECFD', color: '#6D28D9', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid #DDD6FE' }}><Icon name="trophy" size={22} /></div>
                             </div>
                             <div style={{ padding: '1.1rem 1.25rem' }}>
                               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: gc.bg, color: gc.color, padding: '4px 12px', borderRadius: '50px', fontSize: '12px', fontWeight: '800', marginBottom: '1rem' }}>
@@ -392,7 +393,7 @@ export default function Progress() {
 function Empty({ icon, title, desc }) {
   return (
     <div style={{ background: '#fff', borderRadius: '18px', border: `1px solid ${GREY_LIGHT}`, padding: '2.5rem 2rem', textAlign: 'center', boxShadow: SHADOW_LG }}>
-      <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px', margin: '0 auto 1rem' }}>{icon}</div>
+      <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: '#F2ECFD', color: '#6D28D9', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem' }}><Icon name={icon} size={28} strokeWidth={1.6} /></div>
       <h3 style={{ fontSize: '17px', fontWeight: '700', color: TEXT, marginBottom: '8px' }}>{title}</h3>
       <p style={{ fontSize: '14px', color: TEXT_MUTED, maxWidth: '340px', margin: '0 auto', lineHeight: '1.7' }}>{desc}</p>
     </div>

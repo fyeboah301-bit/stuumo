@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useNavigate } from 'react-router-dom'
 import { BLUE, YELLOW, DARK_BLUE, TRANSITION } from '../styles/colors'
+import Icon from './Icon'
 import NotificationBell from './NotificationBell'
 import Logo from './Logo'
 import { isNativeApp } from '../lib/platform'
@@ -58,22 +59,22 @@ export default function NavBar() {
   })
 
   const teacherLinks = [
-    { to: '/sessions',         label: 'Live sessions',     icon: '🎥' },
-    { to: '/booking-requests', label: 'Booking Requests',  icon: '📋' },
-    { to: '/messages',         label: 'Messages',          icon: '💬' },
-    { to: '/assignments',      label: 'Assignments',       icon: '📝' },
-    { to: '/dashboard',        label: 'My Dashboard',      icon: '👤' },
+    { to: '/sessions',         label: 'Live sessions',     icon: 'video' },
+    { to: '/booking-requests', label: 'Booking Requests',  icon: 'clipboard' },
+    { to: '/messages',         label: 'Messages',          icon: 'chat' },
+    { to: '/assignments',      label: 'Assignments',       icon: 'doc' },
+    { to: '/dashboard',        label: 'My Dashboard',      icon: 'user' },
   ]
 
   const learnerLinks = [
-    { to: '/teachers',     label: 'Find teachers',   icon: '🔍' },
-    { to: '/sessions',     label: 'Live sessions',   icon: '🎥' },
-    { to: '/booking',      label: 'Book a session',  icon: '📅' },
-    { to: '/messages',     label: 'Messages',        icon: '💬' },
-    { to: '/assignments',  label: 'Assignments',     icon: '📝' },
-    { to: '/certificates', label: 'Certificates',    icon: '📄' },
-    ...(profile?.role === 'parent' ? [{ to: '/progress', label: 'My Children', icon: '📈' }] : []),
-    { to: '/dashboard',    label: 'My Dashboard',    icon: '👤' },
+    { to: '/teachers',     label: 'Find teachers',   icon: 'search' },
+    { to: '/sessions',     label: 'Live sessions',   icon: 'video' },
+    { to: '/booking',      label: 'Book a session',  icon: 'calendar' },
+    { to: '/messages',     label: 'Messages',        icon: 'chat' },
+    { to: '/assignments',  label: 'Assignments',     icon: 'doc' },
+    { to: '/certificates', label: 'Certificates',    icon: 'doc' },
+    ...(profile?.role === 'parent' ? [{ to: '/progress', label: 'My Children', icon: 'chart' }] : []),
+    { to: '/dashboard',    label: 'My Dashboard',    icon: 'user' },
   ]
 
   const mobileLinks = profile?.role === 'teacher' ? teacherLinks : learnerLinks
@@ -124,7 +125,7 @@ export default function NavBar() {
                 </div>
               </div>
               <Link to="/dashboard" onClick={() => setMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '11px 10px', fontSize: '14px', color: '#0B0B0B', textDecoration: 'none', borderRadius: '10px', fontWeight: '600' }}>
-                <span style={{ fontSize: '16px' }}>👤</span> My Dashboard
+                <Icon name="user" size={17} /> My Dashboard
               </Link>
               <button
                 onClick={handleSignOut}
@@ -297,7 +298,7 @@ export default function NavBar() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', marginBottom: '12px' }}>
               {mobileLinks.map(({ to, label, icon }) => (
                 <Link key={to} to={to} style={mobileLinkStyle(to)} onClick={() => setMenuOpen(false)}>
-                  <span style={{ fontSize: '18px', flexShrink: 0 }}>{icon}</span>
+                  <Icon name={icon} size={19} color={isActive(to) ? '#6D28D9' : '#6B6676'} strokeWidth={isActive(to) ? 2 : 1.7} style={{ flexShrink: 0 }} />
                   <span>{label}</span>
                   {isActive(to) && <span style={{ marginLeft: 'auto', width: '6px', height: '6px', borderRadius: '50%', background: YELLOW, flexShrink: 0 }} />}
                 </Link>

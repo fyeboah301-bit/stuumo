@@ -8,6 +8,7 @@ import {
   TEXT, TEXT_MUTED, GRADIENT_BLUE, GRADIENT_HERO,
   SHADOW_LG, SHADOW_BLUE, TRANSITION, BORDER,
 } from '../styles/colors'
+import Icon from '../components/Icon'
 import NavBar from '../components/NavBar'
 import Footer from '../components/Footer'
 import usePageMeta from '../hooks/usePageMeta'
@@ -268,7 +269,7 @@ export default function Messages() {
           </h2>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', background: 'rgba(0,0,0,0.12)', borderRadius: '50px', padding: '0 14px', border: '1px solid rgba(0,0,0,0.2)' }}>
-          <span style={{ fontSize: '14px', marginRight: '8px', opacity: 0.7 }}>🔍</span>
+          <Icon name="search" size={15} color={TEXT_MUTED} style={{ marginRight: '8px' }} />
           <input
             style={{ flex: 1, padding: '9px 0', border: 'none', fontSize: '13px', fontFamily: 'inherit', outline: 'none', background: 'transparent', color: '#0B0B0B' }}
             placeholder="Search conversations..."
@@ -295,7 +296,7 @@ export default function Messages() {
           </div>
         ) : filteredConversations.length === 0 ? (
           <div style={{ padding: '3rem 1.5rem', textAlign: 'center' }}>
-            <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px', margin: '0 auto 1rem' }}>💬</div>
+            <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem', color: '#6D28D9' }}><Icon name="chat" size={28} /></div>
             {search ? (
               <>
                 <p style={{ fontSize: '14px', fontWeight: '600', color: TEXT, marginBottom: '6px' }}>No results</p>
@@ -380,16 +381,16 @@ export default function Messages() {
               <div style={{ fontSize: '15px', fontWeight: '700', color: '#0B0B0B', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', letterSpacing: '-0.01em' }}>
                 {getOtherPersonName(activeBooking)}
               </div>
-              <div style={{ fontSize: '12px', color: 'rgba(0,0,0,0.65)', marginTop: '1px' }}>📚 {activeBooking.subject}{childLabel(activeBooking) ? ` · for ${childLabel(activeBooking)}` : ''}</div>
+              <div style={{ fontSize: '12px', color: 'rgba(0,0,0,0.65)', marginTop: '1px', display: 'flex', alignItems: 'center', gap: '5px' }}><Icon name="book" size={12} color="rgba(0,0,0,0.65)" />{activeBooking.subject}{childLabel(activeBooking) ? ` · for ${childLabel(activeBooking)}` : ''}</div>
             </div>
             <div style={{ display: 'flex', gap: '6px', flexShrink: 0 }}>
               {activeBooking.room_id && (
                 <Link to={`/call/${activeBooking.room_id}`} style={{ padding: '7px 14px', background: '#6D28D9', color: '#FFFFFF', borderRadius: '50px', fontSize: '12px', textDecoration: 'none', fontWeight: '700', boxShadow: '0 2px 8px rgba(0,0,0,0.15)' }}>
-                  🎥 Call
+                  <Icon name="video" size={15} style={{marginRight:6,verticalAlign:'-2px'}} />Call
                 </Link>
               )}
               <Link to="/booking" style={{ padding: '7px 14px', background: 'rgba(0,0,0,0.12)', color: '#0B0B0B', borderRadius: '50px', fontSize: '12px', textDecoration: 'none', fontWeight: '600', border: '1px solid rgba(0,0,0,0.2)' }}>
-                📋 Booking
+                <Icon name="clipboard" size={15} style={{marginRight:6,verticalAlign:'-2px'}} />Booking
               </Link>
             </div>
           </div>
@@ -397,7 +398,7 @@ export default function Messages() {
           <div style={{ flex: 1, overflowY: 'auto', padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '2px', background: GREY_BG }}>
             {messages.length === 0 ? (
               <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '12px', padding: '3rem' }}>
-                <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '32px' }}>👋</div>
+                <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#6D28D9' }}><Icon name="chat" size={32} /></div>
                 <div style={{ textAlign: 'center' }}>
                   <p style={{ fontSize: '15px', fontWeight: '700', color: TEXT, marginBottom: '6px', letterSpacing: '-0.01em' }}>Say hello!</p>
                   <p style={{ fontSize: '13px', color: TEXT_MUTED, lineHeight: '1.6', margin: 0 }}>
@@ -452,7 +453,7 @@ export default function Messages() {
           </div>
 
           <div style={{ padding: '6px 1.25rem', background: '#F5F5F5', borderTop: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <span style={{ fontSize: '12px', flexShrink: 0 }}>🔒</span>
+            <Icon name="lock" size={12} color={TEXT_MUTED} style={{ flexShrink: 0 }} />
             <p style={{ fontSize: '11px', color: '#0B0B0B', margin: 0, fontWeight: '500' }}>
               Never share personal contact details. Keep all communication on Stuumo.
             </p>
@@ -460,7 +461,7 @@ export default function Messages() {
 
           {blockWarning && (
             <div style={{ margin: '0 1.25rem 0.5rem', padding: '10px 14px', background: '#FEF2F2', border: '1px solid #FECACA', borderRadius: '12px', fontSize: '13px', color: '#B91C1C', display: 'flex', justifyContent: 'space-between', gap: '10px', alignItems: 'flex-start' }}>
-              <span>🔒 {blockWarning}</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}><Icon name="lock" size={12} />{blockWarning}</span>
               <button onClick={() => setBlockWarning('')} style={{ background: 'none', border: 'none', color: '#B91C1C', cursor: 'pointer', fontSize: '16px', lineHeight: 1, padding: 0, flexShrink: 0 }}>×</button>
             </div>
           )}
@@ -485,7 +486,7 @@ export default function Messages() {
         </>
       ) : (
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: GREY_BG, gap: '16px', padding: '3rem' }}>
-          <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '36px' }}>💬</div>
+          <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#6D28D9' }}><Icon name="chat" size={36} /></div>
           <div style={{ textAlign: 'center' }}>
             <h3 style={{ fontSize: '18px', fontWeight: '700', color: TEXT, marginBottom: '8px', letterSpacing: '-0.01em' }}>Your messages</h3>
             {conversations.length > 0 ? (
