@@ -37,6 +37,15 @@ const ICONS = {
   clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></>,
   doc: <><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></>,
   heart: <><path d="M12 20s-7-4.6-9.3-9A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9.3 5c-2.3 4.4-9.3 9-9.3 9Z" /></>,
+  // subject-theme icons
+  grid: <><rect x="3" y="3" width="7.5" height="7.5" rx="1.5" /><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" /><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" /><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" /></>,
+  flask: <><path d="M9 3h6" /><path d="M10 3v5.3L5.2 17a2 2 0 0 0 1.8 3h10a2 2 0 0 0 1.8-3L14 8.3V3" /><path d="M7.3 14h9.4" /></>,
+  code: <><path d="m8 7-5 5 5 5" /><path d="m16 7 5 5-5 5" /></>,
+  coins: <><ellipse cx="12" cy="6" rx="7" ry="3" /><path d="M5 6v5c0 1.7 3.1 3 7 3s7-1.3 7-3V6" /><path d="M5 11v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5" /></>,
+  briefcase: <><rect x="3" y="7" width="18" height="13" rx="2.5" /><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V7" /><path d="M3 12.5h18" /></>,
+  globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3c2.6 2.5 4 5.7 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.7-4-9s1.4-6.5 4-9Z" /></>,
+  palette: <><path d="M12 3a9 9 0 0 0 0 18 2 2 0 0 0 1.9-2.6c-.2-.5-.1-1.1.3-1.5.3-.4.8-.6 1.3-.6H17a4 4 0 0 0 4-4c0-3.9-4-7.3-9-7.3Z" /><circle cx="7.8" cy="11" r="1" /><circle cx="12" cy="7.8" r="1" /><circle cx="16.2" cy="11" r="1" /></>,
+  gear: <><circle cx="12" cy="12" r="3.2" /><path d="M12 2.5v2.8M12 18.7v2.8M4.2 4.2l2 2M17.8 17.8l2 2M2.5 12h2.8M18.7 12h2.8M4.2 19.8l2-2M17.8 6.2l2-2" /></>,
 }
 
 export default function Icon({ name, size = 20, color = 'currentColor', strokeWidth = 1.7, style, className }) {
