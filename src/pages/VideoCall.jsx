@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef, useCallback } from 'react'
 import Logo from '../components/Logo'
+import Icon from '../components/Icon'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../lib/supabase'
@@ -72,12 +73,12 @@ function ParticipantTile({ participant, isLocal, tick, isScreen = false }) {
       {!isLocal && !isScreen && <audio ref={audioRef} autoPlay />}
       {camOff && (
         <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ width: '72px', height: '72px', borderRadius: '50%', background: 'linear-gradient(135deg,#6D28D9,#5B21B6)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px', fontWeight: '800', color: '#fff' }}>{isScreen ? '🖥️' : initial}</div>
+          <div style={{ width: '72px', height: '72px', borderRadius: '50%', background: 'linear-gradient(135deg,#6D28D9,#5B21B6)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '800', color: '#fff' }}>{isScreen ? <Icon name="monitor" size={30} color="#fff" /> : initial}</div>
         </div>
       )}
       <div style={{ position: 'absolute', left: '10px', bottom: '10px', display: 'flex', alignItems: 'center', gap: '6px', background: 'rgba(0,0,0,0.55)', borderRadius: '50px', padding: '4px 10px' }}>
-        {isScreen && <span style={{ fontSize: '11px' }}>🖥️</span>}
-        {!isScreen && muted && <span style={{ fontSize: '11px' }}>🔇</span>}
+        {isScreen && <Icon name="monitor" size={12} color="#fff" />}
+        {!isScreen && muted && <Icon name="micOff" size={12} color="#fff" />}
         <span style={{ fontSize: '12px', color: '#fff', fontWeight: '600', maxWidth: '180px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{label}</span>
       </div>
     </div>
@@ -252,10 +253,10 @@ export default function VideoCall() {
     <div style={{ height: '100vh', background: '#0B0B0B', fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
 
       {/* HEADER */}
-      <div style={{ background: '#0B0B0B', padding: '0 1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '56px', flexShrink: 0, zIndex: 10 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+      <div style={{ background: '#0B0B0B', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', paddingTop: 'calc(env(safe-area-inset-top, 0px) + 12px)', paddingBottom: '12px', paddingLeft: 'max(16px, env(safe-area-inset-left, 0px))', paddingRight: 'max(16px, env(safe-area-inset-right, 0px))', flexShrink: 0, zIndex: 10, borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
           <Link to="/dashboard" style={{ display: 'inline-block', textDecoration: 'none', flexShrink: 0 }}>
-            <Logo variant="blue" height={28} />
+            <Logo variant="blue" height={22} />
           </Link>
           <div style={{ display: 'flex', alignItems: 'center', gap: '7px', background: 'rgba(109,40,217,0.15)', border: '1px solid rgba(109,40,217,0.3)', borderRadius: '50px', padding: '4px 12px' }}>
             <div style={{ width: '7px', height: '7px', borderRadius: '50%', background: status === 'connected' ? '#6D28D9' : '#6B7280', animation: status === 'connected' ? 'blink 1s ease-in-out infinite' : 'none', flexShrink: 0 }} />
@@ -263,26 +264,18 @@ export default function VideoCall() {
           </div>
           {status === 'connected' && (
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '50px', padding: '4px 12px' }}>
-              <span style={{ fontSize: '11px', color: '#6B7280', fontWeight: '600' }}>⏱</span>
+              <Icon name="clock" size={12} color="#6B7280" />
               <span style={{ fontSize: '12px', fontFamily: 'monospace', color: '#9CA3AF', fontWeight: '600', letterSpacing: '0.05em' }}>{formatTime(elapsed)}</span>
             </div>
           )}
         </div>
 
-        <div style={{ position: 'absolute', left: '50%', transform: 'translateX(-50%)', textAlign: 'center' }}>
-          <div style={{ fontSize: '12px', color: '#6B7280', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '1px' }}>Video Session</div>
-          <div style={{ fontSize: '11px', color: '#FFFFFF', fontFamily: 'monospace', letterSpacing: '0.04em', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '200px' }}>{roomId}</div>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            {profile?.avatar_url ? (
-              <img src={profile.avatar_url} alt="" style={{ width: '28px', height: '28px', borderRadius: '50%', objectFit: 'cover' }} />
-            ) : (
-              <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: '#141019', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: '800', color: '#FFFFFF' }}>{profile?.full_name?.charAt(0)}</div>
-            )}
-            <span style={{ fontSize: '13px', color: '#9CA3AF', fontWeight: '500', maxWidth: '100px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{profile?.full_name?.split(' ')[0]}</span>
-          </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+          {profile?.avatar_url ? (
+            <img src={profile.avatar_url} alt="" style={{ width: '30px', height: '30px', borderRadius: '50%', objectFit: 'cover' }} />
+          ) : (
+            <div style={{ width: '30px', height: '30px', borderRadius: '50%', background: '#141019', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: '800', color: '#FFFFFF' }}>{profile?.full_name?.charAt(0)}</div>
+          )}
           <button onClick={leave} style={{ padding: '8px 18px', background: '#6D28D9', color: '#FFFFFF', border: 'none', borderRadius: '50px', fontSize: '13px', cursor: 'pointer', fontFamily: 'inherit', fontWeight: '700', transition: TRANSITION, boxShadow: '0 2px 8px rgba(0,0,0,0.17)' }}>Leave call</button>
         </div>
       </div>
@@ -293,7 +286,7 @@ export default function VideoCall() {
         {status === 'locked' && (
           <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1.5rem' }}>
             <div style={{ background: '#111827', border: '1px solid #374151', borderRadius: '16px', padding: '1.75rem', maxWidth: '380px', textAlign: 'center' }}>
-              <div style={{ fontSize: '34px', marginBottom: '10px' }}>⏳</div>
+              <div style={{ marginBottom: '12px', display: 'flex', justifyContent: 'center', color: '#A78BFA' }}><Icon name="clock" size={34} /></div>
               <div style={{ fontSize: '17px', fontWeight: '700', color: '#fff', marginBottom: '8px' }}>The session isn’t open yet</div>
               <div style={{ fontSize: '14px', color: '#9CA3AF', lineHeight: 1.6, marginBottom: '18px' }}>Learners can join from <strong style={{ color: '#fff' }}>{gateStart ? new Date(gateStart.getTime() - 60 * 60 * 1000).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : 'one hour before the start'}</strong> — that’s one hour before it begins. Please come back then.</div>
               <button onClick={() => navigate(-1)} style={{ padding: '11px 22px', background: '#6D28D9', color: '#fff', border: 'none', borderRadius: '10px', fontSize: '14px', fontWeight: '700', cursor: 'pointer', fontFamily: 'inherit' }}>Go back</button>
@@ -303,7 +296,7 @@ export default function VideoCall() {
 
         {status === 'connecting' && (
           <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1.5rem' }}>
-            <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '32px', border: '1px solid rgba(255,255,255,0.15)' }}>🎥</div>
+            <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '32px', border: '1px solid rgba(255,255,255,0.15)', color: '#A78BFA' }}><Icon name="video" size={32} /></div>
             <div style={{ textAlign: 'center' }}>
               <div style={{ fontSize: '16px', fontWeight: '700', color: '#FFFFFF', marginBottom: '6px' }}>Connecting to session…</div>
               <div style={{ fontSize: '13px', color: '#6B7280' }}>Please allow camera and microphone access when prompted</div>
@@ -316,7 +309,7 @@ export default function VideoCall() {
 
         {status === 'error' && (
           <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1.25rem', padding: '2rem' }}>
-            <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'rgba(192,54,44,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px' }}>⚠️</div>
+            <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'rgba(192,54,44,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#F87171' }}><Icon name="x" size={30} strokeWidth={2.5} /></div>
             <div style={{ textAlign: 'center', maxWidth: '360px' }}>
               <div style={{ fontSize: '16px', fontWeight: '700', color: '#FFFFFF', marginBottom: '6px' }}>Couldn’t join the call</div>
               <div style={{ fontSize: '13px', color: '#9CA3AF', lineHeight: 1.6 }}>{errorMsg}</div>
@@ -346,26 +339,26 @@ export default function VideoCall() {
       {status === 'connected' && (
         <div style={{ background: '#0B0B0B', padding: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', flexShrink: 0 }}>
           <button onClick={toggleMic} title={micOn ? 'Mute' : 'Unmute'} style={ctrlStyle(!micOn)}>
-            <span style={{ fontSize: '18px' }}>{micOn ? '🎙️' : '🔇'}</span>
+            <Icon name={micOn ? 'mic' : 'micOff'} size={19} color="#fff" />
           </button>
           <button onClick={toggleCam} title={camOn ? 'Turn camera off' : 'Turn camera on'} style={ctrlStyle(!camOn)}>
-            <span style={{ fontSize: '18px' }}>{camOn ? '📹' : '🚫'}</span>
+            <Icon name={camOn ? 'video' : 'camOff'} size={19} color="#fff" />
           </button>
           {canScreenShare && (
             <button onClick={toggleScreen} title={screenOn ? 'Stop sharing' : 'Share screen'} style={{ ...ctrlStyle(false), background: screenOn ? '#6D28D9' : 'rgba(255,255,255,0.1)' }}>
-              <span style={{ fontSize: '18px' }}>🖥️</span>
+              <Icon name="monitor" size={19} color="#fff" />
             </button>
           )}
           <button onClick={leave} title="Leave" style={{ ...ctrlStyle(false), background: '#C0362C', width: 'auto', padding: '0 20px', gap: '8px' }}>
-            <span style={{ fontSize: '16px' }}>📞</span>
+            <Icon name="phone" size={17} color="#fff" />
             <span style={{ fontSize: '13px', color: '#fff', fontWeight: '700' }}>Leave</span>
           </button>
         </div>
       )}
 
       {/* PRIVACY BAR */}
-      <div style={{ background: '#0B0B0B', borderTop: '1px solid rgba(255,255,255,0.06)', padding: '6px 1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', flexShrink: 0 }}>
-        <span style={{ fontSize: '12px' }}>🔒</span>
+      <div style={{ background: '#0B0B0B', borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: '8px', paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 8px)', paddingLeft: 'max(16px, env(safe-area-inset-left, 0px))', paddingRight: 'max(16px, env(safe-area-inset-right, 0px))', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', flexShrink: 0 }}>
+        <Icon name="lock" size={12} color="#6B7280" style={{ flexShrink: 0 }} />
         <span style={{ fontSize: '11px', color: '#6B7280', fontWeight: '500' }}>Private &amp; secure · Never share personal contact details · Keep all communication on Stuumo</span>
       </div>
 
