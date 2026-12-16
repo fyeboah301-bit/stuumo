@@ -12,6 +12,7 @@ import {
 } from '../styles/colors'
 import Icon from '../components/Icon'
 import SubjectTile from '../components/SubjectTile'
+import { subjectTheme } from '../styles/subjectThemes'
 import NavBar from '../components/NavBar'
 import PublicNav from '../components/PublicNav'
 import Footer from '../components/Footer'
@@ -510,6 +511,7 @@ export default function LiveSessions() {
               const isUpcoming = session.session_date >= today
               const isFree = !session.price || session.price <= 0
               const avatar = session.teachers?.profiles?.avatar_url
+              const th = subjectTheme(session.subject)
 
               return (
                 <div key={session.id}
@@ -529,20 +531,12 @@ export default function LiveSessions() {
                   )}
 
                   <div style={{ padding: '1.3rem 1.5rem' }}>
-                    <div style={{ display: 'flex', gap: '13px', alignItems: 'center' }}>
-                      {avatar ? (
-                        <img src={avatar} alt="" style={{ width: '58px', height: '58px', borderRadius: '16px', objectFit: 'cover', flexShrink: 0, filter: isUpcoming ? 'none' : 'grayscale(0.5)' }} />
-                      ) : (
-                        <SubjectTile subject={session.subject} variant="tile" size={58} muted={!isUpcoming} />
-                      )}
+                    {/* Subject + topic */}
+                    <div style={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
+                      <SubjectTile subject={session.subject} variant="tile" size={56} muted={!isUpcoming} />
                       <div style={{ flex: 1, minWidth: 0 }}>
-                        <h4 style={{ fontSize: '17px', fontWeight: '800', color: TEXT, margin: 0, lineHeight: '1.25', letterSpacing: '-0.01em' }}>{session.title}</h4>
-                        {!isTeacher && session.teachers?.profiles?.full_name && (
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '7px', marginTop: '5px' }}>
-                            <span style={{ fontSize: '13px', color: TEXT_MUTED, fontWeight: '600' }}>{session.teachers.profiles.full_name}</span>
-                            {avgRating && <span style={{ fontSize: '12px', color: '#0B0B0B', fontWeight: '700', background: '#F5F5F5', padding: '1px 7px', borderRadius: '50px' }}><Icon name="star" size={11} color="#6D28D9" style={{marginRight:3,verticalAlign:'-1px'}} />{avgRating}</span>}
-                          </div>
-                        )}
+                        <div style={{ fontSize: '11px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.06em', color: isUpcoming ? th.color : TEXT_MUTED }}>{th.label}</div>
+                        <h4 style={{ fontSize: '17px', fontWeight: '800', color: TEXT, margin: '2px 0 0', lineHeight: '1.25', letterSpacing: '-0.01em' }}>{session.title}</h4>
                       </div>
                       {!isUpcoming ? (
                         <span style={{ fontSize: '12px', fontWeight: '800', color: '#6B7280', background: '#F5F5F5', padding: '4px 12px', borderRadius: '50px', flexShrink: 0 }}>Completed</span>
@@ -555,15 +549,26 @@ export default function LiveSessions() {
                         </div>
                       )}
                     </div>
-                    <div style={{ height: '1px', background: '#EFEDF4', margin: '13px 0 12px' }} />
+                    <div style={{ height: '1px', background: '#EFEDF4', margin: '14px 0 13px' }} />
 
-                      <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center', marginBottom: '12px' }}>
-                        {session.subject && <SubjectTile subject={session.subject} />}
-                        <span style={{ fontSize: '13px', color: TEXT_MUTED, fontWeight: '500', display: 'inline-flex', alignItems: 'center', gap: '5px' }}><Icon name="calendar" size={13} color={TEXT_MUTED} />{new Date(session.session_date).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })} · {session.start_time} – {session.end_time}</span>
-                        {isUpcoming && profile?.role === 'teacher' && <>
-                          <span style={{ fontSize: '13px', color: TEXT_MUTED }}>·</span>
-                          <span style={{ fontSize: '13px', color: TEXT_MUTED, fontWeight: '500', display: 'inline-flex', alignItems: 'center', gap: '5px' }}><Icon name="users" size={13} color={TEXT_MUTED} />{enrolledCount}/{session.max_spots} enrolled</span>
-                        </>}
+                      {/* Teacher + when */}
+                      <div style={{ display: 'flex', gap: '11px', alignItems: 'center', marginBottom: '12px' }}>
+                        {!isTeacher && session.teachers?.profiles?.full_name && (
+                          avatar ? (
+                            <img src={avatar} alt="" style={{ width: '40px', height: '40px', borderRadius: '12px', objectFit: 'cover', flexShrink: 0, filter: isUpcoming ? 'none' : 'grayscale(0.5)' }} />
+                          ) : (
+                            <div style={{ width: '40px', height: '40px', borderRadius: '12px', flexShrink: 0, background: GRADIENT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '15px', fontWeight: '800', color: '#fff' }}>{session.teachers.profiles.full_name.charAt(0)}</div>
+                          )
+                        )}
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          {!isTeacher && session.teachers?.profiles?.full_name && (
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '7px', marginBottom: '2px' }}>
+                              <span style={{ fontSize: '14px', color: TEXT, fontWeight: '700' }}>{session.teachers.profiles.full_name}</span>
+                              {avgRating && <span style={{ fontSize: '12px', color: '#0B0B0B', fontWeight: '700', background: '#F5F5F5', padding: '1px 7px', borderRadius: '50px' }}><Icon name="star" size={11} color="#6D28D9" style={{marginRight:3,verticalAlign:'-1px'}} />{avgRating}</span>}
+                            </div>
+                          )}
+                          <span style={{ fontSize: '12.5px', color: TEXT_MUTED, fontWeight: '500', display: 'inline-flex', alignItems: 'center', gap: '5px', flexWrap: 'wrap' }}><Icon name="calendar" size={13} color={TEXT_MUTED} />{new Date(session.session_date).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })} · {session.start_time} – {session.end_time}{isUpcoming && profile?.role === 'teacher' ? ` · ${enrolledCount}/${session.max_spots} enrolled` : ''}</span>
+                        </div>
                       </div>
 
                       {isUpcoming && (
