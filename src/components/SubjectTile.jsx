@@ -1,14 +1,28 @@
 import Icon from './Icon'
 import { subjectTheme } from '../styles/subjectThemes'
 
-// Soft tinted subject tag — pale group tint + group icon + subject name (Option C).
-// Reusable on session cards, booking cards, anywhere a subject appears.
-export default function SubjectTile({ subject, size = 12 }) {
+// Subject theming (Option C — soft tinted).
+//  variant="tag"  (default): pale pill with group icon + subject name
+//  variant="tile":           pale square with just the group icon (for cards that already show the subject as a title)
+export default function SubjectTile({ subject, variant = 'tag', size, muted = false }) {
   if (!subject) return null
   const th = subjectTheme(subject)
+  const bg = muted ? '#F1F0F3' : th.tint
+  const fg = muted ? '#9A94A6' : th.color
+
+  if (variant === 'tile') {
+    const s = size || 46
+    return (
+      <div style={{ width: `${s}px`, height: `${s}px`, borderRadius: '13px', flexShrink: 0, background: bg, color: fg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <Icon name={th.icon} size={Math.round(s * 0.5)} color={fg} strokeWidth={1.9} />
+      </div>
+    )
+  }
+
+  const fs = size || 12
   return (
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', background: th.tint, color: th.color, padding: '3px 11px 3px 8px', borderRadius: '50px', fontWeight: '700', fontSize: `${size}px`, lineHeight: 1.4 }}>
-      <Icon name={th.icon} size={size + 2} color={th.color} strokeWidth={1.9} />
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', background: bg, color: fg, padding: '3px 11px 3px 8px', borderRadius: '50px', fontWeight: '700', fontSize: `${fs}px`, lineHeight: 1.4 }}>
+      <Icon name={th.icon} size={fs + 2} color={fg} strokeWidth={1.9} />
       {subject}
     </span>
   )

@@ -11,6 +11,7 @@ import {
 } from '../styles/colors'
 import Icon from '../components/Icon'
 import MultiSelectFilter from '../components/MultiSelectFilter'
+import SubjectTile from '../components/SubjectTile'
 import NavBar from '../components/NavBar'
 import Footer from '../components/Footer'
 import CreateChildForm from '../components/CreateChildForm'
@@ -617,10 +618,13 @@ export default function Booking() {
                     return (
                       <div key={booking.id} style={{ padding: '1.25rem 1.5rem', borderBottom: idx < tBookings.length - 1 ? BORDER : 'none', background: state.muted ? '#F5F5F5' : '#fff' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '10px', gap: '12px' }}>
-                          <div>
+                          <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start', minWidth: 0 }}>
+                            <SubjectTile subject={booking.subject} variant="tile" muted={state.muted} />
+                            <div style={{ minWidth: 0 }}>
                             <div style={{ fontSize: '16px', fontWeight: '700', color: state.muted ? TEXT_MUTED : TEXT }}>{booking.subject}</div>
                             {sessionWhen && <div style={{ fontSize: '13px', fontWeight: '700', color: state.muted ? TEXT_MUTED : BLUE, marginTop: '3px', display: 'flex', alignItems: 'center', gap: '5px' }}><Icon name="calendar" size={13} color={state.muted ? TEXT_MUTED : BLUE} />{sessionWhen}</div>}
                             <div style={{ fontSize: '12px', color: TEXT_MUTED, marginTop: '3px' }}>Requested {new Date(booking.created_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</div>
+                            </div>
                           </div>
                           <span style={{ fontSize: '12px', background: state.bg, color: state.color, padding: '4px 14px', borderRadius: '50px', fontWeight: '800', flexShrink: 0, whiteSpace: 'nowrap' }}>{state.label}</span>
                         </div>

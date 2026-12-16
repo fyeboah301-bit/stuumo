@@ -33,7 +33,8 @@ export const THEME = {
 
 export function subjectGroup(subject) {
   if (!subject) return 'default'
-  return SUBJECT_TO_GROUP[String(subject).trim().toLowerCase()] || 'default'
+  const first = String(subject).split(',')[0].trim().toLowerCase()
+  return SUBJECT_TO_GROUP[first] || 'default'
 }
 
 export function subjectTheme(subject) {
