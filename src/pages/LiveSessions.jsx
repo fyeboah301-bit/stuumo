@@ -528,35 +528,34 @@ export default function LiveSessions() {
                     </div>
                   )}
 
-                  <div style={{ display: 'flex', alignItems: 'stretch' }}>
-                    {avatar ? (
-                      <img src={avatar} alt="" style={{ width: '84px', alignSelf: 'stretch', objectFit: 'cover', flexShrink: 0, filter: isUpcoming ? 'none' : 'grayscale(0.5)' }} />
-                    ) : (
-                      <SubjectTile subject={session.subject} variant="strip" size={84} muted={!isUpcoming} />
-                    )}
-
-                    <div style={{ flex: 1, minWidth: 0, padding: '1.1rem 1.25rem' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', marginBottom: '8px' }}>
-                        <h4 style={{ fontSize: '17px', fontWeight: '800', color: TEXT, margin: 0, flex: 1, minWidth: 0, lineHeight: '1.3', letterSpacing: '-0.01em' }}>{session.title}</h4>
-                        {!isUpcoming ? (
-                          <span style={{ fontSize: '12px', fontWeight: '800', color: '#6B7280', background: '#F5F5F5', padding: '4px 12px', borderRadius: '50px', flexShrink: 0 }}>Completed</span>
-                        ) : isFree ? (
-                          <span style={{ fontSize: '13px', fontWeight: '800', color: '#0B0B0B', background: '#F5F5F5', padding: '4px 12px', borderRadius: '50px', flexShrink: 0 }}>Free</span>
-                        ) : (
-                          <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                            <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '20px', fontWeight: '700', color: BLUE, letterSpacing: '-0.01em', lineHeight: 1 }}>GH₵ {session.price}</div>
-                            <div style={{ fontSize: '10px', color: TEXT_MUTED, marginTop: '2px' }}>per seat</div>
+                  <div style={{ padding: '1.3rem 1.5rem' }}>
+                    <div style={{ display: 'flex', gap: '13px', alignItems: 'center' }}>
+                      {avatar ? (
+                        <img src={avatar} alt="" style={{ width: '58px', height: '58px', borderRadius: '16px', objectFit: 'cover', flexShrink: 0, filter: isUpcoming ? 'none' : 'grayscale(0.5)' }} />
+                      ) : (
+                        <SubjectTile subject={session.subject} variant="tile" size={58} muted={!isUpcoming} />
+                      )}
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <h4 style={{ fontSize: '17px', fontWeight: '800', color: TEXT, margin: 0, lineHeight: '1.25', letterSpacing: '-0.01em' }}>{session.title}</h4>
+                        {!isTeacher && session.teachers?.profiles?.full_name && (
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '7px', marginTop: '5px' }}>
+                            <span style={{ fontSize: '13px', color: TEXT_MUTED, fontWeight: '600' }}>{session.teachers.profiles.full_name}</span>
+                            {avgRating && <span style={{ fontSize: '12px', color: '#0B0B0B', fontWeight: '700', background: '#F5F5F5', padding: '1px 7px', borderRadius: '50px' }}><Icon name="star" size={11} color="#6D28D9" style={{marginRight:3,verticalAlign:'-1px'}} />{avgRating}</span>}
                           </div>
                         )}
                       </div>
-
-                      {!isTeacher && session.teachers?.profiles?.full_name && (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '10px' }}>
-                          <span style={{ fontSize: '13px', color: TEXT_MUTED, fontWeight: '600' }}>{session.teachers.profiles.full_name}</span>
-                          {avgRating && <span style={{ fontSize: '12px', color: '#0B0B0B', fontWeight: '700', background: '#F5F5F5', padding: '1px 7px', borderRadius: '50px' }}><Icon name="star" size={11} color="#6D28D9" style={{marginRight:3,verticalAlign:'-1px'}} />{avgRating}</span>}
+                      {!isUpcoming ? (
+                        <span style={{ fontSize: '12px', fontWeight: '800', color: '#6B7280', background: '#F5F5F5', padding: '4px 12px', borderRadius: '50px', flexShrink: 0 }}>Completed</span>
+                      ) : isFree ? (
+                        <span style={{ fontSize: '13px', fontWeight: '800', color: '#0B0B0B', background: '#F5F5F5', padding: '4px 12px', borderRadius: '50px', flexShrink: 0 }}>Free</span>
+                      ) : (
+                        <div style={{ textAlign: 'right', flexShrink: 0 }}>
+                          <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '20px', fontWeight: '700', color: BLUE, letterSpacing: '-0.01em', lineHeight: 1 }}>GH₵ {session.price}</div>
+                          <div style={{ fontSize: '10px', color: TEXT_MUTED, marginTop: '2px' }}>per seat</div>
                         </div>
                       )}
-                      <div style={{ height: '1px', background: '#EFEDF4', margin: '2px 0 12px' }} />
+                    </div>
+                    <div style={{ height: '1px', background: '#EFEDF4', margin: '13px 0 12px' }} />
 
                       <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center', marginBottom: '12px' }}>
                         {session.subject && <SubjectTile subject={session.subject} />}
@@ -628,7 +627,6 @@ export default function LiveSessions() {
                       {!isUpcoming && (
                         <span style={{ fontSize: '12px', color: TEXT_MUTED, background: '#F5F5F5', padding: '5px 12px', borderRadius: '50px', fontWeight: '600' }}>Session completed</span>
                       )}
-                    </div>
                   </div>
                 </div>
               )
