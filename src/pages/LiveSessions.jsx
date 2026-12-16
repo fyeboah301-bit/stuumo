@@ -567,18 +567,21 @@ export default function LiveSessions() {
                               {avgRating && <span style={{ fontSize: '12px', color: '#0B0B0B', fontWeight: '700', background: '#F5F5F5', padding: '1px 7px', borderRadius: '50px' }}><Icon name="star" size={11} color="#6D28D9" style={{marginRight:3,verticalAlign:'-1px'}} />{avgRating}</span>}
                             </div>
                           )}
-                          <span style={{ fontSize: '12.5px', color: TEXT_MUTED, fontWeight: '500', display: 'inline-flex', alignItems: 'center', gap: '5px', flexWrap: 'wrap' }}><Icon name="calendar" size={13} color={TEXT_MUTED} />{new Date(session.session_date).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })} · {session.start_time} – {session.end_time}{isUpcoming && profile?.role === 'teacher' ? ` · ${enrolledCount}/${session.max_spots} enrolled` : ''}</span>
+                          <div style={{ fontSize: '12.5px', color: TEXT_MUTED, fontWeight: '500', display: 'flex', alignItems: 'flex-start', gap: '6px' }}>
+                            <Icon name="calendar" size={13} color={TEXT_MUTED} style={{ flexShrink: 0, marginTop: '2px' }} />
+                            <span style={{ minWidth: 0, lineHeight: 1.45 }}>{new Date(session.session_date).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })} · {session.start_time?.slice(0, 5)} – {session.end_time?.slice(0, 5)}{isUpcoming && profile?.role === 'teacher' ? ` · ${enrolledCount}/${session.max_spots} enrolled` : ''}</span>
+                          </div>
                         </div>
                       </div>
 
                       {isUpcoming && (
-                        <div style={{ marginBottom: '14px', maxWidth: '280px' }}>
+                        <div style={{ marginBottom: '14px' }}>
                           <SpotsMeter spotsLeft={spotsLeft} maxSpots={session.max_spots} />
                         </div>
                       )}
 
                       {isUpcoming && (
-                        <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
+                        <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap', paddingTop: '14px', borderTop: '1px solid #F1EFF6' }}>
                           <Countdown targetDate={`${session.session_date}T${session.start_time}`} />
                           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginLeft: 'auto' }}>
                             {canSeeLink && session.room_id && (
