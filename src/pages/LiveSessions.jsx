@@ -528,14 +528,14 @@ export default function LiveSessions() {
                     </div>
                   )}
 
-                  <div style={{ padding: '1.5rem', display: 'flex', gap: '1.25rem', alignItems: 'flex-start' }}>
+                  <div style={{ display: 'flex', alignItems: 'stretch' }}>
                     {avatar ? (
-                      <img src={avatar} alt="" style={{ width: '62px', height: '62px', borderRadius: '16px', objectFit: 'cover', flexShrink: 0, filter: isUpcoming ? 'none' : 'grayscale(0.5)' }} />
+                      <img src={avatar} alt="" style={{ width: '84px', alignSelf: 'stretch', objectFit: 'cover', flexShrink: 0, filter: isUpcoming ? 'none' : 'grayscale(0.5)' }} />
                     ) : (
-                      <SubjectTile subject={session.subject} variant="tile" size={62} muted={!isUpcoming} />
+                      <SubjectTile subject={session.subject} variant="strip" size={84} muted={!isUpcoming} />
                     )}
 
-                    <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ flex: 1, minWidth: 0, padding: '1.1rem 1.25rem' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', marginBottom: '8px' }}>
                         <h4 style={{ fontSize: '17px', fontWeight: '800', color: TEXT, margin: 0, flex: 1, minWidth: 0, lineHeight: '1.3', letterSpacing: '-0.01em' }}>{session.title}</h4>
                         {!isUpcoming ? (
@@ -550,17 +550,16 @@ export default function LiveSessions() {
                         )}
                       </div>
 
-                      <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '10px', alignItems: 'center' }}>
-                        {session.subject && <SubjectTile subject={session.subject} />}
-                        {!isTeacher && session.teachers?.profiles?.full_name && (
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                            <span style={{ fontSize: '13px', color: TEXT_MUTED, fontWeight: '600' }}>{session.teachers.profiles.full_name}</span>
-                            {avgRating && <span style={{ fontSize: '12px', color: '#0B0B0B', fontWeight: '700', background: '#F5F5F5', padding: '1px 7px', borderRadius: '50px' }}><Icon name="star" size={11} color="#6D28D9" style={{marginRight:3,verticalAlign:'-1px'}} />{avgRating}</span>}
-                          </div>
-                        )}
-                      </div>
+                      {!isTeacher && session.teachers?.profiles?.full_name && (
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '10px' }}>
+                          <span style={{ fontSize: '13px', color: TEXT_MUTED, fontWeight: '600' }}>{session.teachers.profiles.full_name}</span>
+                          {avgRating && <span style={{ fontSize: '12px', color: '#0B0B0B', fontWeight: '700', background: '#F5F5F5', padding: '1px 7px', borderRadius: '50px' }}><Icon name="star" size={11} color="#6D28D9" style={{marginRight:3,verticalAlign:'-1px'}} />{avgRating}</span>}
+                        </div>
+                      )}
+                      <div style={{ height: '1px', background: '#EFEDF4', margin: '2px 0 12px' }} />
 
-                      <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', alignItems: 'center', marginBottom: '12px' }}>
+                      <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center', marginBottom: '12px' }}>
+                        {session.subject && <SubjectTile subject={session.subject} />}
                         <span style={{ fontSize: '13px', color: TEXT_MUTED, fontWeight: '500', display: 'inline-flex', alignItems: 'center', gap: '5px' }}><Icon name="calendar" size={13} color={TEXT_MUTED} />{new Date(session.session_date).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })} · {session.start_time} – {session.end_time}</span>
                         {isUpcoming && profile?.role === 'teacher' && <>
                           <span style={{ fontSize: '13px', color: TEXT_MUTED }}>·</span>

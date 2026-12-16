@@ -10,6 +10,15 @@ export default function SubjectTile({ subject, variant = 'tag', size, muted = fa
   const bg = muted ? '#F1F0F3' : th.tint
   const fg = muted ? '#9A94A6' : th.color
 
+  if (variant === 'strip') {
+    const s = size || 84
+    return (
+      <div style={{ width: `${s}px`, alignSelf: 'stretch', flexShrink: 0, background: bg, color: fg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <Icon name={th.icon} size={Math.round(s * 0.4)} color={fg} strokeWidth={1.8} />
+      </div>
+    )
+  }
+
   if (variant === 'tile') {
     const s = size || 46
     return (
