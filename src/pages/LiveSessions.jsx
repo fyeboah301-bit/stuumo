@@ -12,7 +12,6 @@ import {
 } from '../styles/colors'
 import Icon from '../components/Icon'
 import SubjectTile from '../components/SubjectTile'
-import { subjectTheme } from '../styles/subjectThemes'
 import NavBar from '../components/NavBar'
 import PublicNav from '../components/PublicNav'
 import Footer from '../components/Footer'
@@ -408,14 +407,14 @@ export default function LiveSessions() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
               {myEnrolledSessions.map(session => (
                 <div key={session.id} style={{ background: '#fff', borderRadius: '16px', border: '2px solid #6D28D9', padding: '1rem 1.25rem', display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap', boxShadow: '0 4px 16px rgba(0,0,0,0.06)' }}>
-                  {(() => { const th = subjectTheme(session.subject); return (
-                  <div style={{ background: th.tint, borderRadius: '12px', padding: '10px 8px', textAlign: 'center', color: th.color, minWidth: '50px', flexShrink: 0 }}>
-                    <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '20px', fontWeight: '700', lineHeight: 1 }}>{new Date(session.session_date).getDate()}</div>
-                    <div style={{ fontSize: '9px', textTransform: 'uppercase', opacity: 0.85, marginTop: '3px' }}>{new Date(session.session_date).toLocaleString('default', { month: 'short' })}</div>
-                  </div>) })()}
+                  {(() => { const av = session.teachers?.profiles?.avatar_url; return av ? (
+                    <img src={av} alt="" style={{ width: '50px', height: '50px', borderRadius: '13px', objectFit: 'cover', flexShrink: 0 }} />
+                  ) : (
+                    <SubjectTile subject={session.subject} variant="tile" size={50} />
+                  ) })()}
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontSize: '15px', fontWeight: '700', color: TEXT, marginBottom: '3px' }}>{session.title}</div>
-                    <div style={{ fontSize: '12px', color: TEXT_MUTED, display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>{session.subject && <SubjectTile subject={session.subject} size={11} />}<span>{session.start_time} – {session.end_time} · {session.teachers?.profiles?.full_name}</span></div>
+                    <div style={{ fontSize: '15px', fontWeight: '700', color: TEXT, marginBottom: '4px' }}>{session.title}</div>
+                    <div style={{ fontSize: '12px', color: TEXT_MUTED, display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>{session.subject && <SubjectTile subject={session.subject} size={11} />}<span>{new Date(session.session_date).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })} · {session.start_time} – {session.end_time}</span></div>
                   </div>
                   <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexShrink: 0, flexWrap: 'wrap' }}>
                     <Countdown targetDate={`${session.session_date}T${session.start_time}`} />
@@ -511,7 +510,6 @@ export default function LiveSessions() {
               const isUpcoming = session.session_date >= today
               const isFree = !session.price || session.price <= 0
               const avatar = session.teachers?.profiles?.avatar_url
-              const th = subjectTheme(session.subject)
 
               return (
                 <div key={session.id}
@@ -531,11 +529,11 @@ export default function LiveSessions() {
                   )}
 
                   <div style={{ padding: '1.5rem', display: 'flex', gap: '1.25rem', alignItems: 'flex-start' }}>
-                    <div style={{ background: isUpcoming ? th.tint : 'linear-gradient(135deg, #9CA3AF, #6B7280)', borderRadius: '14px', padding: '12px 8px', textAlign: 'center', color: isUpcoming ? th.color : '#fff', minWidth: '58px', flexShrink: 0 }}>
-                      <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '24px', fontWeight: '700', lineHeight: 1 }}>{new Date(session.session_date).getDate()}</div>
-                      <div style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.07em', opacity: 0.85, marginTop: '3px' }}>{new Date(session.session_date).toLocaleString('default', { month: 'short' })}</div>
-                      <div style={{ fontSize: '9px', opacity: 0.65, marginTop: '2px' }}>{new Date(session.session_date).getFullYear()}</div>
-                    </div>
+                    {avatar ? (
+                      <img src={avatar} alt="" style={{ width: '62px', height: '62px', borderRadius: '16px', objectFit: 'cover', flexShrink: 0, filter: isUpcoming ? 'none' : 'grayscale(0.5)' }} />
+                    ) : (
+                      <SubjectTile subject={session.subject} variant="tile" size={62} muted={!isUpcoming} />
+                    )}
 
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', marginBottom: '8px' }}>
@@ -556,13 +554,6 @@ export default function LiveSessions() {
                         {session.subject && <SubjectTile subject={session.subject} />}
                         {!isTeacher && session.teachers?.profiles?.full_name && (
                           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                            {avatar ? (
-                              <img src={avatar} alt="" style={{ width: '22px', height: '22px', borderRadius: '50%', objectFit: 'cover' }} />
-                            ) : (
-                              <div style={{ width: '22px', height: '22px', borderRadius: '50%', background: GRADIENT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', fontWeight: '800', color: '#fff' }}>
-                                {session.teachers.profiles.full_name.charAt(0)}
-                              </div>
-                            )}
                             <span style={{ fontSize: '13px', color: TEXT_MUTED, fontWeight: '600' }}>{session.teachers.profiles.full_name}</span>
                             {avgRating && <span style={{ fontSize: '12px', color: '#0B0B0B', fontWeight: '700', background: '#F5F5F5', padding: '1px 7px', borderRadius: '50px' }}><Icon name="star" size={11} color="#6D28D9" style={{marginRight:3,verticalAlign:'-1px'}} />{avgRating}</span>}
                           </div>
@@ -570,7 +561,7 @@ export default function LiveSessions() {
                       </div>
 
                       <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', alignItems: 'center', marginBottom: '12px' }}>
-                        <span style={{ fontSize: '13px', color: TEXT_MUTED, fontWeight: '500', display: 'inline-flex', alignItems: 'center', gap: '5px' }}><Icon name="clock" size={13} color={TEXT_MUTED} />{session.start_time} – {session.end_time}</span>
+                        <span style={{ fontSize: '13px', color: TEXT_MUTED, fontWeight: '500', display: 'inline-flex', alignItems: 'center', gap: '5px' }}><Icon name="calendar" size={13} color={TEXT_MUTED} />{new Date(session.session_date).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })} · {session.start_time} – {session.end_time}</span>
                         {isUpcoming && profile?.role === 'teacher' && <>
                           <span style={{ fontSize: '13px', color: TEXT_MUTED }}>·</span>
                           <span style={{ fontSize: '13px', color: TEXT_MUTED, fontWeight: '500', display: 'inline-flex', alignItems: 'center', gap: '5px' }}><Icon name="users" size={13} color={TEXT_MUTED} />{enrolledCount}/{session.max_spots} enrolled</span>

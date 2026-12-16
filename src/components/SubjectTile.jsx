@@ -13,7 +13,7 @@ export default function SubjectTile({ subject, variant = 'tag', size, muted = fa
   if (variant === 'tile') {
     const s = size || 46
     return (
-      <div style={{ width: `${s}px`, height: `${s}px`, borderRadius: '13px', flexShrink: 0, background: bg, color: fg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ width: `${s}px`, height: `${s}px`, borderRadius: `${Math.round(s * 0.26)}px`, flexShrink: 0, background: bg, color: fg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <Icon name={th.icon} size={Math.round(s * 0.5)} color={fg} strokeWidth={1.9} />
       </div>
     )
