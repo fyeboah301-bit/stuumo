@@ -553,7 +553,7 @@ export default function LiveSessions() {
 
                       {/* Teacher + when */}
                       <div style={{ display: 'flex', gap: '11px', alignItems: 'center', marginBottom: '12px' }}>
-                        {!isTeacher && session.teachers?.profiles?.full_name && (
+                        {session.teachers?.profiles?.full_name && (
                           avatar ? (
                             <img src={avatar} alt="" style={{ width: '40px', height: '40px', borderRadius: '12px', objectFit: 'cover', flexShrink: 0, filter: isUpcoming ? 'none' : 'grayscale(0.5)' }} />
                           ) : (
@@ -561,7 +561,7 @@ export default function LiveSessions() {
                           )
                         )}
                         <div style={{ flex: 1, minWidth: 0 }}>
-                          {!isTeacher && session.teachers?.profiles?.full_name && (
+                          {session.teachers?.profiles?.full_name && (
                             <div style={{ display: 'flex', alignItems: 'center', gap: '7px', marginBottom: '2px' }}>
                               <span style={{ fontSize: '14px', color: TEXT, fontWeight: '700' }}>{session.teachers.profiles.full_name}</span>
                               {avgRating && <span style={{ fontSize: '12px', color: '#0B0B0B', fontWeight: '700', background: '#F5F5F5', padding: '1px 7px', borderRadius: '50px' }}><Icon name="star" size={11} color="#6D28D9" style={{marginRight:3,verticalAlign:'-1px'}} />{avgRating}</span>}
