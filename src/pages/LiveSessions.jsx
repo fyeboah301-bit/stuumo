@@ -535,7 +535,7 @@ export default function LiveSessions() {
                     <div style={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
                       <SubjectTile subject={session.subject} variant="tile" size={56} muted={!isUpcoming} />
                       <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontSize: '11px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.06em', color: isUpcoming ? th.color : TEXT_MUTED }}>{th.label}</div>
+                        <div style={{ fontSize: '11px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.06em', color: isUpcoming ? th.color : TEXT_MUTED }}>{session.subject || th.label}</div>
                         <h4 style={{ fontSize: '17px', fontWeight: '800', color: TEXT, margin: '2px 0 0', lineHeight: '1.25', letterSpacing: '-0.01em' }}>{session.title}</h4>
                       </div>
                       {!isUpcoming ? (
