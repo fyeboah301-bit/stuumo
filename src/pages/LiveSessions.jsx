@@ -527,10 +527,13 @@ export default function LiveSessions() {
               const minsToStart = (startDt - nowDt) / 60000
               const isLive = isUpcoming && nowDt >= startDt && nowDt <= endDt
               const bannerLive = isLive || (minsToStart > 0 && minsToStart <= 60)
+              const cdDays = Math.floor(minsToStart / 1440)
+              const cdHours = Math.floor(minsToStart / 60)
               const bannerBadge = isLive ? 'LIVE NOW'
                 : (minsToStart > 0 && minsToStart <= 60) ? `LIVE IN ${Math.max(1, Math.round(minsToStart))} MIN`
-                : (minsToStart > 0 && minsToStart <= 1440) ? 'STARTS TODAY'
-                : new Date(session.session_date).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }).toUpperCase()
+                : minsToStart <= 0 ? 'STARTING SOON'
+                : cdDays >= 1 ? `IN ${cdDays} DAY${cdDays > 1 ? 'S' : ''}`
+                : `IN ${cdHours} HR${cdHours > 1 ? 'S' : ''}`
 
               return (
                 <Fragment key={session.id}>
