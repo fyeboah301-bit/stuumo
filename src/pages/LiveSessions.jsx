@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Fragment } from 'react'
 import Logo from '../components/Logo'
 import { supabase } from '../lib/supabase'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
@@ -20,6 +20,14 @@ import heroImg from '../assets/images/hero.png'
 import usePageMeta from '../hooks/usePageMeta'
 
 const toMin = (t) => { const [h, m] = t.slice(0, 5).split(':').map(Number); return h * 60 + m }
+
+const shade = (hex, pct) => {
+  const n = parseInt(String(hex).replace('#', ''), 16)
+  const r = Math.round(((n >> 16) & 255) * (1 - pct))
+  const g = Math.round(((n >> 8) & 255) * (1 - pct))
+  const b = Math.round((n & 255) * (1 - pct))
+  return `rgb(${r}, ${g}, ${b})`
+}
 
 function useIsMobile() {
   const [isMobile, setIsMobile] = useState(window.innerWidth < 769)
@@ -263,8 +271,8 @@ export default function LiveSessions() {
   const today = new Date().toISOString().split('T')[0]
   const isTeacher = profile?.role === 'teacher'
   const isParent = profile?.role === 'parent'
-  const upcomingSessions = sessions.filter(s => s.session_date >= today)
-  const completedSessions = sessions.filter(s => s.session_date < today)
+  const upcomingSessions = sessions.filter(s => s.session_date >= today).sort((a, b) => (a.session_date + a.start_time).localeCompare(b.session_date + b.start_time))
+  const completedSessions = sessions.filter(s => s.session_date < today).sort((a, b) => (b.session_date + b.start_time).localeCompare(a.session_date + a.start_time))
   const baseSessions = tab === 'upcoming' ? upcomingSessions : completedSessions
   const allSubjects = [...new Set(sessions.map(s => s.subject).filter(Boolean))].sort()
 
@@ -496,7 +504,7 @@ export default function LiveSessions() {
                 <Link to="/progress" style={{ fontSize: '13px', fontWeight: '800', color: BLUE, textDecoration: 'none' }}>Add a child →</Link>
               </div>
             )}
-            {displayed.map(session => {
+            {displayed.map((session, idx) => {
               const enrolledCount = enrollmentCounts[session.id] || 0
               const spotsLeft = session.max_spots - enrolledCount
               const isFull = spotsLeft <= 0
@@ -512,9 +520,24 @@ export default function LiveSessions() {
               const isFree = !session.price || session.price <= 0
               const avatar = session.teachers?.profiles?.avatar_url
               const th = subjectTheme(session.subject)
+              const isHero = tab === 'upcoming' && idx === 0
+              const startDt = new Date(`${session.session_date}T${session.start_time}`)
+              const endDt = new Date(`${session.session_date}T${session.end_time}`)
+              const nowDt = new Date()
+              const minsToStart = (startDt - nowDt) / 60000
+              const isLive = isUpcoming && nowDt >= startDt && nowDt <= endDt
+              const bannerLive = isLive || (minsToStart > 0 && minsToStart <= 60)
+              const bannerBadge = isLive ? 'LIVE NOW'
+                : (minsToStart > 0 && minsToStart <= 60) ? `LIVE IN ${Math.max(1, Math.round(minsToStart))} MIN`
+                : (minsToStart > 0 && minsToStart <= 1440) ? 'STARTS TODAY'
+                : new Date(session.session_date).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }).toUpperCase()
 
               return (
-                <div key={session.id}
+                <Fragment key={session.id}>
+                {tab === 'upcoming' && idx === 1 && (
+                  <div style={{ fontSize: '11px', fontWeight: '800', color: TEXT_MUTED, textTransform: 'uppercase', letterSpacing: '0.08em', margin: '2px 2px 0' }}>More sessions</div>
+                )}
+                <div
                   style={{ background: '#fff', borderRadius: '20px', border: `1px solid ${isEnrolled ? '#6D28D9' : GREY_LIGHT}`, overflow: 'hidden', boxShadow: isEnrolled ? '0 4px 16px rgba(0,0,0,0.06)' : SHADOW_LG, transition: TRANSITION }}
                   onMouseEnter={e => { e.currentTarget.style.boxShadow = isEnrolled ? '0 8px 28px rgba(0,0,0,0.07)' : SHADOW_BLUE; e.currentTarget.style.transform = 'translateY(-2px)' }}
                   onMouseLeave={e => { e.currentTarget.style.boxShadow = isEnrolled ? '0 4px 16px rgba(0,0,0,0.06)' : SHADOW_LG; e.currentTarget.style.transform = 'translateY(0)' }}
@@ -530,25 +553,42 @@ export default function LiveSessions() {
                     </div>
                   )}
 
-                  <div style={{ padding: '1.3rem 1.5rem' }}>
-                    {/* Subject + topic */}
-                    <div style={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
-                      <SubjectTile subject={session.subject} variant="tile" size={56} muted={!isUpcoming} />
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontSize: '11px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.06em', color: isUpcoming ? th.color : TEXT_MUTED }}>{session.subject || th.label}</div>
-                        <h4 style={{ fontSize: '17px', fontWeight: '800', color: TEXT, margin: '2px 0 0', lineHeight: '1.25', letterSpacing: '-0.01em' }}>{session.title}</h4>
+                  {isHero && (
+                    <div style={{ position: 'relative', overflow: 'hidden', minHeight: '92px', display: 'flex', alignItems: 'flex-end', padding: '13px 1.5rem 12px', background: `linear-gradient(120deg, ${shade(th.color, 0.4)}, ${th.color} 78%)` }}>
+                      <div style={{ position: 'absolute', right: '-14px', top: '-18px', opacity: 0.16, pointerEvents: 'none' }}>
+                        <Icon name={th.icon} size={120} color="#fff" strokeWidth={1.4} />
                       </div>
-                      {!isUpcoming ? (
-                        <span style={{ fontSize: '12px', fontWeight: '800', color: '#6B7280', background: '#F5F5F5', padding: '4px 12px', borderRadius: '50px', flexShrink: 0 }}>Completed</span>
-                      ) : isFree ? (
-                        <span style={{ fontSize: '13px', fontWeight: '800', color: '#0B0B0B', background: '#F5F5F5', padding: '4px 12px', borderRadius: '50px', flexShrink: 0 }}>Free</span>
-                      ) : (
-                        <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                          <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '20px', fontWeight: '700', color: BLUE, letterSpacing: '-0.01em', lineHeight: 1 }}>GH₵ {session.price}</div>
-                          <div style={{ fontSize: '10px', color: TEXT_MUTED, marginTop: '2px' }}>per seat</div>
-                        </div>
-                      )}
+                      <div style={{ position: 'absolute', top: '13px', left: '1.5rem', display: 'flex', alignItems: 'center', gap: '6px', background: 'rgba(10,8,14,0.48)', color: '#fff', fontSize: '10.5px', fontWeight: '800', letterSpacing: '0.04em', padding: '5px 10px 5px 8px', borderRadius: '50px', border: '1px solid rgba(255,255,255,0.18)' }}>
+                        {bannerLive && <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#FB3B6B' }} />}{bannerBadge}
+                      </div>
+                      <div style={{ position: 'absolute', top: '13px', right: '1.5rem', fontSize: '10.5px', fontWeight: '800', letterSpacing: '0.03em', padding: '5px 11px', borderRadius: '50px', background: 'rgba(10,8,14,0.4)', color: '#fff', border: '1px solid rgba(255,255,255,0.18)' }}>
+                        {isFree ? 'FREE' : `GH₵ ${session.price}`}
+                      </div>
+                      <span style={{ fontSize: '11px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'rgba(255,255,255,0.92)', position: 'relative' }}>{session.subject || th.label}</span>
                     </div>
+                  )}
+                  <div style={{ padding: isHero ? '15px 1.5rem 1.3rem' : '1.3rem 1.5rem' }}>
+                    {isHero ? (
+                      <h4 style={{ fontSize: '21px', fontWeight: '800', color: TEXT, margin: 0, lineHeight: '1.2', letterSpacing: '-0.015em' }}>{session.title}</h4>
+                    ) : (
+                      <div style={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
+                        <SubjectTile subject={session.subject} variant="tile" size={56} muted={!isUpcoming} />
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <div style={{ fontSize: '11px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.06em', color: isUpcoming ? th.color : TEXT_MUTED }}>{session.subject || th.label}</div>
+                          <h4 style={{ fontSize: '17px', fontWeight: '800', color: TEXT, margin: '2px 0 0', lineHeight: '1.25', letterSpacing: '-0.01em' }}>{session.title}</h4>
+                        </div>
+                        {!isUpcoming ? (
+                          <span style={{ fontSize: '12px', fontWeight: '800', color: '#6B7280', background: '#F5F5F5', padding: '4px 12px', borderRadius: '50px', flexShrink: 0 }}>Completed</span>
+                        ) : isFree ? (
+                          <span style={{ fontSize: '13px', fontWeight: '800', color: '#0B0B0B', background: '#F5F5F5', padding: '4px 12px', borderRadius: '50px', flexShrink: 0 }}>Free</span>
+                        ) : (
+                          <div style={{ textAlign: 'right', flexShrink: 0 }}>
+                            <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '20px', fontWeight: '700', color: BLUE, letterSpacing: '-0.01em', lineHeight: 1 }}>GH₵ {session.price}</div>
+                            <div style={{ fontSize: '10px', color: TEXT_MUTED, marginTop: '2px' }}>per seat</div>
+                          </div>
+                        )}
+                      </div>
+                    )}
                     <div style={{ height: '1px', background: '#EFEDF4', margin: '14px 0 13px' }} />
 
                       {/* Teacher + when */}
@@ -574,7 +614,7 @@ export default function LiveSessions() {
                         </div>
                       </div>
 
-                      {isUpcoming && (
+                      {isUpcoming && isTeacher && (
                         <div style={{ marginBottom: '14px' }}>
                           <SpotsMeter spotsLeft={spotsLeft} maxSpots={session.max_spots} />
                         </div>
@@ -586,8 +626,8 @@ export default function LiveSessions() {
                           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginLeft: 'auto' }}>
                             {canSeeLink && session.room_id && (
                               <Link to={`/call/${session.room_id}`}
-                                style={{ padding: '10px 20px', background: 'linear-gradient(135deg, #6D28D9 0%, #6D28D9 100%)', color: '#fff', borderRadius: '50px', fontSize: '13px', fontWeight: '800', textDecoration: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', transition: TRANSITION }}>
-                                <Icon name="video" size={14} color="#fff" style={{marginRight:6,verticalAlign:'-2px'}} />Join call
+                                style={{ padding: '10px 20px', background: isLive ? 'linear-gradient(135deg, #E11D48 0%, #BE123C 100%)' : 'linear-gradient(135deg, #6D28D9 0%, #6D28D9 100%)', color: '#fff', borderRadius: '50px', fontSize: '13px', fontWeight: '800', textDecoration: 'none', boxShadow: isLive ? '0 4px 14px rgba(225,29,72,0.4)' : '0 4px 12px rgba(0,0,0,0.15)', transition: TRANSITION, display: 'inline-flex', alignItems: 'center' }}>
+                                {isLive ? <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#fff', marginRight: '7px' }} /> : <Icon name="video" size={14} color="#fff" style={{marginRight:6,verticalAlign:'-2px'}} />}{isLive ? 'LIVE · Join now' : 'Join call'}
                               </Link>
                             )}
                             {!isTeacher && isParent && !pickerOpen && eligibleKids.length > 0 && (
@@ -637,6 +677,7 @@ export default function LiveSessions() {
                       )}
                   </div>
                 </div>
+                </Fragment>
               )
             })}
           </div>
