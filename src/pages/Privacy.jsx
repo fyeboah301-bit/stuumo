@@ -5,13 +5,15 @@ export default function Privacy() {
     <LegalLayout
       title="Privacy Policy"
       subtitle="How Stuumo collects, uses, and protects your information — including information about children."
-      lastUpdated="October 10, 2026"
+      lastUpdated="December 24, 2026"
       metaTitle="Privacy Policy"
     >
       <LegalParagraph>
-        This Privacy Policy explains how Stuumo (“we”, “us”, or “our”) collects, uses, shares, and protects
-        personal information when you use our website, applications, and services (the “Platform”). By using
-        the Platform, you agree to the practices described here.
+        This Privacy Policy explains how Stuumo Technologies Limited, a company incorporated in the Republic
+        of Ghana (“Stuumo”, “we”, “us”, or “our”), collects, uses, shares, and protects personal information
+        when you use our website, applications, and services (the “Platform”). Stuumo Technologies Limited is
+        the data controller responsible for your personal information. By using the Platform, you agree to the
+        practices described here.
       </LegalParagraph>
 
       <LegalSection heading="1. Information we collect">
@@ -96,6 +98,18 @@ export default function Privacy() {
         <LegalParagraph>
           We may update this Policy from time to time. If we make material changes, we will take reasonable
           steps to notify you. The “Last updated” date above reflects the latest version.
+        </LegalParagraph>
+      </LegalSection>
+
+      <LegalSection heading="10. How to contact us">
+        <LegalParagraph>
+          Stuumo is operated by Stuumo Technologies Limited, a company incorporated in the Republic of Ghana,
+          which is the data controller for your personal information. If you have any questions about this
+          Policy, wish to exercise your rights, or want to raise a concern about how we handle your
+          information — including a child’s information — contact us at support@stuumo.com.
+        </LegalParagraph>
+        <LegalParagraph>
+          You also have the right to lodge a complaint with Ghana’s Data Protection Commission.
         </LegalParagraph>
       </LegalSection>
     </LegalLayout>

@@ -5,13 +5,13 @@ export default function Terms() {
     <LegalLayout
       title="Terms of Service"
       subtitle="The rules for using Stuumo. By creating an account or booking a session, you agree to these terms."
-      lastUpdated="October 10, 2026"
+      lastUpdated="December 24, 2026"
       metaTitle="Terms of Service"
     >
       <LegalParagraph>
         Welcome to Stuumo. These Terms of Service (the “Terms”) govern your access to and use of the
-        Stuumo website, applications, and services (together, the “Platform”), operated by Stuumo
-        (“Stuumo”, “we”, “us”, or “our”). Please read them carefully. If you do not agree, do not use the Platform.
+        Stuumo website, applications, and services (together, the “Platform”), operated by Stuumo Technologies
+        Limited, a company incorporated in the Republic of Ghana (“Stuumo”, “we”, “us”, or “our”). Please read them carefully. If you do not agree, do not use the Platform.
       </LegalParagraph>
 
       <LegalSection heading="1. Who we are and what Stuumo does">
@@ -125,9 +125,9 @@ export default function Terms() {
 
       <LegalSection heading="13. Governing law">
         <LegalParagraph>
-          These Terms are governed by the laws of the Republic of Ghana, without regard to conflict-of-law
-          rules, and the courts of Ghana have jurisdiction over any dispute arising from them. [Confirm the
-          registered entity name and any preferred dispute-resolution venue with counsel before launch.]
+          The Platform is operated by Stuumo Technologies Limited, a company incorporated in the Republic of
+          Ghana. These Terms are governed by the laws of the Republic of Ghana, without regard to conflict-of-law
+          rules, and the courts of Ghana have jurisdiction over any dispute arising from them.
         </LegalParagraph>
       </LegalSection>
     </LegalLayout>
