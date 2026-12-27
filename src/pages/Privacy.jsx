@@ -9,9 +9,9 @@ export default function Privacy() {
       metaTitle="Privacy Policy"
     >
       <LegalParagraph>
-        This Privacy Policy explains how Stuumo Technologies Limited, a company incorporated in the Republic
+        This Privacy Policy explains how Stuumo Technologies Limited Company, a company incorporated in the Republic
         of Ghana (“Stuumo”, “we”, “us”, or “our”), collects, uses, shares, and protects personal information
-        when you use our website, applications, and services (the “Platform”). Stuumo Technologies Limited is
+        when you use our website, applications, and services (the “Platform”). Stuumo Technologies Limited Company is
         the data controller responsible for your personal information. By using the Platform, you agree to the
         practices described here.
       </LegalParagraph>
@@ -103,7 +103,7 @@ export default function Privacy() {
 
       <LegalSection heading="10. How to contact us">
         <LegalParagraph>
-          Stuumo is operated by Stuumo Technologies Limited, a company incorporated in the Republic of Ghana,
+          Stuumo is operated by Stuumo Technologies Limited Company, a company incorporated in the Republic of Ghana,
           which is the data controller for your personal information. If you have any questions about this
           Policy, wish to exercise your rights, or want to raise a concern about how we handle your
           information — including a child’s information — contact us at support@stuumo.com.

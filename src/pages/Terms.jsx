@@ -11,7 +11,7 @@ export default function Terms() {
       <LegalParagraph>
         Welcome to Stuumo. These Terms of Service (the “Terms”) govern your access to and use of the
         Stuumo website, applications, and services (together, the “Platform”), operated by Stuumo Technologies
-        Limited, a company incorporated in the Republic of Ghana (“Stuumo”, “we”, “us”, or “our”). Please read them carefully. If you do not agree, do not use the Platform.
+        Limited Company, a company incorporated in the Republic of Ghana (“Stuumo”, “we”, “us”, or “our”). Please read them carefully. If you do not agree, do not use the Platform.
       </LegalParagraph>
 
       <LegalSection heading="1. Who we are and what Stuumo does">
@@ -125,7 +125,7 @@ export default function Terms() {
 
       <LegalSection heading="13. Governing law">
         <LegalParagraph>
-          The Platform is operated by Stuumo Technologies Limited, a company incorporated in the Republic of
+          The Platform is operated by Stuumo Technologies Limited Company, a company incorporated in the Republic of
           Ghana. These Terms are governed by the laws of the Republic of Ghana, without regard to conflict-of-law
           rules, and the courts of Ghana have jurisdiction over any dispute arising from them.
         </LegalParagraph>
