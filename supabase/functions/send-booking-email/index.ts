@@ -178,6 +178,7 @@ serve(async (req) => {
       },
       body: JSON.stringify({
         from: 'Stuumo <noreply@stuumo.com>',
+        reply_to: 'support@stuumo.com',
         to: emailTo,
         subject: emailSubject,
         html: emailHtml,

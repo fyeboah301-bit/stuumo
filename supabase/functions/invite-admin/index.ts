@@ -90,6 +90,7 @@ serve(async (req) => {
         headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           from: 'Stuumo <noreply@stuumo.com>',
+          reply_to: 'support@stuumo.com',
           to: [cleanEmail],
           subject: 'Your Stuumo admin access',
           html: inviteEmail(cleanName || 'there', ROLE_LABEL[role], inviteUrl),

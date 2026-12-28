@@ -38,6 +38,7 @@ serve(async (req) => {
         headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           from: 'Stuumo <noreply@stuumo.com>',
+          reply_to: 'support@stuumo.com',
           to: [email],
           subject: 'Action needed: resubmit a document on your Stuumo application',
           html: `
