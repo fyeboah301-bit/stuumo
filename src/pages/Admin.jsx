@@ -8,6 +8,7 @@ export default function Admin() {
   const [certificates, setCertificates] = useState([])
   const [teachers, setTeachers] = useState([])
   const [bookings, setBookings] = useState([])
+  const [emailById, setEmailById] = useState({})
   const [loading, setLoading] = useState(true)
   const [message, setMessage] = useState('')
   const [activeTab, setActiveTab] = useState('certificates')
@@ -15,9 +16,11 @@ export default function Admin() {
   useEffect(() => { fetchAll() }, [])
 
   const fetchAll = async () => {
-    const { data: certs } = await supabase.from('certificates').select('*, teachers (id, profiles (full_name, email))').order('uploaded_at', { ascending: false })
-    const { data: teacherData } = await supabase.from('teachers').select('*, profiles (full_name, email, city, country)')
+    const { data: certs } = await supabase.from('certificates').select('*, teachers (id, profiles (full_name))').order('uploaded_at', { ascending: false })
+    const { data: teacherData } = await supabase.from('teachers').select('*, profiles (full_name, city, country)')
     const { data: bookingData } = await supabase.from('bookings').select('*, profiles:client_id (full_name), teachers (id, profiles (full_name))').order('created_at', { ascending: false })
+    const { data: emailRows } = await supabase.from('admin_profile_emails').select('id, email')
+    setEmailById(Object.fromEntries((emailRows || []).map(r => [r.id, r.email])))
     setCertificates(certs || [])
     setTeachers(teacherData || [])
     setBookings(bookingData || [])
@@ -122,7 +125,7 @@ export default function Admin() {
                           {cert.status}
                         </span>
                       </div>
-                      <div style={{ fontSize: '13px', color: TEXT_MUTED }}>Teacher: {cert.teachers?.profiles?.full_name} · {cert.teachers?.profiles?.email}</div>
+                      <div style={{ fontSize: '13px', color: TEXT_MUTED }}>Teacher: {cert.teachers?.profiles?.full_name} · {emailById[cert.teachers?.id] || '—'}</div>
                       <div style={{ fontSize: '12px', color: '#9CA3AF', marginTop: '2px' }}>Uploaded: {new Date(cert.uploaded_at).toLocaleDateString()}</div>
                       <a href={cert.file_url} target="_blank" rel="noreferrer" style={{ fontSize: '12px', color: BLUE, marginTop: '4px', display: 'inline-block' }}>View certificate ↗</a>
                     </div>
@@ -152,7 +155,7 @@ export default function Admin() {
                         <div style={{ fontSize: '15px', fontWeight: '500' }}>{teacher.profiles?.full_name}</div>
                         {teacher.is_verified && <span style={{ fontSize: '11px', background: '#F5F5F5', color: '#0B0B0B', padding: '2px 8px', borderRadius: '20px' }}>✓ Verified</span>}
                       </div>
-                      <div style={{ fontSize: '13px', color: TEXT_MUTED }}>{teacher.profiles?.email} · {teacher.profiles?.city}, {teacher.profiles?.country}</div>
+                      <div style={{ fontSize: '13px', color: TEXT_MUTED }}>{emailById[teacher.id] || '—'} · {teacher.profiles?.city}, {teacher.profiles?.country}</div>
                       {teacher.subjects && <div style={{ fontSize: '12px', color: '#9CA3AF', marginTop: '2px' }}>{teacher.subjects.join(', ')}</div>}
                     </div>
                   </div>
