@@ -16,6 +16,7 @@ import { capturePageview } from './lib/analytics'
 const Home = lazy(() => import('./pages/Home'))
 const About = lazy(() => import('./pages/About'))
 const HowItWorks = lazy(() => import('./pages/HowItWorks'))
+const Support = lazy(() => import('./pages/Support'))
 const ForTeachers = lazy(() => import('./pages/ForTeachers'))
 const Login = lazy(() => import('./pages/Login'))
 const Register = lazy(() => import('./pages/Register'))
@@ -124,6 +125,7 @@ function AppRoutes() {
           <Route path="/register" element={<Register />} />
           <Route path="/about" element={<About />} />
           <Route path="/how-it-works" element={<HowItWorks />} />
+          <Route path="/support" element={<Support />} />
           <Route path="/for-teachers" element={<ForTeachers />} />
           <Route path="/teachers" element={<Teachers />} />
           <Route path="/teachers/:id" element={<TeacherProfile />} />

@@ -384,6 +384,9 @@ export default function Messages() {
               <div style={{ fontSize: '12px', color: 'rgba(0,0,0,0.65)', marginTop: '1px', display: 'flex', alignItems: 'center', gap: '5px' }}><Icon name="book" size={12} color="rgba(0,0,0,0.65)" />{activeBooking.subject}{childLabel(activeBooking) ? ` · for ${childLabel(activeBooking)}` : ''}</div>
             </div>
             <div style={{ display: 'flex', gap: '6px', flexShrink: 0 }}>
+              <Link to={`/support?topic=user&context=chat&ref=${activeBooking.id}`} title="Report" aria-label="Report" style={{ padding: '7px 10px', background: 'rgba(0,0,0,0.08)', color: '#0B0B0B', borderRadius: '50px', textDecoration: 'none', fontWeight: '600', border: '1px solid rgba(0,0,0,0.2)', display: 'flex', alignItems: 'center' }}>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 21V4m0 1 2-.6a7 7 0 0 1 5.5.8 7 7 0 0 0 5.5.8L19 6v9l-2 .4a7 7 0 0 1-5.5-.8 7 7 0 0 0-5.5-.8"/></svg>
+              </Link>
               {activeBooking.room_id && (
                 <Link to={`/call/${activeBooking.room_id}`} style={{ padding: '7px 14px', background: '#6D28D9', color: '#FFFFFF', borderRadius: '50px', fontSize: '12px', textDecoration: 'none', fontWeight: '700', boxShadow: '0 2px 8px rgba(0,0,0,0.15)' }}>
                   <Icon name="video" size={15} style={{marginRight:6,verticalAlign:'-2px'}} />Call

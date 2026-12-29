@@ -127,6 +127,9 @@ export default function NavBar() {
               <Link to="/dashboard" onClick={() => setMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '11px 10px', fontSize: '14px', color: '#0B0B0B', textDecoration: 'none', borderRadius: '10px', fontWeight: '600' }}>
                 <Icon name="user" size={17} /> My Dashboard
               </Link>
+              <Link to="/support" onClick={() => setMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '11px 10px', fontSize: '14px', color: '#0B0B0B', textDecoration: 'none', borderRadius: '10px', fontWeight: '600' }}>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M5 5l4.6 4.6M14.4 14.4 19 19M19 5l-4.6 4.6M9.6 14.4 5 19"/></svg> Help &amp; Support
+              </Link>
               <button
                 onClick={handleSignOut}
                 style={{ width: '100%', marginTop: '4px', padding: '11px', background: 'rgba(192,54,44,0.08)', color: '#C0362C', border: '1px solid rgba(192,54,44,0.2)', borderRadius: '10px', fontSize: '14px', cursor: 'pointer', fontFamily: 'inherit', fontWeight: '700' }}

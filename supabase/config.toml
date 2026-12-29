@@ -423,3 +423,9 @@ entrypoint = "./functions/send-booking-email/index.ts"
 # Specifies static files to be bundled with the function. Supports glob patterns.
 # For example, if you want to serve static HTML pages in your function:
 # static_files = [ "./functions/send-booking-email/*.html" ]
+
+[functions.submit-report]
+enabled = true
+verify_jwt = false
+import_map = "./functions/submit-report/deno.json"
+entrypoint = "./functions/submit-report/index.ts"
