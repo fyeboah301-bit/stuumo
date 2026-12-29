@@ -19,7 +19,7 @@ export default function Admin() {
     const { data: certs } = await supabase.from('certificates').select('*, teachers (id, profiles (full_name))').order('uploaded_at', { ascending: false })
     const { data: teacherData } = await supabase.from('teachers').select('*, profiles (full_name, city, country)')
     const { data: bookingData } = await supabase.from('bookings').select('*, profiles:client_id (full_name), teachers (id, profiles (full_name))').order('created_at', { ascending: false })
-    const { data: emailRows } = await supabase.from('admin_profile_emails').select('id, email')
+    const { data: emailRows } = await supabase.rpc('admin_profile_emails')
     setEmailById(Object.fromEntries((emailRows || []).map(r => [r.id, r.email])))
     setCertificates(certs || [])
     setTeachers(teacherData || [])
