@@ -19,7 +19,7 @@ export default function Account() {
   const isTeacher = role === 'teacher'
   const roleLabel = isTeacher ? 'Teacher' : role === 'parent' ? 'Parent' : 'Learner'
   const roleIcon = isTeacher ? 'cap' : role === 'parent' ? 'users' : 'book'
-  const editDest = isTeacher ? '/dashboard?section=profile' : '/dashboard'
+  const editDest = '/edit-profile'
 
   const handleLogout = async () => {
     setLoggingOut(true)

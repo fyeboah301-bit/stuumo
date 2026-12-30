@@ -18,6 +18,7 @@ const About = lazy(() => import('./pages/About'))
 const HowItWorks = lazy(() => import('./pages/HowItWorks'))
 const Support = lazy(() => import('./pages/Support'))
 const Account = lazy(() => import('./pages/Account'))
+const EditProfile = lazy(() => import('./pages/EditProfile'))
 const ForTeachers = lazy(() => import('./pages/ForTeachers'))
 const Login = lazy(() => import('./pages/Login'))
 const Register = lazy(() => import('./pages/Register'))
@@ -128,6 +129,7 @@ function AppRoutes() {
           <Route path="/how-it-works" element={<HowItWorks />} />
           <Route path="/support" element={<Support />} />
           <Route path="/account" element={<ProtectedRoute><Account /></ProtectedRoute>} />
+          <Route path="/edit-profile" element={<ProtectedRoute><EditProfile /></ProtectedRoute>} />
           <Route path="/for-teachers" element={<ForTeachers />} />
           <Route path="/teachers" element={<Teachers />} />
           <Route path="/teachers/:id" element={<TeacherProfile />} />

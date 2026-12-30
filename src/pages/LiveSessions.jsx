@@ -319,7 +319,7 @@ export default function LiveSessions() {
 
           {!isTeacher && (
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-              <div style={{ flex: 1, minWidth: '220px', display: 'flex', alignItems: 'center', background: '#fff', borderRadius: '50px', padding: '0 16px', boxShadow: SHADOW_XL }}>
+              <div style={{ flex: 1, minWidth: '220px', display: 'flex', alignItems: 'center', background: isNativeApp() ? '#F3F2F7' : '#fff', borderRadius: isNativeApp() ? '13px' : '50px', padding: '0 16px', boxShadow: isNativeApp() ? 'none' : SHADOW_XL }}>
                 <Icon name="search" size={16} color={TEXT_MUTED} style={{ marginRight: '8px' }} />
                 <input
                   style={{ flex: 1, border: 'none', outline: 'none', fontSize: '14px', fontFamily: 'inherit', padding: '13px 0', color: TEXT, background: 'transparent' }}
@@ -329,12 +329,12 @@ export default function LiveSessions() {
                 {search && <button onClick={() => setSearch('')} style={{ background: 'none', border: 'none', fontSize: '18px', color: TEXT_MUTED, cursor: 'pointer', padding: 0 }}>×</button>}
               </div>
               <select value={filterSubject} onChange={e => setFilterSubject(e.target.value)}
-                style={{ padding: '12px 16px', background: 'rgba(0,0,0,0.12)', border: '1px solid rgba(0,0,0,0.25)', borderRadius: '50px', fontSize: '13px', fontFamily: 'inherit', color: '#0B0B0B', cursor: 'pointer', outline: 'none' }}>
+                style={{ padding: '12px 16px', background: isNativeApp() ? '#F3F2F7' : 'rgba(0,0,0,0.12)', border: isNativeApp() ? '1px solid #ECEAF1' : '1px solid rgba(0,0,0,0.25)', borderRadius: isNativeApp() ? '12px' : '50px', fontSize: '13px', fontWeight: isNativeApp() ? '600' : '400', fontFamily: 'inherit', color: '#0B0B0B', cursor: 'pointer', outline: 'none' }}>
                 <option value="" style={{ color: '#0B0B0B', background: '#fff' }}>All subjects</option>
                 {allSubjects.map(s => <option key={s} value={s} style={{ color: '#0B0B0B', background: '#fff' }}>{s}</option>)}
               </select>
               <select value={filterPrice} onChange={e => setFilterPrice(e.target.value)}
-                style={{ padding: '12px 16px', background: 'rgba(0,0,0,0.12)', border: '1px solid rgba(0,0,0,0.25)', borderRadius: '50px', fontSize: '13px', fontFamily: 'inherit', color: '#0B0B0B', cursor: 'pointer', outline: 'none' }}>
+                style={{ padding: '12px 16px', background: isNativeApp() ? '#F3F2F7' : 'rgba(0,0,0,0.12)', border: isNativeApp() ? '1px solid #ECEAF1' : '1px solid rgba(0,0,0,0.25)', borderRadius: isNativeApp() ? '12px' : '50px', fontSize: '13px', fontWeight: isNativeApp() ? '600' : '400', fontFamily: 'inherit', color: '#0B0B0B', cursor: 'pointer', outline: 'none' }}>
                 <option value="all" style={{ color: '#0B0B0B', background: '#fff' }}>All prices</option>
                 <option value="free" style={{ color: '#0B0B0B', background: '#fff' }}>Free only</option>
                 <option value="paid" style={{ color: '#0B0B0B', background: '#fff' }}>Paid only</option>

@@ -102,7 +102,7 @@ export default function Dashboard() {
     <div style={{ minHeight: '100vh', background: '#F5F5F5', fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
       {!isNativeApp() && <NavBar />}
 
-      <div style={{ background: '#FFFFFF', borderBottom: '1px solid #E2E8F0', padding: isNativeApp() ? 'calc(env(safe-area-inset-top, 0px) + 16px) 20px 18px' : (isMobile ? '1.5rem 1rem' : '2rem 2rem'), position: 'relative' }}>
+      <div style={{ background: '#FFFFFF', borderBottom: '1px solid #E2E8F0', padding: isNativeApp() ? 'calc(env(safe-area-inset-top, 0px) + 16px) 20px 18px' : (isMobile ? '1.5rem 1rem' : '2rem 2rem'), position: isNativeApp() ? 'sticky' : 'relative', top: 0, zIndex: 20 }}>
         {isNativeApp() && (
           <button onClick={() => navigate('/account')} aria-label="Account" style={{ position: 'absolute', top: 'calc(env(safe-area-inset-top, 0px) + 12px)', right: '18px', width: '44px', height: '44px', borderRadius: '50%', border: 'none', padding: 0, background: 'transparent', cursor: 'pointer', zIndex: 3 }}>
             {profile?.avatar_url
@@ -289,6 +289,7 @@ function AvatarUpload({ userId, currentUrl, initial, onUpdate, role, pendingUrl 
 function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
   const [stats, setStats] = useState({ totalBookings: 0, pendingBookings: 0, totalEarned: 0, pendingPayout: 0, totalStudents: 0, avgRating: null, reviewCount: 0 })
   const [recentBookings, setRecentBookings] = useState([])
+  const [earningsByMonth, setEarningsByMonth] = useState([])
   const [bookingSearch, setBookingSearch] = useState('')
   const [unreadMessages, setUnreadMessages] = useState(0)
   const [nextSession, setNextSession] = useState(null)
@@ -321,6 +322,11 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
     const avgRating = reviews?.length > 0 ? (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1) : null
     setStats({ totalBookings: (bookings || []).length, pendingBookings: (bookings || []).filter(b => b.status === 'pending').length, totalEarned, pendingPayout, totalStudents: uniqueStudents, avgRating, reviewCount: reviews?.length || 0 })
     setRecentBookings((bookings || []).slice(0, 30))
+    const now = new Date()
+    const months = []
+    for (let i = 5; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); months.push({ key: `${d.getFullYear()}-${d.getMonth()}`, label: d.toLocaleDateString(undefined, { month: 'short' }), total: 0 }) }
+    paid.forEach(b => { if (!b.created_at) return; const d = new Date(b.created_at); const k = `${d.getFullYear()}-${d.getMonth()}`; const m = months.find(x => x.key === k); if (m) m.total += (b.teacher_payout || 0) })
+    setEarningsByMonth(months)
     setUnreadMessages(unread || 0)
     setNextSession(sessions?.[0] || null)
     setSetup({
@@ -455,6 +461,33 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
           </div>
         </div>
       )}
+
+      {/* ── Earnings + chart ───────────────────────────────────────── */}
+      <div style={{ background: '#fff', borderRadius: '18px', border: '1px solid #ECEAF1', padding: '1.3rem', marginBottom: '1.25rem', boxShadow: '0 3px 14px rgba(23,16,40,0.05)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
+          <h3 style={{ fontSize: '15px', fontWeight: '800', color: '#17141D', margin: 0 }}>Earnings</h3>
+          <button onClick={() => setActiveSection?.('earnings')} style={{ fontSize: '12.5px', fontWeight: '700', color: BLUE, background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}>Details →</button>
+        </div>
+        <div style={{ display: 'flex', gap: '22px', marginBottom: '18px' }}>
+          <div><div style={{ fontSize: '24px', fontWeight: '800', color: '#17141D', letterSpacing: '-0.02em' }}>GH₵ {stats.totalEarned.toFixed(2)}</div><div style={{ fontSize: '11.5px', color: TEXT_MUTED, fontWeight: '600', marginTop: '2px' }}>Total earned</div></div>
+          <div><div style={{ fontSize: '24px', fontWeight: '800', color: '#B45309', letterSpacing: '-0.02em' }}>GH₵ {stats.pendingPayout.toFixed(2)}</div><div style={{ fontSize: '11.5px', color: TEXT_MUTED, fontWeight: '600', marginTop: '2px' }}>Pending payout</div></div>
+        </div>
+        {(() => {
+          const max = Math.max(1, ...earningsByMonth.map(m => m.total))
+          return (
+            <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px', height: '96px' }}>
+              {earningsByMonth.map(m => (
+                <div key={m.key} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', height: '100%', justifyContent: 'flex-end' }}>
+                  <div style={{ fontSize: '9.5px', fontWeight: '800', color: m.total > 0 ? '#6D28D9' : 'transparent' }}>{m.total > 0 ? m.total.toFixed(0) : '0'}</div>
+                  <div style={{ width: '100%', maxWidth: '34px', height: `${Math.max(5, (m.total / max) * 64)}px`, background: m.total > 0 ? 'linear-gradient(180deg,#7C3AED,#6D28D9)' : '#F1EFF6', borderRadius: '7px', transition: 'height 0.4s ease' }} />
+                  <div style={{ fontSize: '10.5px', color: TEXT_MUTED, fontWeight: '600' }}>{m.label}</div>
+                </div>
+              ))}
+            </div>
+          )
+        })()}
+        {stats.totalEarned === 0 && <div style={{ fontSize: '12px', color: TEXT_MUTED, textAlign: 'center', marginTop: '14px', lineHeight: 1.5 }}>Your earnings will appear here after your first paid session.</div>}
+      </div>
 
       {/* ── Stats (secondary) ──────────────────────────────────────── */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '12px', marginBottom: '1.25rem' }}>

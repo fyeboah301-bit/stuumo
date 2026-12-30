@@ -746,7 +746,7 @@ export default function Booking() {
 
         {/* NEW BOOKING TAB */}
         {activeTab === 'new' && (
-          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 320px', gap: '1.5rem', alignItems: 'start' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '1.5rem', alignItems: 'start' }}>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
 
@@ -990,7 +990,7 @@ export default function Booking() {
               )}
 
               {!selectedTeacher && (
-                <div style={{ background: '#fff', borderRadius: '20px', border: `2px dashed ${GREY_LIGHT}`, padding: '4rem 2rem', textAlign: 'center' }}>
+                <div style={{ background: '#fff', borderRadius: '20px', border: `2px dashed ${GREY_LIGHT}`, padding: '4rem 2rem', textAlign: 'center', display: 'none' }}>
                   <div style={{ marginBottom: '14px', color: '#C4B5FD', display: 'flex', justifyContent: 'center' }}><Icon name="search" size={46} strokeWidth={1.5} /></div>
                   <h3 style={{ fontSize: '17px', fontWeight: '700', color: TEXT, margin: '0 0 8px' }}>Select a teacher above to continue</h3>
                   <p style={{ fontSize: '14px', color: TEXT_MUTED, margin: 0 }}>
@@ -1001,7 +1001,7 @@ export default function Booking() {
             </div>
 
             {/* SIDEBAR */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', position: isMobile ? 'static' : 'sticky', top: '80px' }}>
+            <div style={{ display: 'none' }}>
               <div style={{ background: '#fff', borderRadius: '20px', border: BORDER, overflow: 'hidden', boxShadow: SHADOW_XL }}>
                 <div style={{ background: '#F5F5F5', padding: '1.25rem' }}>
                   <h3 style={{ color: '#0B0B0B', fontSize: '15px', fontWeight: '700', margin: 0, display:'flex', alignItems:'center', gap:'8px' }}><Icon name="wallet" size={17} color="#6D28D9" />Booking summary</h3>

@@ -147,7 +147,7 @@ export default function Progress() {
     <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
       {!isNativeApp() && <NavBar />}
 
-      <div style={{ background: isNativeApp() ? '#fff' : GRADIENT_HERO, borderBottom: isNativeApp() ? '1px solid #ECEAF1' : 'none', padding: isNativeApp() ? 'calc(env(safe-area-inset-top, 0px) + 16px) 20px 18px' : (isMobile ? '1.75rem 1.25rem' : '2.25rem 2rem'), position: 'relative', overflow: 'hidden' }}>
+      <div style={{ background: isNativeApp() ? '#fff' : GRADIENT_HERO, borderBottom: isNativeApp() ? '1px solid #ECEAF1' : 'none', padding: isNativeApp() ? 'calc(env(safe-area-inset-top, 0px) + 16px) 20px 18px' : (isMobile ? '1.75rem 1.25rem' : '2.25rem 2rem'), position: isNativeApp() ? 'sticky' : 'relative', top: 0, zIndex: 20, overflow: 'hidden' }}>
         {isNativeApp() && (
           <button onClick={() => navigate('/account')} aria-label="Account" style={{ position: 'absolute', top: 'calc(env(safe-area-inset-top, 0px) + 12px)', right: '18px', width: '44px', height: '44px', borderRadius: '50%', border: 'none', padding: 0, background: 'transparent', cursor: 'pointer', zIndex: 3 }}>
             {profile?.avatar_url
