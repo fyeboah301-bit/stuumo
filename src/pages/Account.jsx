@@ -1,0 +1,118 @@
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
+import { isNativeApp } from '../lib/platform'
+import usePageMeta from '../hooks/usePageMeta'
+import Icon from '../components/Icon'
+import NavBar from '../components/NavBar'
+import {
+  GREY_BG, GREY_LIGHT, TEXT, TEXT_MUTED,
+} from '../styles/colors'
+
+export default function Account() {
+  usePageMeta('Account')
+  const { user, profile, signOut } = useAuth()
+  const navigate = useNavigate()
+  const [loggingOut, setLoggingOut] = useState(false)
+
+  const role = profile?.role
+  const isTeacher = role === 'teacher'
+  const roleLabel = isTeacher ? 'Teacher' : role === 'parent' ? 'Parent' : 'Learner'
+  const roleIcon = isTeacher ? 'cap' : role === 'parent' ? 'users' : 'book'
+  const editDest = isTeacher ? '/dashboard?section=profile' : '/dashboard'
+
+  const handleLogout = async () => {
+    setLoggingOut(true)
+    try { await signOut() } finally { navigate('/') }
+  }
+
+  const Row = ({ icon, label, value, onClick, soon, danger }) => (
+    <div onClick={onClick}
+      style={{ display: 'flex', alignItems: 'center', gap: '13px', padding: '13px 2px', borderBottom: `1px solid #F3F1F7`, cursor: onClick ? 'pointer' : 'default' }}>
+      <div style={{ width: '34px', height: '34px', borderRadius: '10px', background: danger ? '#FEECEC' : '#F3F2F7', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+        <Icon name={icon} size={17} color={danger ? '#DC2626' : '#6D28D9'} />
+      </div>
+      <span style={{ fontSize: '14.5px', fontWeight: '600', color: danger ? '#DC2626' : TEXT }}>{label}</span>
+      <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '8px' }}>
+        {value && <span style={{ fontSize: '13.5px', color: TEXT_MUTED, maxWidth: '150px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{value}</span>}
+        {soon && <span style={{ fontSize: '10.5px', fontWeight: '700', color: '#8A8594', background: '#F1EFF6', padding: '2px 8px', borderRadius: '50px' }}>Soon</span>}
+        {onClick && <Icon name="chevronRight" size={18} color="#C9C4D4" />}
+      </div>
+    </div>
+  )
+
+  const groupStyle = { background: '#fff', borderRadius: '16px', padding: '2px 14px', boxShadow: '0 2px 10px rgba(23,16,40,0.05)' }
+  const grpLabel = { fontSize: '11.5px', fontWeight: '800', color: '#9A94A6', letterSpacing: '0.06em', margin: '18px 4px 7px' }
+
+  const body = (
+    <>
+      <div style={{ background: '#fff', borderRadius: '20px', padding: '18px 16px', display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '4px', boxShadow: '0 4px 16px rgba(23,16,40,0.06)' }}>
+        {profile?.avatar_url
+          ? <img src={profile.avatar_url} alt="" style={{ width: '60px', height: '60px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} />
+          : <div style={{ width: '60px', height: '60px', borderRadius: '50%', background: 'linear-gradient(135deg,#7C3AED,#5B21B6)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: '800', fontSize: '24px', flexShrink: 0 }}>{profile?.full_name?.charAt(0)}</div>}
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ fontSize: '18px', fontWeight: '800', color: TEXT, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{profile?.full_name}</div>
+          <div style={{ display: 'flex', gap: '6px', marginTop: '5px', flexWrap: 'wrap' }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '11.5px', fontWeight: '700', color: '#6D28D9', background: '#F2ECFD', padding: '4px 11px', borderRadius: '50px' }}><Icon name={roleIcon} size={11} color="#6D28D9" />{roleLabel}</span>
+            {isTeacher && profile?.is_verified && <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '11.5px', fontWeight: '700', color: '#0B7A4B', background: '#E6F4EC', padding: '4px 11px', borderRadius: '50px' }}><Icon name="check" size={11} color="#0B7A4B" />Verified</span>}
+          </div>
+        </div>
+      </div>
+
+      <button onClick={() => navigate(editDest)} style={{ width: '100%', padding: '11px', fontSize: '13.5px', fontWeight: '800', color: '#6D28D9', background: '#fff', border: '1.5px solid #E2D9F7', borderRadius: '50px', fontFamily: 'inherit', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '7px' }}>
+        <Icon name="edit" size={15} color="#6D28D9" />Edit profile
+      </button>
+
+      <div style={grpLabel}>PERSONAL DETAILS</div>
+      <div style={groupStyle}>
+        <Row icon="user" label="Full name" value={profile?.full_name} onClick={() => navigate(editDest)} />
+        <Row icon="mail" label="Email" value={profile?.email || user?.email} onClick={() => navigate(editDest)} />
+        <Row icon="phone" label="Phone" value={profile?.phone || 'Add'} onClick={() => navigate(editDest)} />
+        <Row icon="pin" label="Location" value={[profile?.city, profile?.country].filter(Boolean).join(', ') || 'Add'} onClick={() => navigate(editDest)} />
+      </div>
+      {isTeacher && <div style={{ fontSize: '11.5px', color: TEXT_MUTED, margin: '7px 4px 0', lineHeight: '1.5' }}>Changes to your public profile are reviewed before going live.</div>}
+
+      <div style={grpLabel}>SETTINGS</div>
+      <div style={groupStyle}>
+        <Row icon="bell" label="Notifications" soon />
+        <Row icon="lock" label="Change password" onClick={() => navigate('/reset-password')} />
+        <Row icon="globe" label="Language" value="English" soon />
+      </div>
+
+      <div style={grpLabel}>PRIVACY &amp; SUPPORT</div>
+      <div style={groupStyle}>
+        <Row icon="chat" label="Help &amp; Support" onClick={() => navigate('/support')} />
+        <Row icon="shield" label="Request data changes" onClick={() => navigate('/support?topic=data')} />
+        <Row icon="doc" label="Terms &amp; Privacy" onClick={() => navigate('/terms')} />
+      </div>
+
+      <button onClick={handleLogout} disabled={loggingOut}
+        style={{ width: '100%', marginTop: '16px', padding: '14px', fontSize: '14.5px', fontWeight: '800', background: '#FEECEC', color: '#DC2626', border: 'none', borderRadius: '14px', fontFamily: 'inherit', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+        <Icon name="logout" size={17} color="#DC2626" />{loggingOut ? 'Logging out…' : 'Log out'}
+      </button>
+      <div style={{ textAlign: 'center', fontSize: '11px', color: '#B5B0C0', margin: '12px 0 4px' }}>Stuumo v1.0.0</div>
+    </>
+  )
+
+  if (isNativeApp()) {
+    return (
+      <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 'calc(64px + env(safe-area-inset-bottom, 0px))', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column', zIndex: 1 }}>
+        <div style={{ paddingTop: 'calc(env(safe-area-inset-top, 0px) + 8px)', padding: 'calc(env(safe-area-inset-top, 0px) + 8px) 18px 10px', display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+          <button onClick={() => navigate(-1)} style={{ background: 'none', border: 'none', color: '#6D28D9', cursor: 'pointer', padding: '2px', display: 'flex' }}><Icon name="chevronLeft" size={26} color="#6D28D9" /></button>
+          <div style={{ fontSize: '19px', fontWeight: '800', color: TEXT }}>Account</div>
+        </div>
+        <div style={{ flex: 1, overflowY: 'auto', padding: '0 18px 24px' }}>{body}</div>
+      </div>
+    )
+  }
+
+  return (
+    <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif' }}>
+      <NavBar />
+      <div style={{ maxWidth: '600px', margin: '0 auto', padding: '1.5rem 1.25rem 3rem' }}>
+        <h1 style={{ fontSize: '26px', fontWeight: '800', color: TEXT, letterSpacing: '-0.02em', margin: '0 0 1.25rem' }}>Account</h1>
+        {body}
+      </div>
+    </div>
+  )
+}

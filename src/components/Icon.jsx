@@ -40,6 +40,8 @@ const ICONS = {
   // subject-theme icons
   grid: <><rect x="3" y="3" width="7.5" height="7.5" rx="1.5" /><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" /><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" /><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" /></>,
   flask: <><path d="M9 3h6" /><path d="M10 3v5.3L5.2 17a2 2 0 0 0 1.8 3h10a2 2 0 0 0 1.8-3L14 8.3V3" /><path d="M7.3 14h9.4" /></>,
+  leaf: <><path d="M4 20C4 10 10 4 20 4c0 10-6 16-16 16Z" /><path d="M4 20C8 14 12 11 17 9" /></>,
+  mail: <><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m3.5 6.5 8.5 6 8.5-6" /></>,
   code: <><path d="m8 7-5 5 5 5" /><path d="m16 7 5 5-5 5" /></>,
   coins: <><ellipse cx="12" cy="6" rx="7" ry="3" /><path d="M5 6v5c0 1.7 3.1 3 7 3s7-1.3 7-3V6" /><path d="M5 11v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5" /></>,
   briefcase: <><rect x="3" y="7" width="18" height="13" rx="2.5" /><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V7" /><path d="M3 12.5h18" /></>,

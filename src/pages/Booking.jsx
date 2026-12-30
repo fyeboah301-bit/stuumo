@@ -14,6 +14,7 @@ import MultiSelectFilter from '../components/MultiSelectFilter'
 import SubjectTile from '../components/SubjectTile'
 import NavBar from '../components/NavBar'
 import Footer from '../components/Footer'
+import { isNativeApp } from '../lib/platform'
 import CreateChildForm from '../components/CreateChildForm'
 import usePageMeta from '../hooks/usePageMeta'
 
@@ -684,7 +685,7 @@ export default function Booking() {
 
   if (profile?.role === 'teacher') return (
     <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'inherit', display: 'flex', flexDirection: 'column' }}>
-      <NavBar />
+      {!isNativeApp() && <NavBar />}
       <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem 1.25rem' }}>
         <div style={{ background: '#fff', borderRadius: '20px', border: BORDER, boxShadow: SHADOW_LG, padding: isMobile ? '2.5rem 1.5rem' : '3rem', maxWidth: '460px', textAlign: 'center' }}>
           <div style={{ width: '64px', height: '64px', borderRadius: '18px', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem', color: '#6D28D9' }}><Icon name="cap" size={30} /></div>
@@ -693,29 +694,29 @@ export default function Booking() {
           <Link to="/dashboard" style={{ display: 'inline-block', padding: '13px 28px', background: GRADIENT_BLUE, color: '#fff', borderRadius: '50px', fontSize: '15px', fontWeight: '800', textDecoration: 'none', boxShadow: SHADOW_BLUE }}>Back to dashboard</Link>
         </div>
       </div>
-      <Footer />
+      {!isNativeApp() && <Footer />}
     </div>
   )
 
   if (confirmation) return (
     <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'inherit', display: 'flex', flexDirection: 'column' }}>
-      <NavBar />
-      <div style={{ background: GRADIENT_HERO, padding: isMobile ? '1.5rem 1.25rem' : '2rem 2rem' }}>
+      {!isNativeApp() && <NavBar />}
+      <div style={{ background: isNativeApp() ? '#fff' : GRADIENT_HERO, borderBottom: isNativeApp() ? '1px solid #ECEAF1' : 'none', padding: isNativeApp() ? 'calc(env(safe-area-inset-top, 0px) + 16px) 20px 18px' : (isMobile ? '1.5rem 1.25rem' : '2rem 2rem') }}>
         <div style={{ maxWidth: '900px', margin: '0 auto' }}>
           <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '22px' : '28px', color: '#0B0B0B', margin: 0, fontWeight: '700' }}>Booking sent</h1>
         </div>
       </div>
       <div style={{ flex: 1 }}><BookingConfirmation booking={confirmation.booking} teacher={confirmation.teacher} navigate={navigate} /></div>
-      <Footer />
+      {!isNativeApp() && <Footer />}
     </div>
   )
 
   return (
     <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'inherit', display: 'flex', flexDirection: 'column' }}>
-      <NavBar />
+      {!isNativeApp() && <NavBar />}
 
       {/* HERO */}
-      <div style={{ background: GRADIENT_HERO, padding: isMobile ? '2rem 1.25rem' : '2.5rem 2rem', position: 'relative', overflow: 'hidden' }}>
+      <div style={{ background: isNativeApp() ? '#fff' : GRADIENT_HERO, borderBottom: isNativeApp() ? '1px solid #ECEAF1' : 'none', padding: isNativeApp() ? 'calc(env(safe-area-inset-top, 0px) + 16px) 20px 18px' : (isMobile ? '2rem 1.25rem' : '2.5rem 2rem'), position: 'relative', overflow: 'hidden' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
           <p style={{ fontSize: '12px', fontWeight: '700', color: YELLOW, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '8px' }}>Private Sessions</p>
           <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '26px' : '36px', color: '#0B0B0B', marginBottom: '8px', fontWeight: '700', letterSpacing: '-0.02em' }}>Book a private session</h1>
@@ -1114,7 +1115,7 @@ export default function Booking() {
           </div>
         )}
       </div>
-      <Footer />
+      {!isNativeApp() && <Footer />}
 
       {cancelTarget && (
         <div onClick={() => cancellingId ? null : setCancelTarget(null)}

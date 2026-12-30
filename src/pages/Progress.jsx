@@ -38,7 +38,7 @@ const fmtDate = (d) => d ? new Date(d).toLocaleDateString(undefined, { day: 'num
 export default function Progress() {
   usePageMeta('My Children')
 
-  const { user } = useAuth()
+  const { user, profile } = useAuth()
   const navigate = useNavigate()
   const isMobile = useIsMobile()
   const [children, setChildren] = useState([])
@@ -148,6 +148,13 @@ export default function Progress() {
       {!isNativeApp() && <NavBar />}
 
       <div style={{ background: isNativeApp() ? '#fff' : GRADIENT_HERO, borderBottom: isNativeApp() ? '1px solid #ECEAF1' : 'none', padding: isNativeApp() ? 'calc(env(safe-area-inset-top, 0px) + 16px) 20px 18px' : (isMobile ? '1.75rem 1.25rem' : '2.25rem 2rem'), position: 'relative', overflow: 'hidden' }}>
+        {isNativeApp() && (
+          <button onClick={() => navigate('/account')} aria-label="Account" style={{ position: 'absolute', top: 'calc(env(safe-area-inset-top, 0px) + 12px)', right: '18px', width: '44px', height: '44px', borderRadius: '50%', border: 'none', padding: 0, background: 'transparent', cursor: 'pointer', zIndex: 3 }}>
+            {profile?.avatar_url
+              ? <img src={profile.avatar_url} alt="" style={{ width: '44px', height: '44px', borderRadius: '50%', objectFit: 'cover', boxShadow: '0 2px 8px rgba(109,40,217,0.25)' }} />
+              : <div style={{ width: '44px', height: '44px', borderRadius: '50%', background: 'linear-gradient(135deg,#7C3AED,#5B21B6)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: '800', fontSize: '17px', boxShadow: '0 2px 8px rgba(109,40,217,0.25)' }}>{profile?.full_name?.charAt(0)}</div>}
+          </button>
+        )}
         <div style={{ maxWidth: '900px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
           {selectedChild && children.length > 1 && (
             <button onClick={() => { setSelectedChild(null); setShowAdd(false) }} style={{ background: 'none', border: 'none', color: BLUE, fontSize: '13px', fontWeight: '700', cursor: 'pointer', fontFamily: 'inherit', padding: 0, marginBottom: '10px' }}>‹ All children</button>

@@ -6,6 +6,7 @@ import { BLUE, YELLOW, LIGHT_BLUE, GREY_BG, GREY_LIGHT, TEXT_MUTED, DARK_BLUE } 
 import Icon from '../components/Icon'
 import NavBar from '../components/NavBar'
 import Footer from '../components/Footer'
+import { isNativeApp } from '../lib/platform'
 import referralsImg from '../assets/images/referrals.png'
 import usePageMeta from '../hooks/usePageMeta'
 
@@ -103,9 +104,9 @@ export default function Referrals() {
 
   return (
     <div style={{ minHeight: '100vh', background: '#F5F5F5', fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
-      <NavBar />
+      {!isNativeApp() && <NavBar />}
 
-      <div style={{ background: '#FFFFFF', borderBottom: '1px solid #E2E8F0', padding: isMobile ? '1.5rem 1rem' : '2rem 2rem' }}>
+      <div style={{ background: '#FFFFFF', borderBottom: '1px solid #E2E8F0', padding: isNativeApp() ? 'calc(env(safe-area-inset-top, 0px) + 16px) 20px 18px' : (isMobile ? '1.5rem 1rem' : '2rem 2rem') }}>
         <div style={{ maxWidth: '960px', margin: '0 auto' }}>
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem', marginBottom: '1.75rem', flexWrap: 'wrap' }}>
             <div>
@@ -313,7 +314,7 @@ export default function Referrals() {
         </div>
       </div>
 
-      <Footer />
+      {!isNativeApp() && <Footer />}
     </div>
   )
 }

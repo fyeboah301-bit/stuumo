@@ -16,6 +16,7 @@ import { subjectTheme } from '../styles/subjectThemes'
 import NavBar from '../components/NavBar'
 import PublicNav from '../components/PublicNav'
 import Footer from '../components/Footer'
+import { isNativeApp } from '../lib/platform'
 import heroImg from '../assets/images/hero.png'
 import usePageMeta from '../hooks/usePageMeta'
 
@@ -291,11 +292,11 @@ export default function LiveSessions() {
   return (
     <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
 
-      {user ? <NavBar /> : <PublicNav />}
+      {!isNativeApp() && (user ? <NavBar /> : <PublicNav />)}
 
       {/* HERO */}
       <div style={{ background: '#FFFFFF', borderBottom: '1px solid #E2E8F0' }}>
-        <div style={{ position: 'relative', zIndex: 2, padding: isMobile ? '2.5rem 1.25rem' : '3.5rem 2.5rem', maxWidth: '920px', margin: '0 auto' }}>
+        <div style={{ position: 'relative', zIndex: 2, padding: isNativeApp() ? 'calc(env(safe-area-inset-top, 0px) + 14px) 1.25rem 1.25rem' : (isMobile ? '2.5rem 1.25rem' : '3.5rem 2.5rem'), maxWidth: '920px', margin: '0 auto' }}>
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem', marginBottom: !isTeacher ? '1.75rem' : 0, flexWrap: 'wrap' }}>
             <div>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#F5F5F5', border: '1px solid #E2E8F0', color: YELLOW, fontSize: '11px', fontWeight: '700', letterSpacing: '0.08em', textTransform: 'uppercase', padding: '4px 14px', borderRadius: '50px', marginBottom: '12px' }}>
@@ -695,7 +696,7 @@ export default function LiveSessions() {
           </div>
         )}
       </div>
-      <Footer />
+      {!isNativeApp() && <Footer />}
     </div>
   )
 }

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useAuth } from '../context/AuthContext'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { BLUE, YELLOW, LIGHT_BLUE, GREY_BG, GREY_LIGHT, TEXT_MUTED, DARK_BLUE, PURPLE_TINT } from '../styles/colors'
 import NavBar from '../components/NavBar'
@@ -81,7 +81,8 @@ export default function Dashboard() {
   const navigate = useNavigate()
   const isMobile = useIsMobile()
   const [appStatus, setAppStatus] = useState(null)
-  const [activeSection, setActiveSection] = useState('overview')
+  const [searchParams] = useSearchParams()
+  const [activeSection, setActiveSection] = useState(searchParams.get('section') || 'overview')
 
   useEffect(() => {
     if (profile?.role === 'teacher' && user) {
@@ -101,10 +102,17 @@ export default function Dashboard() {
     <div style={{ minHeight: '100vh', background: '#F5F5F5', fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
       {!isNativeApp() && <NavBar />}
 
-      <div style={{ background: '#FFFFFF', borderBottom: '1px solid #E2E8F0', padding: isNativeApp() ? 'calc(env(safe-area-inset-top, 0px) + 16px) 20px 18px' : (isMobile ? '1.5rem 1rem' : '2rem 2rem') }}>
+      <div style={{ background: '#FFFFFF', borderBottom: '1px solid #E2E8F0', padding: isNativeApp() ? 'calc(env(safe-area-inset-top, 0px) + 16px) 20px 18px' : (isMobile ? '1.5rem 1rem' : '2rem 2rem'), position: 'relative' }}>
+        {isNativeApp() && (
+          <button onClick={() => navigate('/account')} aria-label="Account" style={{ position: 'absolute', top: 'calc(env(safe-area-inset-top, 0px) + 12px)', right: '18px', width: '44px', height: '44px', borderRadius: '50%', border: 'none', padding: 0, background: 'transparent', cursor: 'pointer', zIndex: 3 }}>
+            {profile?.avatar_url
+              ? <img src={profile.avatar_url} alt="" style={{ width: '44px', height: '44px', borderRadius: '50%', objectFit: 'cover', boxShadow: '0 2px 8px rgba(109,40,217,0.25)' }} />
+              : <div style={{ width: '44px', height: '44px', borderRadius: '50%', background: 'linear-gradient(135deg,#7C3AED,#5B21B6)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: '800', fontSize: '17px', boxShadow: '0 2px 8px rgba(109,40,217,0.25)' }}>{profile?.full_name?.charAt(0)}</div>}
+          </button>
+        )}
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-            <AvatarUpload userId={user?.id} currentUrl={profile?.avatar_url} initial={profile?.full_name?.charAt(0)} onUpdate={refreshProfile} role={profile?.role} pendingUrl={profile?.pending_avatar_url} />
+            {!isNativeApp() && <AvatarUpload userId={user?.id} currentUrl={profile?.avatar_url} initial={profile?.full_name?.charAt(0)} onUpdate={refreshProfile} role={profile?.role} pendingUrl={profile?.pending_avatar_url} />}
             <div>
               <p style={{ fontSize: '12px', color: '#6D28D9', margin: '0 0 4px', textTransform: 'uppercase', letterSpacing: '0.6px', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Icon name={isTeacher ? 'cap' : profile?.role === 'parent' ? 'users' : 'book'} size={14} />
@@ -118,7 +126,7 @@ export default function Dashboard() {
               </p>
             </div>
           </div>
-          {!isTeacher && (
+          {!isTeacher && !isNativeApp() && (
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               <Link to="/teachers" style={{ display: 'flex', alignItems: 'center', gap: '7px', padding: '9px 16px', background: PURPLE_TINT, color: '#6D28D9', borderRadius: '10px', fontSize: '13px', textDecoration: 'none', fontWeight: '700' }}>
                 <Icon name="search" size={16} /> Find teachers
