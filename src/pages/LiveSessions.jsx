@@ -295,7 +295,7 @@ export default function LiveSessions() {
       {!isNativeApp() && (user ? <NavBar /> : <PublicNav />)}
 
       {/* HERO */}
-      <div style={{ background: '#FFFFFF', borderBottom: '1px solid #E2E8F0' }}>
+      <div style={{ background: '#FFFFFF', borderBottom: '1px solid #E2E8F0', position: isNativeApp() ? 'sticky' : 'static', top: 0, zIndex: 20 }}>
         <div style={{ position: 'relative', zIndex: 2, padding: isNativeApp() ? 'calc(env(safe-area-inset-top, 0px) + 14px) 1.25rem 1.25rem' : (isMobile ? '2.5rem 1.25rem' : '3.5rem 2.5rem'), maxWidth: '920px', margin: '0 auto' }}>
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem', marginBottom: !isTeacher ? '1.75rem' : 0, flexWrap: 'wrap' }}>
             <div>

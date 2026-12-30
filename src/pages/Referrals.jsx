@@ -106,7 +106,7 @@ export default function Referrals() {
     <div style={{ minHeight: '100vh', background: '#F5F5F5', fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
       {!isNativeApp() && <NavBar />}
 
-      <div style={{ background: '#FFFFFF', borderBottom: '1px solid #E2E8F0', padding: isNativeApp() ? 'calc(env(safe-area-inset-top, 0px) + 16px) 20px 18px' : (isMobile ? '1.5rem 1rem' : '2rem 2rem') }}>
+      <div style={{ background: '#FFFFFF', borderBottom: '1px solid #E2E8F0', padding: isNativeApp() ? 'calc(env(safe-area-inset-top, 0px) + 16px) 20px 18px' : (isMobile ? '1.5rem 1rem' : '2rem 2rem'), position: isNativeApp() ? 'sticky' : 'static', top: 0, zIndex: 20 }}>
         <div style={{ maxWidth: '960px', margin: '0 auto' }}>
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem', marginBottom: '1.75rem', flexWrap: 'wrap' }}>
             <div>

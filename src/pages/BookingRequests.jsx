@@ -147,7 +147,7 @@ export default function BookingRequests() {
     <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
       {!isNativeApp() && <NavBar />}
 
-      <div style={{ background: isNativeApp() ? '#fff' : GRADIENT_HERO, borderBottom: isNativeApp() ? '1px solid #ECEAF1' : 'none', padding: isNativeApp() ? 'calc(env(safe-area-inset-top, 0px) + 16px) 20px 18px' : (isMobile ? '2rem 1.25rem' : '2.5rem 2rem'), position: 'relative', overflow: 'hidden' }}>
+      <div style={{ background: isNativeApp() ? '#fff' : GRADIENT_HERO, borderBottom: isNativeApp() ? '1px solid #ECEAF1' : 'none', padding: isNativeApp() ? 'calc(env(safe-area-inset-top, 0px) + 16px) 20px 18px' : (isMobile ? '2rem 1.25rem' : '2.5rem 2rem'), position: isNativeApp() ? 'sticky' : 'relative', top: 0, zIndex: 20, overflow: 'hidden' }}>
         <div style={{ maxWidth: '960px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
           <div style={{ marginBottom: '1.75rem' }}>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#F5F5F5', border: '1px solid #E2E8F0', color: YELLOW, fontSize: '11px', fontWeight: '700', letterSpacing: '0.08em', textTransform: 'uppercase', padding: '4px 14px', borderRadius: '50px', marginBottom: '12px' }}>

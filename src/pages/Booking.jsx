@@ -716,7 +716,7 @@ export default function Booking() {
       {!isNativeApp() && <NavBar />}
 
       {/* HERO */}
-      <div style={{ background: isNativeApp() ? '#fff' : GRADIENT_HERO, borderBottom: isNativeApp() ? '1px solid #ECEAF1' : 'none', padding: isNativeApp() ? 'calc(env(safe-area-inset-top, 0px) + 16px) 20px 18px' : (isMobile ? '2rem 1.25rem' : '2.5rem 2rem'), position: 'relative', overflow: 'hidden' }}>
+      <div style={{ background: isNativeApp() ? '#fff' : GRADIENT_HERO, borderBottom: isNativeApp() ? '1px solid #ECEAF1' : 'none', padding: isNativeApp() ? 'calc(env(safe-area-inset-top, 0px) + 16px) 20px 18px' : (isMobile ? '2rem 1.25rem' : '2.5rem 2rem'), position: isNativeApp() ? 'sticky' : 'relative', top: 0, zIndex: 20, overflow: 'hidden' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
           <p style={{ fontSize: '12px', fontWeight: '700', color: YELLOW, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '8px' }}>Private Sessions</p>
           <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '26px' : '36px', color: '#0B0B0B', marginBottom: '8px', fontWeight: '700', letterSpacing: '-0.02em' }}>Book a private session</h1>
