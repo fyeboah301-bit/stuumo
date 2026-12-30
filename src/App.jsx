@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import Logo from './components/Logo'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import { LoginPromptProvider } from './context/LoginPrompt'
@@ -157,6 +157,24 @@ function AppRoutes() {
   )
 }
 
+// Android hardware back button: navigate within the app instead of exiting.
+function NativeBackButton() {
+  const navigate = useNavigate()
+  useEffect(() => {
+    if (!isNativeApp()) return
+    let sub
+    const ROOTS = ['/', '/dashboard', '/progress', '/teachers', '/booking', '/sessions', '/messages', '/booking-requests', '/referrals']
+    import('@capacitor/app').then(({ App }) => {
+      App.addListener('backButton', () => {
+        if (ROOTS.includes(window.location.pathname)) App.exitApp()
+        else navigate(-1)
+      }).then(h => { sub = h })
+    }).catch(() => {})
+    return () => { if (sub) sub.remove() }
+  }, [navigate])
+  return null
+}
+
 // Captures a PostHog pageview on every SPA route change (no-op without a key).
 function RouteTracker() {
   const location = useLocation()
@@ -171,6 +189,7 @@ export default function App() {
       <AuthProvider>
         <LoginPromptProvider>
           <RouteTracker />
+          <NativeBackButton />
           <AppRoutes />
           <BottomTabBar />
           {!isNativeApp() && <Analytics />}

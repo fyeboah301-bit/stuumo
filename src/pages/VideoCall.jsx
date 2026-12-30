@@ -5,6 +5,7 @@ import { useParams, useNavigate, Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../lib/supabase'
 import { TRANSITION } from '../styles/colors'
+import { isNativeApp } from '../lib/platform'
 import { Room, RoomEvent, Track, VideoPresets } from 'livekit-client'
 
 // One participant's video + audio, attached from their LiveKit tracks.
@@ -86,6 +87,13 @@ function ParticipantTile({ participant, isLocal, tick, isScreen = false }) {
 }
 
 export default function VideoCall() {
+  // Dark call screen → white status-bar text; restore on leave.
+  useEffect(() => {
+    if (!isNativeApp()) return
+    let mod
+    import('@capacitor/status-bar').then(m => { mod = m; m.StatusBar.setStyle({ style: m.Style.Dark }).catch(() => {}) }).catch(() => {})
+    return () => { if (mod) mod.StatusBar.setStyle({ style: mod.Style.Light }).catch(() => {}) }
+  }, [])
   const { roomId } = useParams()
   const { user, profile } = useAuth()
   const navigate = useNavigate()

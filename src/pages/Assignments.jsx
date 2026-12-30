@@ -6,6 +6,8 @@ import { BLUE, YELLOW, LIGHT_BLUE, GREY_BG, GREY_LIGHT, TEXT_MUTED, DARK_BLUE } 
 import Icon from '../components/Icon'
 import NavBar from '../components/NavBar'
 import Footer from '../components/Footer'
+import { isNativeApp } from '../lib/platform'
+import NativeHeader from '../components/NativeHeader'
 import assignmentsImg from '../assets/images/assignments.png'
 import usePageMeta from '../hooks/usePageMeta'
 
@@ -149,7 +151,7 @@ export default function Assignments() {
 
   return (
     <div style={{ minHeight: '100vh', background: '#F5F5F5', fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
-      <NavBar />
+      {isNativeApp() ? <NativeHeader title="Assignments" /> : <NavBar />}
 
       <div style={{ background: '#FFFFFF', borderBottom: '1px solid #E2E8F0', padding: isMobile ? '1.5rem 1rem' : '2rem 2rem' }}>
         <div style={{ maxWidth: '960px', margin: '0 auto' }}>
@@ -456,7 +458,7 @@ export default function Assignments() {
           </div>
         )}
       </div>
-      <Footer />
+      {!isNativeApp() && <Footer />}
     </div>
   )
 }

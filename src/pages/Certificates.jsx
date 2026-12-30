@@ -11,6 +11,8 @@ import {
 import Icon from '../components/Icon'
 import NavBar from '../components/NavBar'
 import Footer from '../components/Footer'
+import { isNativeApp } from '../lib/platform'
+import NativeHeader from '../components/NativeHeader'
 import certificatesImg from '../assets/images/certificates.png'
 import usePageMeta from '../hooks/usePageMeta'
 
@@ -137,7 +139,7 @@ export default function Certificates() {
 
   return (
     <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
-      <NavBar />
+      {isNativeApp() ? <NativeHeader title="Certificates" /> : <NavBar />}
 
       <div style={{ background: '#FFFFFF', borderBottom: '1px solid #E2E8F0' }}>
         <div style={{ position: 'relative', zIndex: 2, padding: isMobile ? '2.5rem 1.25rem' : '3.5rem 2.5rem', maxWidth: '1100px', margin: '0 auto' }}>
@@ -369,7 +371,7 @@ export default function Certificates() {
           </div>
         )}
       </div>
-      <Footer />
+      {!isNativeApp() && <Footer />}
     </div>
   )
 }

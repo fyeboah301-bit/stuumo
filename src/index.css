@@ -84,3 +84,13 @@ html.native-app #root {
 
 .hide-scroll { scrollbar-width: none; -ms-overflow-style: none; }
 .hide-scroll::-webkit-scrollbar { display: none; }
+
+/* ---- Native touch feel: no grey tap flash, no accidental text selection ---- */
+html.native-app { -webkit-tap-highlight-color: transparent; }
+html.native-app button,
+html.native-app a,
+html.native-app nav,
+html.native-app [role="button"] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+html.native-app input,
+html.native-app textarea,
+html.native-app [contenteditable="true"] { -webkit-user-select: text; user-select: text; }

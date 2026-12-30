@@ -4,6 +4,7 @@ import Icon from '../components/Icon'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import usePageMeta from '../hooks/usePageMeta'
+import { isNativeApp } from '../lib/platform'
 import { BANKS_BY_COUNTRY, MOMO_BY_COUNTRY } from '../data/payout'
 
 const BLUE = '#0B0B0B'
@@ -1229,7 +1230,7 @@ export default function TeacherApplication() {
 
 function Wrapper({ children }) {
   return (
-    <div style={{ minHeight: '100vh', background: '#F5F5F5', fontFamily: 'Inter, system-ui, sans-serif', padding: '2rem 1rem' }}>
+    <div style={{ minHeight: '100vh', background: '#F5F5F5', fontFamily: 'Inter, system-ui, sans-serif', padding: isNativeApp() ? 'calc(env(safe-area-inset-top, 0px) + 1.25rem) 1rem 1.5rem' : '2rem 1rem' }}>
       {children}
     </div>
   )

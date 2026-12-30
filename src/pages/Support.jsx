@@ -5,6 +5,8 @@ import { supabase } from '../lib/supabase'
 import NavBar from '../components/NavBar'
 import PublicNav from '../components/PublicNav'
 import Footer from '../components/Footer'
+import { isNativeApp } from '../lib/platform'
+import NativeHeader from '../components/NativeHeader'
 import usePageMeta from '../hooks/usePageMeta'
 import { BLUE, TEXT, TEXT_MUTED, GREY_BG, BORDER, SHADOW_LG } from '../styles/colors'
 
@@ -69,7 +71,7 @@ export default function Support() {
 
   return (
     <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
-      {user ? <NavBar /> : <PublicNav />}
+      {isNativeApp() ? <NativeHeader title="Help & Support" /> : (user ? <NavBar /> : <PublicNav />)}
 
       <div style={{ maxWidth: '620px', width: '100%', margin: '0 auto', padding: '2rem 1.25rem', flex: 1, boxSizing: 'border-box' }}>
         <h1 style={{ fontSize: '28px', fontWeight: '800', color: TEXT, margin: '0 0 6px', letterSpacing: '-0.02em' }}>Help &amp; Support</h1>
@@ -143,7 +145,7 @@ export default function Support() {
         </div>
       </div>
 
-      <Footer />
+      {!isNativeApp() && <Footer />}
     </div>
   )
 }

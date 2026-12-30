@@ -14,6 +14,8 @@ import {
 import Icon from '../components/Icon'
 import NavBar from '../components/NavBar'
 import Footer from '../components/Footer'
+import { isNativeApp } from '../lib/platform'
+import NativeHeader from '../components/NativeHeader'
 import usePageMeta from '../hooks/usePageMeta'
 
 function useIsMobile() {
@@ -99,7 +101,7 @@ export default function TeacherProfile() {
 
   if (loading) return (
     <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
-      {user ? <NavBar /> : <PublicNav />}
+      {isNativeApp() ? <NativeHeader title="Tutor profile" /> : (user ? <NavBar /> : <PublicNav />)}
       <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4rem' }}>
         <div style={{ textAlign: 'center' }}>
           <div style={{ width: '48px', height: '48px', border: `3px solid ${LIGHT_BLUE}`, borderTop: `3px solid ${BLUE}`, borderRadius: '50%', animation: 'spin 0.8s linear infinite', margin: '0 auto 1rem' }} />
@@ -112,7 +114,7 @@ export default function TeacherProfile() {
 
   if (!teacher) return (
     <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
-      {user ? <NavBar /> : <PublicNav />}
+      {isNativeApp() ? <NativeHeader title="Tutor profile" /> : (user ? <NavBar /> : <PublicNav />)}
       <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4rem', textAlign: 'center' }}>
         <div>
           <div style={{ marginBottom: '1rem', color: '#C4B5FD', display: 'flex', justifyContent: 'center' }}><Icon name="search" size={46} strokeWidth={1.5} /></div>
@@ -161,7 +163,7 @@ export default function TeacherProfile() {
 
   return (
     <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column', paddingBottom: isMobile && canBook ? '88px' : 0 }}>
-      {user ? <NavBar /> : <PublicNav />}
+      {isNativeApp() ? <NativeHeader title="Tutor profile" /> : (user ? <NavBar /> : <PublicNav />)}
 
       <div style={{ background: GRADIENT_HERO, position: 'relative', overflow: 'hidden' }}>
 
@@ -520,7 +522,7 @@ export default function TeacherProfile() {
         </div>
       )}
 
-      <Footer />
+      {!isNativeApp() && <Footer />}
     </div>
   )
 }

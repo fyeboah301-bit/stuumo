@@ -340,7 +340,15 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
     setLoading(false)
   }
 
-  if (loading) return <div style={{ textAlign: 'center', padding: '3rem', color: TEXT_MUTED }}>Loading...</div>
+  if (loading) return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+      <div style={{ height: '150px', background: '#fff', borderRadius: '20px', border: '1px solid #ECEAF1', opacity: 0.7 }} />
+      <div style={{ height: '120px', background: '#fff', borderRadius: '18px', border: '1px solid #ECEAF1', opacity: 0.7 }} />
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
+        {[1, 2, 3, 4].map(i => <div key={i} style={{ height: '110px', background: '#fff', borderRadius: '18px', border: '1px solid #ECEAF1', opacity: 0.7 }} />)}
+      </div>
+    </div>
+  )
 
   const pending = stats.pendingBookings
   const fmtSession = (s) => {
