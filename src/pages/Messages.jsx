@@ -12,6 +12,7 @@ import Icon from '../components/Icon'
 import NavBar from '../components/NavBar'
 import Footer from '../components/Footer'
 import usePageMeta from '../hooks/usePageMeta'
+import { isNativeApp } from '../lib/platform'
 
 function useIsMobile() {
   const [isMobile, setIsMobile] = useState(window.innerWidth < 769)
@@ -515,6 +516,153 @@ export default function Messages() {
       )}
     </div>
   )
+
+  if (isNativeApp()) {
+    const SAFE_TOP = 'env(safe-area-inset-top, 0px)'
+    const sendSvg = (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m22 2-7 20-4-9-9-4Z" /><path d="M22 2 11 13" /></svg>
+    )
+    const showChat = activeBooking && !showList
+    return (
+      <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 'calc(64px + env(safe-area-inset-bottom, 0px))', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column', zIndex: 1 }}>
+        {!showChat ? (
+          <>
+            <div style={{ background: '#fff', paddingTop: `calc(${SAFE_TOP} + 10px)`, borderBottom: `1px solid ${GREY_LIGHT}` }}>
+              <div style={{ padding: '0 20px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <h1 style={{ fontSize: '30px', fontWeight: '800', color: TEXT, letterSpacing: '-0.03em', margin: 0 }}>Messages</h1>
+                {totalUnread > 0 && <span style={{ fontSize: '12px', background: '#6D28D9', color: '#fff', padding: '3px 10px', borderRadius: '50px', fontWeight: '800' }}>{totalUnread}</span>}
+              </div>
+              <div style={{ padding: '12px 20px 14px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '9px', background: '#E7E7EC', borderRadius: '13px', padding: '10px 14px' }}>
+                  <Icon name="search" size={18} color={TEXT_MUTED} />
+                  <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search conversations" style={{ border: 'none', background: 'none', outline: 'none', fontSize: '15px', color: TEXT, flex: 1, fontFamily: 'inherit' }} />
+                  {search && <button onClick={() => setSearch('')} style={{ border: 'none', background: 'none', color: TEXT_MUTED, fontSize: '18px', cursor: 'pointer' }}>&times;</button>}
+                </div>
+              </div>
+            </div>
+            <div style={{ flex: 1, overflowY: 'auto', background: '#fff' }}>
+              {loading ? (
+                <div style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                  {[1, 2, 3].map(i => (
+                    <div key={i} style={{ display: 'flex', gap: '12px', padding: '10px 4px' }}>
+                      <div style={{ width: '52px', height: '52px', borderRadius: '50%', background: GREY_BG, flexShrink: 0 }} />
+                      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '8px', justifyContent: 'center' }}>
+                        <div style={{ height: '14px', background: GREY_BG, borderRadius: '6px', width: '55%' }} />
+                        <div style={{ height: '12px', background: GREY_BG, borderRadius: '6px', width: '80%' }} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : filteredConversations.length === 0 ? (
+                <div style={{ padding: '4rem 2rem', textAlign: 'center' }}>
+                  <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem', color: '#6D28D9' }}><Icon name="chat" size={30} /></div>
+                  {search ? (
+                    <p style={{ fontSize: '14px', color: TEXT_MUTED }}>No conversations match &ldquo;{search}&rdquo;.</p>
+                  ) : isTeacher ? (
+                    <><p style={{ fontSize: '15px', fontWeight: '700', color: TEXT, margin: '0 0 6px' }}>No messages yet</p><p style={{ fontSize: '13.5px', color: TEXT_MUTED, lineHeight: '1.6', margin: 0 }}>Learners and parents can message you once they confirm a booking.</p></>
+                  ) : (
+                    <><p style={{ fontSize: '15px', fontWeight: '700', color: TEXT, margin: '0 0 6px' }}>No conversations yet</p><p style={{ fontSize: '13.5px', color: TEXT_MUTED, lineHeight: '1.6', margin: '0 0 1.25rem' }}>Messaging unlocks once a booking is confirmed.</p><button onClick={() => navigate('/teachers')} style={{ fontSize: '14px', color: '#fff', fontWeight: '700', background: '#6D28D9', padding: '11px 24px', borderRadius: '50px', border: 'none', fontFamily: 'inherit' }}>Find a tutor</button></>
+                  )}
+                </div>
+              ) : filteredConversations.map(conv => {
+                const meta = conversationMeta[conv.id] || {}
+                const lastMsg = meta.lastMessage
+                const unread = meta.unread || 0
+                const name = getOtherPersonName(conv)
+                const avatar = getOtherPersonAvatar(conv)
+                return (
+                  <div key={conv.id} onClick={() => openConversation(conv)} style={{ padding: '13px 20px', borderBottom: `1px solid ${GREY_LIGHT}`, cursor: 'pointer', display: 'flex', gap: '13px', alignItems: 'center' }}>
+                    <div style={{ position: 'relative', flexShrink: 0 }}>
+                      <Avatar url={avatar} name={name} size={52} color={'#6D28D9'} />
+                      {unread > 0 && <div style={{ position: 'absolute', top: '-2px', right: '-2px', background: '#6D28D9', color: '#fff', borderRadius: '50%', minWidth: '19px', height: '19px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '10.5px', fontWeight: '800', border: '2px solid #fff', padding: '0 4px' }}>{unread > 9 ? '9+' : unread}</div>}
+                    </div>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2px' }}>
+                        <span style={{ fontSize: '15.5px', fontWeight: unread > 0 ? '800' : '700', color: TEXT, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</span>
+                        {lastMsg && <span style={{ fontSize: '11px', color: TEXT_MUTED, flexShrink: 0, marginLeft: '8px', fontWeight: '500' }}>{formatTime(lastMsg.created_at)}</span>}
+                      </div>
+                      <div style={{ fontSize: '13px', color: unread > 0 ? TEXT : TEXT_MUTED, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', marginBottom: '4px', fontWeight: unread > 0 ? '600' : '400' }}>
+                        {lastMsg ? (<>{lastMsg.sender_id === user.id ? 'You: ' : ''}{lastMsg.content}</>) : (<span style={{ fontStyle: 'italic' }}>No messages yet &mdash; say hello!</span>)}
+                      </div>
+                      <span style={{ fontSize: '11px', background: '#F3F2F7', color: '#4A4458', padding: '3px 10px', borderRadius: '50px', fontWeight: '600' }}>{conv.subject}{childLabel(conv) ? ` \u00b7 for ${childLabel(conv)}` : ''}</span>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </>
+        ) : (
+          <>
+            <div style={{ background: '#fff', paddingTop: SAFE_TOP, borderBottom: `1px solid ${GREY_LIGHT}`, display: 'flex', alignItems: 'center', gap: '11px', padding: `calc(${SAFE_TOP} + 8px) 14px 10px` }}>
+              <button onClick={() => setShowList(true)} style={{ background: 'none', border: 'none', color: '#6D28D9', cursor: 'pointer', padding: '4px', display: 'flex', flexShrink: 0, fontFamily: 'inherit' }}>
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+              </button>
+              <Avatar url={getOtherPersonAvatar(activeBooking)} name={getOtherPersonName(activeBooking)} size={40} color={'#6D28D9'} />
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontSize: '16px', fontWeight: '800', color: TEXT, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', letterSpacing: '-0.01em' }}>{getOtherPersonName(activeBooking)}</div>
+                <div style={{ fontSize: '12px', color: TEXT_MUTED, marginTop: '1px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{activeBooking.subject}{childLabel(activeBooking) ? ` \u00b7 for ${childLabel(activeBooking)}` : ''}</div>
+              </div>
+              {activeBooking.room_id && (
+                <button onClick={() => navigate(`/call/${activeBooking.room_id}`)} style={{ width: '38px', height: '38px', borderRadius: '50%', background: '#6D28D9', color: '#fff', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, cursor: 'pointer' }}><Icon name="video" size={18} color="#fff" /></button>
+              )}
+              <button onClick={() => navigate(`/support?topic=user&context=chat&ref=${activeBooking.id}`)} title="Report" aria-label="Report" style={{ width: '38px', height: '38px', borderRadius: '50%', background: '#F3F2F7', color: '#4A4458', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, cursor: 'pointer' }}>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 21V4m0 1 2-.6a7 7 0 0 1 5.5.8 7 7 0 0 0 5.5.8L19 6v9l-2 .4a7 7 0 0 1-5.5-.8 7 7 0 0 0-5.5-.8" /></svg>
+              </button>
+            </div>
+
+            <div style={{ flex: 1, overflowY: 'auto', padding: '16px', display: 'flex', flexDirection: 'column', gap: '2px', background: GREY_BG }}>
+              {messages.length === 0 ? (
+                <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '12px', padding: '3rem' }}>
+                  <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: LIGHT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#6D28D9' }}><Icon name="chat" size={30} /></div>
+                  <div style={{ textAlign: 'center' }}>
+                    <p style={{ fontSize: '15px', fontWeight: '700', color: TEXT, margin: '0 0 6px', letterSpacing: '-0.01em' }}>Say hello!</p>
+                    <p style={{ fontSize: '13px', color: TEXT_MUTED, lineHeight: '1.6', margin: 0 }}>Start the conversation with {getOtherPersonName(activeBooking)?.split(' ')[0]}.</p>
+                  </div>
+                </div>
+              ) : grouped.map((item, idx) => {
+                if (item.type === 'date') {
+                  return (<div key={item.key} style={{ textAlign: 'center', margin: '14px 0 10px' }}><span style={{ fontSize: '11px', background: '#E2E8F0', color: '#6B7280', padding: '4px 14px', borderRadius: '50px', fontWeight: '600', letterSpacing: '0.03em' }}>{item.label}</span></div>)
+                }
+                const isMe = item.sender_id === user.id
+                const theirAvatar = getOtherPersonAvatar(activeBooking)
+                const nextItem = grouped[idx + 1]
+                const showAvatar = !isMe && (nextItem?.type === 'date' || nextItem?.sender_id !== item.sender_id || !nextItem)
+                const isFirstInGroup = idx === 0 || grouped[idx - 1]?.type === 'date' || grouped[idx - 1]?.sender_id !== item.sender_id
+                return (
+                  <div key={item.id} style={{ display: 'flex', flexDirection: isMe ? 'row-reverse' : 'row', alignItems: 'flex-end', gap: '8px', marginBottom: showAvatar ? '10px' : '2px' }}>
+                    {!isMe && (<div style={{ width: '30px', height: '30px', flexShrink: 0, visibility: showAvatar ? 'visible' : 'hidden' }}><Avatar url={theirAvatar} name={getOtherPersonName(activeBooking)} size={30} color={'#6D28D9'} /></div>)}
+                    <div style={{ maxWidth: '72%', display: 'flex', flexDirection: 'column', alignItems: isMe ? 'flex-end' : 'flex-start', gap: '3px' }}>
+                      {isFirstInGroup && !isMe && (<span style={{ fontSize: '11px', color: TEXT_MUTED, paddingLeft: '4px', fontWeight: '600' }}>{getOtherPersonName(activeBooking)?.split(' ')[0]}</span>)}
+                      <div style={{ background: isMe ? '#6D28D9' : '#fff', color: isMe ? '#fff' : TEXT, padding: '10px 15px', borderRadius: isMe ? '20px 20px 6px 20px' : '20px 20px 20px 6px', fontSize: '14.5px', lineHeight: '1.5', boxShadow: isMe ? '0 2px 8px rgba(109,40,217,0.25)' : '0 1px 4px rgba(0,0,0,0.06)', wordBreak: 'break-word' }}>{item.content}</div>
+                      <div style={{ fontSize: '10px', color: TEXT_MUTED, display: 'flex', alignItems: 'center', gap: '4px', paddingLeft: isMe ? 0 : '4px', paddingRight: isMe ? '4px' : 0 }}>{formatTime(item.created_at)}{isMe && <span style={{ color: item.read ? '#6D28D9' : '#9CA3AF', fontSize: '11px' }}>{item.read ? '\u2713\u2713' : '\u2713'}</span>}</div>
+                    </div>
+                  </div>
+                )
+              })}
+              <div ref={messagesEndRef} />
+            </div>
+
+            <div style={{ padding: '5px 16px', background: '#F5F5F5', borderTop: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <Icon name="lock" size={11} color={TEXT_MUTED} style={{ flexShrink: 0 }} />
+              <p style={{ fontSize: '10.5px', color: TEXT_MUTED, margin: 0, fontWeight: '500' }}>Keep all communication on Stuumo &mdash; never share personal contact details.</p>
+            </div>
+            {blockWarning && (
+              <div style={{ margin: '6px 16px 0', padding: '10px 14px', background: '#FEF2F2', border: '1px solid #FECACA', borderRadius: '12px', fontSize: '13px', color: '#B91C1C', display: 'flex', justifyContent: 'space-between', gap: '10px', alignItems: 'flex-start' }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}><Icon name="lock" size={12} />{blockWarning}</span>
+                <button onClick={() => setBlockWarning('')} style={{ background: 'none', border: 'none', color: '#B91C1C', cursor: 'pointer', fontSize: '16px', lineHeight: 1, padding: 0, flexShrink: 0 }}>&times;</button>
+              </div>
+            )}
+            <form onSubmit={sendMessage} style={{ padding: '10px 14px 12px', display: 'flex', gap: '9px', alignItems: 'flex-end', background: '#fff', borderTop: `1px solid ${GREY_LIGHT}` }}>
+              <div style={{ flex: 1, display: 'flex', alignItems: 'flex-end', background: '#F3F2F7', borderRadius: '22px', padding: '0 15px' }}>
+                <textarea ref={inputRef} style={{ flex: 1, padding: '11px 0', border: 'none', fontSize: '15px', fontFamily: 'inherit', outline: 'none', resize: 'none', maxHeight: '100px', minHeight: '22px', overflowY: 'auto', lineHeight: '1.5', boxSizing: 'border-box', background: 'transparent', color: TEXT }} placeholder="Message&hellip;" value={newMessage} onChange={e => setNewMessage(e.target.value)} onKeyDown={handleKeyDown} rows={1} />
+              </div>
+              <button type="submit" disabled={sending || !newMessage.trim()} style={{ width: '44px', height: '44px', background: newMessage.trim() ? '#6D28D9' : GREY_LIGHT, color: newMessage.trim() ? '#fff' : TEXT_MUTED, border: 'none', borderRadius: '50%', cursor: newMessage.trim() ? 'pointer' : 'not-allowed', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, paddingLeft: '2px' }}>{sendSvg}</button>
+            </form>
+          </>
+        )}
+      </div>
+    )
+  }
 
   return (
     <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>

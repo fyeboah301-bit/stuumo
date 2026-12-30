@@ -11,6 +11,7 @@ import {
 import Icon from '../components/Icon'
 import NavBar from '../components/NavBar'
 import Footer from '../components/Footer'
+import { isNativeApp } from '../lib/platform'
 import CreateChildForm from '../components/CreateChildForm'
 import usePageMeta from '../hooks/usePageMeta'
 
@@ -144,9 +145,9 @@ export default function Progress() {
 
   return (
     <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
-      <NavBar />
+      {!isNativeApp() && <NavBar />}
 
-      <div style={{ background: GRADIENT_HERO, padding: isMobile ? '1.75rem 1.25rem' : '2.25rem 2rem', position: 'relative', overflow: 'hidden' }}>
+      <div style={{ background: isNativeApp() ? '#fff' : GRADIENT_HERO, borderBottom: isNativeApp() ? '1px solid #ECEAF1' : 'none', padding: isNativeApp() ? 'calc(env(safe-area-inset-top, 0px) + 16px) 20px 18px' : (isMobile ? '1.75rem 1.25rem' : '2.25rem 2rem'), position: 'relative', overflow: 'hidden' }}>
         <div style={{ maxWidth: '900px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
           {selectedChild && children.length > 1 && (
             <button onClick={() => { setSelectedChild(null); setShowAdd(false) }} style={{ background: 'none', border: 'none', color: BLUE, fontSize: '13px', fontWeight: '700', cursor: 'pointer', fontFamily: 'inherit', padding: 0, marginBottom: '10px' }}>‹ All children</button>
@@ -385,7 +386,7 @@ export default function Progress() {
           </>
         )}
       </div>
-      <Footer />
+      {!isNativeApp() && <Footer />}
     </div>
   )
 }

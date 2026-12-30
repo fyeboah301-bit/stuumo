@@ -6,6 +6,7 @@ import { BLUE, YELLOW, LIGHT_BLUE, GREY_BG, GREY_LIGHT, TEXT_MUTED, DARK_BLUE, P
 import NavBar from '../components/NavBar'
 import Icon from '../components/Icon'
 import Footer from '../components/Footer'
+import { isNativeApp } from '../lib/platform'
 import AnnouncementBanner from '../components/AnnouncementBanner'
 import ProfileEditor from '../components/ProfileEditor'
 import usePageMeta from '../hooks/usePageMeta'
@@ -98,9 +99,9 @@ export default function Dashboard() {
 
   return (
     <div style={{ minHeight: '100vh', background: '#F5F5F5', fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
-      <NavBar />
+      {!isNativeApp() && <NavBar />}
 
-      <div style={{ background: '#FFFFFF', borderBottom: '1px solid #E2E8F0', padding: isMobile ? '1.5rem 1rem' : '2rem 2rem' }}>
+      <div style={{ background: '#FFFFFF', borderBottom: '1px solid #E2E8F0', padding: isNativeApp() ? 'calc(env(safe-area-inset-top, 0px) + 16px) 20px 18px' : (isMobile ? '1.5rem 1rem' : '2rem 2rem') }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
             <AvatarUpload userId={user?.id} currentUrl={profile?.avatar_url} initial={profile?.full_name?.charAt(0)} onUpdate={refreshProfile} role={profile?.role} pendingUrl={profile?.pending_avatar_url} />
@@ -109,7 +110,7 @@ export default function Dashboard() {
                 <Icon name={isTeacher ? 'cap' : profile?.role === 'parent' ? 'users' : 'book'} size={14} />
                 {isTeacher ? 'Teacher' : profile?.role === 'parent' ? 'Parent' : 'Learner'}
               </p>
-              <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '20px' : '26px', fontWeight: '700', color: '#0B0B0B', margin: 0 }}>
+              <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isNativeApp() ? '26px' : (isMobile ? '20px' : '26px'), fontWeight: isNativeApp() ? '800' : '700', color: '#0B0B0B', margin: 0, letterSpacing: isNativeApp() ? '-0.02em' : '0' }}>
                 Welcome back, {profile?.full_name?.split(' ')[0]}
               </h1>
               <p style={{ fontSize: '13px', color: TEXT_MUTED, margin: '5px 0 0', display: 'flex', alignItems: 'center', gap: '5px' }}>
@@ -221,7 +222,7 @@ export default function Dashboard() {
           </div>
         )}
       </div>
-      <Footer />
+      {!isNativeApp() && <Footer />}
     </div>
   )
 }
