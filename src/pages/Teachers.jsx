@@ -7,6 +7,7 @@ import Footer from '../components/Footer'
 import { supabase } from '../lib/supabase'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import usePageMeta from '../hooks/usePageMeta'
+import { isNativeApp } from '../lib/platform'
 import {
   BLUE, YELLOW, DARK_BLUE, LIGHT_BLUE, GREY_BG, GREY_LIGHT,
   TEXT, TEXT_MUTED, GRADIENT_BLUE, SHADOW_LG, SHADOW_XL,
@@ -263,6 +264,82 @@ export default function Teachers() {
     </div>
   )
 
+  const SORT_LABEL = { default: 'Recommended', rating: 'Top rated', reviews: 'Most reviewed', price_asc: 'Price: low to high', price_desc: 'Price: high to low' }
+  const nchip = (label, active, onClick) => (
+    <button onClick={onClick} style={{ fontSize: '13.5px', fontWeight: '600', padding: '8px 15px', borderRadius: '50px', background: active ? '#6D28D9' : '#fff', color: active ? '#fff' : '#3B3646', whiteSpace: 'nowrap', border: 'none', boxShadow: '0 1px 4px rgba(0,0,0,0.05)', flexShrink: 0, fontFamily: 'inherit' }}>{label}</button>
+  )
+
+  if (isNativeApp()) {
+    return (
+      <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
+        <div style={{ position: 'sticky', top: 0, zIndex: 20, background: GREY_BG, paddingTop: 'calc(env(safe-area-inset-top, 0px) + 10px)' }}>
+          <div style={{ padding: '0 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <h1 style={{ fontSize: '30px', fontWeight: '800', color: TEXT, letterSpacing: '-0.03em', margin: 0 }}>Tutors</h1>
+            <button onClick={() => setShowMobileFilters(true)} style={{ width: '40px', height: '40px', borderRadius: '50%', background: '#fff', border: 'none', boxShadow: '0 2px 8px rgba(0,0,0,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative' }}>
+              <Icon name="settings" size={19} color={TEXT} />
+              {activeFilterCount > 0 && <span style={{ position: 'absolute', top: '-2px', right: '-2px', background: '#6D28D9', color: '#fff', borderRadius: '50%', minWidth: '18px', height: '18px', fontSize: '10px', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 4px' }}>{activeFilterCount}</span>}
+            </button>
+          </div>
+          <div style={{ padding: '12px 20px 10px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '9px', background: '#E7E7EC', borderRadius: '13px', padding: '11px 14px' }}>
+              <Icon name="search" size={18} color={TEXT_MUTED} />
+              <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search name, subject or city" style={{ border: 'none', background: 'none', outline: 'none', fontSize: '15px', color: TEXT, flex: 1, fontFamily: 'inherit' }} />
+              {search && <button onClick={() => setSearch('')} style={{ border: 'none', background: 'none', color: TEXT_MUTED, fontSize: '18px', cursor: 'pointer' }}>&times;</button>}
+            </div>
+          </div>
+          <div className="hide-scroll" style={{ display: 'flex', gap: '8px', overflowX: 'auto', padding: '0 20px 12px' }}>
+            {nchip('All subjects', selectedSubjects.length > 0, () => setShowMobileFilters(true))}
+            {nchip('City', filters.city.length > 0, () => setShowMobileFilters(true))}
+            {nchip('Top rated', !!filters.minRating, () => setFilter('minRating', filters.minRating ? '' : '4.5'))}
+            {nchip('Verified', filters.hasCerts, () => setFilter('hasCerts', !filters.hasCerts))}
+            {nchip('Price', !!(filters.minPrice || filters.maxPrice), () => setShowMobileFilters(true))}
+          </div>
+        </div>
+
+        <div style={{ flex: 1, padding: '0 16px calc(env(safe-area-inset-bottom, 0px) + 96px)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 6px 12px' }}>
+            <span style={{ fontSize: '13px', fontWeight: '700', color: TEXT_MUTED }}>{loading ? '\u2026' : `${filtered.length} tutor${filtered.length !== 1 ? 's' : ''}`}</span>
+            <button onClick={() => setShowMobileFilters(true)} style={{ fontSize: '13px', fontWeight: '600', color: BLUE, background: 'none', border: 'none', display: 'flex', alignItems: 'center', gap: '4px', fontFamily: 'inherit' }}>{SORT_LABEL[filters.sortBy] || 'Recommended'} &#9662;</button>
+          </div>
+          {loading ? (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '13px' }}>{[1, 2, 3, 4].map(i => <div key={i} style={{ height: '150px', background: '#fff', borderRadius: '20px', opacity: 0.6 }} />)}</div>
+          ) : filtered.length === 0 ? (
+            <div style={{ textAlign: 'center', padding: '4rem 2rem' }}>
+              <div style={{ color: '#C4B5FD', marginBottom: '1rem', display: 'flex', justifyContent: 'center' }}><Icon name="search" size={44} strokeWidth={1.5} /></div>
+              <h3 style={{ fontSize: '18px', fontWeight: '800', color: TEXT, margin: '0 0 6px' }}>No tutors found</h3>
+              <p style={{ fontSize: '14px', color: TEXT_MUTED, margin: '0 0 1.25rem' }}>Try adjusting your search or filters</p>
+              <button onClick={clearFilters} style={{ padding: '11px 26px', background: '#6D28D9', color: '#fff', border: 'none', borderRadius: '50px', fontSize: '14px', fontWeight: '700', fontFamily: 'inherit' }}>Reset filters</button>
+            </div>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '13px' }}>
+              {filtered.map(t => <NativeTeacherCard key={t.id} teacher={t} selectedSubjects={selectedSubjects} setSelectedSubjects={setSelectedSubjects} />)}
+            </div>
+          )}
+        </div>
+
+        {showMobileFilters && (
+          <div style={{ position: 'fixed', inset: 0, zIndex: 300, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
+            <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.45)' }} onClick={() => setShowMobileFilters(false)} />
+            <div style={{ position: 'relative', background: '#fff', borderRadius: '22px 22px 0 0', maxHeight: '85vh', overflowY: 'auto', padding: '8px 20px calc(env(safe-area-inset-bottom, 0px) + 20px)' }}>
+              <div style={{ width: '40px', height: '4px', borderRadius: '2px', background: '#D9D4E6', margin: '8px auto 14px' }} />
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+                <span style={{ fontSize: '18px', fontWeight: '800', color: TEXT }}>Filters</span>
+                <button onClick={() => setShowMobileFilters(false)} style={{ fontSize: '15px', fontWeight: '700', color: BLUE, background: 'none', border: 'none', fontFamily: 'inherit' }}>Done</button>
+              </div>
+              <div style={{ marginBottom: '18px' }}>
+                <div style={sectionLabel}>Subjects</div>
+                <MultiSelectFilter label="All subjects" options={allSubjects} value={selectedSubjects} onChange={setSelectedSubjects} minWidth={'100%'} />
+              </div>
+              <div style={{ height: '1px', background: GREY_LIGHT, marginBottom: '18px' }} />
+              <FilterPanel />
+              <button onClick={() => setShowMobileFilters(false)} style={{ width: '100%', marginTop: '18px', padding: '14px', background: '#6D28D9', color: '#fff', border: 'none', borderRadius: '13px', fontSize: '15px', fontWeight: '800', fontFamily: 'inherit' }}>Show {filtered.length} tutor{filtered.length !== 1 ? 's' : ''}</button>
+            </div>
+          </div>
+        )}
+      </div>
+    )
+  }
+
   return (
     <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
 
@@ -450,6 +527,69 @@ function SkeletonCard() {
         <div style={{ height: '13px', background: GREY_BG, borderRadius: '6px', width: '50%' }} />
       </div>
       <style>{`@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}`}</style>
+    </div>
+  )
+}
+
+function NativeTeacherCard({ teacher, selectedSubjects, setSelectedSubjects }) {
+  const navigate = useNavigate()
+  const avgRating = teacher.reviews?.length > 0 ? (teacher.reviews.reduce((x, r) => x + r.rating, 0) / teacher.reviews.length).toFixed(1) : null
+  const approvedCerts = teacher.certificates?.filter(c => c.status === 'approved') || []
+  const isVerifiedPro = teacher.is_verified && approvedCerts.length > 0
+  const isTopRated = avgRating && parseFloat(avgRating) >= 4.5 && teacher.reviews?.length >= 3
+  const memberSince = teacher.profiles?.created_at ? new Date(teacher.profiles.created_at) : null
+  const isNew = memberSince && (new Date() - memberSince) < 60 * 24 * 60 * 60 * 1000
+  const subs = teacher.subjects?.slice(0, 3) || []
+  const more = (teacher.subjects?.length || 0) - subs.length
+  const name = teacher.profiles?.full_name || ''
+  const go = (e, to) => { e.stopPropagation(); navigate(to) }
+  const bookBtn = (
+    <button onClick={e => go(e, `/booking?teacher=${teacher.id}`)} style={{ fontSize: '13px', fontWeight: '800', color: '#fff', background: '#6D28D9', border: 'none', padding: '9px 20px', borderRadius: '50px', boxShadow: '0 4px 12px rgba(109,40,217,0.3)', fontFamily: 'inherit' }}>Book</button>
+  )
+  return (
+    <div onClick={() => navigate(`/teachers/${teacher.id}`)} style={{ background: '#fff', borderRadius: '20px', padding: '15px 16px', boxShadow: '0 4px 16px rgba(23,16,40,0.06)', cursor: 'pointer' }}>
+      <div style={{ display: 'flex', gap: '13px', alignItems: 'flex-start' }}>
+        <div style={{ position: 'relative', flexShrink: 0 }}>
+          {teacher.profiles?.avatar_url ? (
+            <img src={teacher.profiles.avatar_url} alt="" style={{ width: '56px', height: '56px', borderRadius: '17px', objectFit: 'cover', display: 'block' }} />
+          ) : (
+            <div style={{ width: '56px', height: '56px', borderRadius: '17px', background: GRADIENT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: '800', fontSize: '20px' }}>{name.charAt(0)}</div>
+          )}
+          {teacher.is_verified && (
+            <div style={{ position: 'absolute', bottom: '-3px', right: '-3px', width: '21px', height: '21px', borderRadius: '50%', background: '#6D28D9', border: '2.5px solid #fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon name="check" size={12} color="#fff" strokeWidth={3} /></div>
+          )}
+        </div>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ fontSize: '16.5px', fontWeight: '800', color: TEXT, letterSpacing: '-0.01em', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12.5px', color: TEXT_MUTED, fontWeight: '500', marginTop: '3px' }}>
+            <Icon name="pin" size={12} color={TEXT_MUTED} />{teacher.profiles?.city}
+            {avgRating && (<><span>&middot;</span><Icon name="star" size={12} color="#F59E0B" /><span style={{ color: TEXT, fontWeight: '700' }}>{avgRating}</span><span>({teacher.reviews.length})</span></>)}
+          </div>
+        </div>
+        <div style={{ textAlign: 'right', flexShrink: 0 }}>
+          {teacher.hourly_rate > 0 ? (
+            <><div style={{ fontSize: '17px', fontWeight: '800', color: TEXT, letterSpacing: '-0.02em' }}>GH&#8373; {teacher.hourly_rate}</div><div style={{ fontSize: '11px', color: TEXT_MUTED, fontWeight: '500' }}>per hour</div></>
+          ) : (
+            <span style={{ fontSize: '11px', fontWeight: '800', color: '#0B7A4B', background: '#E3F5EC', padding: '4px 9px', borderRadius: '50px', whiteSpace: 'nowrap' }}>Free first lesson</span>
+          )}
+        </div>
+      </div>
+      {subs.length > 0 && (
+        <div style={{ display: 'flex', gap: '6px', marginTop: '12px', flexWrap: 'wrap' }}>
+          {subs.map(sub => (
+            <span key={sub} onClick={e => { e.stopPropagation(); setSelectedSubjects(selectedSubjects.includes(sub) ? selectedSubjects.filter(x => x !== sub) : [...selectedSubjects, sub]) }} style={{ fontSize: '11.5px', fontWeight: '600', color: selectedSubjects.includes(sub) ? '#fff' : '#4A4458', background: selectedSubjects.includes(sub) ? '#6D28D9' : '#F3F2F7', padding: '5px 11px', borderRadius: '9px' }}>{sub}</span>
+          ))}
+          {more > 0 && <span style={{ fontSize: '11.5px', fontWeight: '600', color: TEXT_MUTED, background: '#F3F2F7', padding: '5px 11px', borderRadius: '9px' }}>+{more}</span>}
+        </div>
+      )}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '13px', minHeight: '32px' }}>
+        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+          {isVerifiedPro && <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '10.5px', fontWeight: '800', color: '#6D28D9', background: '#F2ECFD', padding: '4px 9px', borderRadius: '50px' }}><Icon name="shield" size={11} color="#6D28D9" />Verified Pro</span>}
+          {isTopRated && <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '10.5px', fontWeight: '800', color: '#B45309', background: '#FEF3E2', padding: '4px 9px', borderRadius: '50px' }}><Icon name="star" size={10} color="#B45309" />Top rated</span>}
+          {isNew && <span style={{ fontSize: '10.5px', fontWeight: '800', color: '#1D4ED8', background: '#E6F0FB', padding: '4px 9px', borderRadius: '50px' }}>New</span>}
+        </div>
+        {bookBtn}
+      </div>
     </div>
   )
 }
