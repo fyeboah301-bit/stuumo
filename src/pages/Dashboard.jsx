@@ -500,12 +500,12 @@ function TeacherOverview({ userId, profile, navigate, setActiveSection }) {
       {/* ── Stats (secondary) ──────────────────────────────────────── */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '12px', marginBottom: '1.25rem' }}>
         {[
-          { icon: 'calendar', label: 'Total bookings', value: stats.totalBookings, sub: `${stats.pendingBookings} pending` },
+          { icon: 'calendar', label: 'Total bookings', value: stats.totalBookings, sub: `${stats.pendingBookings} pending`, go: () => navigate('/booking-requests') },
           { icon: 'users', label: 'Students taught', value: stats.totalStudents, sub: 'unique learners' },
-          { icon: 'wallet', label: 'Total earned', value: `GH₵ ${stats.totalEarned.toFixed(2)}`, sub: `GH₵ ${stats.pendingPayout.toFixed(2)} pending` },
+          { icon: 'wallet', label: 'Total earned', value: `GH₵ ${stats.totalEarned.toFixed(2)}`, sub: `GH₵ ${stats.pendingPayout.toFixed(2)} pending`, go: () => setActiveSection?.('earnings') },
           { icon: 'star', label: 'Average rating', value: stats.avgRating || '—', sub: `${stats.reviewCount} review${stats.reviewCount !== 1 ? 's' : ''}` },
-        ].map(({ icon, label, value, sub }) => (
-          <div key={label} style={{ position: 'relative', overflow: 'hidden', background: '#fff', borderRadius: '18px', border: '1px solid #ECEAF1', padding: '1.3rem', boxShadow: '0 3px 14px rgba(23,16,40,0.05)' }}>
+        ].map(({ icon, label, value, sub, go }) => (
+          <div key={label} onClick={go} style={{ position: 'relative', overflow: 'hidden', background: '#fff', borderRadius: '18px', border: '1px solid #ECEAF1', padding: '1.3rem', boxShadow: '0 3px 14px rgba(23,16,40,0.05)', cursor: go ? 'pointer' : 'default' }}>
             <div style={{ width: '40px', height: '40px', borderRadius: '11px', background: PURPLE_TINT, color: '#6D28D9', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '12px' }}><Icon name={icon} size={20} /></div>
             <div style={{ fontSize: '28px', fontWeight: '700', color: '#17141D', lineHeight: 1, marginBottom: '6px', letterSpacing: '-0.02em' }}>{value}</div>
             <div style={{ fontSize: '12.5px', color: '#17141D', fontWeight: '600' }}>{label}</div>
@@ -665,16 +665,16 @@ function LearnerOverview({ userId, profile }) {
       {/* ── Stat glance ─────────────────────────────────────────────── */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '12px', marginBottom: '1.25rem' }}>
         {[
-          { icon: 'calendar', label: 'Active bookings', value: bookingCount },
-          { icon: 'bell', label: 'Unread alerts', value: unreadCount },
-        ].map(({ icon, label, value }) => (
-          <div key={label} style={{ position: 'relative', overflow: 'hidden', borderRadius: '18px', padding: '1.25rem 1.3rem', border: '1px solid #ECEAF1', background: '#fff', boxShadow: '0 3px 14px rgba(23,16,40,0.05)' }}>
+          { icon: 'calendar', label: 'Active bookings', value: bookingCount, to: '/booking?tab=bookings' },
+          { icon: 'bell', label: 'Unread alerts', value: unreadCount, to: '/messages' },
+        ].map(({ icon, label, value, to }) => (
+          <Link key={label} to={to} style={{ position: 'relative', overflow: 'hidden', borderRadius: '18px', padding: '1.25rem 1.3rem', border: '1px solid #ECEAF1', background: '#fff', boxShadow: '0 3px 14px rgba(23,16,40,0.05)', textDecoration: 'none', display: 'block' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
               <div style={{ width: '40px', height: '40px', borderRadius: '11px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: PURPLE_TINT, color: '#6D28D9' }}><Icon name={icon} size={20} /></div>
               <div style={{ fontSize: '30px', fontWeight: '700', lineHeight: 1, color: '#17141D', letterSpacing: '-0.02em' }}>{value}</div>
             </div>
             <div style={{ fontSize: '13px', fontWeight: '600', color: TEXT_MUTED }}>{label}</div>
-          </div>
+          </Link>
         ))}
       </div>
 

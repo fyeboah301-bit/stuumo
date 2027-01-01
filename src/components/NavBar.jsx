@@ -124,8 +124,8 @@ export default function NavBar() {
                   <div style={{ fontSize: '12px', color: 'rgba(0,0,0,0.55)', textTransform: 'capitalize' }}>{profile.role}</div>
                 </div>
               </div>
-              <Link to="/dashboard" onClick={() => setMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '11px 10px', fontSize: '14px', color: '#0B0B0B', textDecoration: 'none', borderRadius: '10px', fontWeight: '600' }}>
-                <Icon name="user" size={17} /> My Dashboard
+              <Link to={profile?.role === 'parent' ? '/progress' : '/dashboard'} onClick={() => setMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '11px 10px', fontSize: '14px', color: '#0B0B0B', textDecoration: 'none', borderRadius: '10px', fontWeight: '600' }}>
+                <Icon name="user" size={17} /> {profile?.role === 'parent' ? 'My Children' : 'My Dashboard'}
               </Link>
               <Link to="/support" onClick={() => setMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '11px 10px', fontSize: '14px', color: '#0B0B0B', textDecoration: 'none', borderRadius: '10px', fontWeight: '600' }}>
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M5 5l4.6 4.6M14.4 14.4 19 19M19 5l-4.6 4.6M9.6 14.4 5 19"/></svg> Help &amp; Support
@@ -190,7 +190,7 @@ export default function NavBar() {
                   <NavLink to="/messages"    label="Messages"       isActive={isActive('/messages')} />
                   <NavLink to="/assignments" label="Assignments"    isActive={isActive('/assignments')} />
                   {profile?.role === 'parent' && <NavLink to="/progress" label="My Children" isActive={isActive('/progress')} />}
-                  <NavLink to="/dashboard"   label="My Dashboard"   isActive={isActive('/dashboard')} />
+                  {profile?.role !== 'parent' && <NavLink to="/dashboard"   label="My Dashboard"   isActive={isActive('/dashboard')} />}
                 </>
               )}
             </div>
