@@ -151,14 +151,14 @@ export default function BookingRequests() {
 
       <div style={{ background: isNativeApp() ? '#fff' : GRADIENT_HERO, borderBottom: isNativeApp() ? '1px solid #ECEAF1' : 'none', padding: isNativeApp() ? 'calc(env(safe-area-inset-top, 0px) + 16px) 20px 18px' : (isMobile ? '2rem 1.25rem' : '2.5rem 2rem'), position: isNativeApp() ? 'sticky' : 'relative', top: 0, zIndex: 20, overflow: 'hidden' }}>
         <div style={{ maxWidth: '960px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
-          <div style={{ marginBottom: '1.75rem' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#F5F5F5', border: '1px solid #E2E8F0', color: YELLOW, fontSize: '11px', fontWeight: '700', letterSpacing: '0.08em', textTransform: 'uppercase', padding: '4px 14px', borderRadius: '50px', marginBottom: '12px' }}>
+          <div style={{ marginBottom: isNativeApp() ? '0.75rem' : '1.75rem' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#F5F5F5', border: '1px solid #E2E8F0', color: YELLOW, fontSize: '11px', fontWeight: '700', letterSpacing: '0.08em', textTransform: 'uppercase', padding: '4px 14px', borderRadius: '50px', marginBottom: '12px', display: isNativeApp() ? 'none' : 'inline-flex' }}>
               <Icon name="clipboard" size={16} style={{marginRight:7,verticalAlign:'-2px'}} />Teacher dashboard
             </div>
-            <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '26px' : '36px', color: '#0B0B0B', marginBottom: '8px', fontWeight: '700', letterSpacing: '-0.02em', lineHeight: '1.15' }}>
+            <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isNativeApp() ? '25px' : (isMobile ? '26px' : '36px'), color: '#0B0B0B', marginBottom: '8px', fontWeight: '800', letterSpacing: '-0.02em', lineHeight: '1.15' }}>
               Booking Requests
             </h1>
-            <p style={{ fontSize: '14px', color: 'rgba(0,0,0,0.7)', margin: 0, lineHeight: '1.6' }}>
+            <p style={{ fontSize: '14px', color: 'rgba(0,0,0,0.7)', margin: 0, lineHeight: '1.6', display: isNativeApp() ? 'none' : 'block' }}>
               Review and respond to private session requests from parents and learners
             </p>
           </div>
@@ -169,13 +169,22 @@ export default function BookingRequests() {
               ['checkCircle', confirmed.length, 'Confirmed'],
               ['x', declined.length, 'Declined'],
             ].map(([icon, count, label]) => (
-              <div key={label} style={{ background: 'rgba(0,0,0,0.1)', backdropFilter: 'blur(4px)', borderRadius: '14px', padding: isMobile ? '1rem' : '1.25rem', textAlign: 'center', border: '1px solid rgba(0,0,0,0.15)' }}>
-                <div style={{ marginBottom: '6px', color: '#fff', display: 'flex', justifyContent: 'center' }}><Icon name={icon} size={isMobile ? 20 : 24} /></div>
+              <div key={label} style={{ background: isNativeApp() ? '#F7F6FA' : 'rgba(0,0,0,0.1)', backdropFilter: 'blur(4px)', borderRadius: '14px', padding: isNativeApp() ? '11px 8px' : (isMobile ? '1rem' : '1.25rem'), textAlign: 'center', border: isNativeApp() ? '1px solid #ECEAF1' : '1px solid rgba(0,0,0,0.15)' }}>
+                <div style={{ marginBottom: '6px', color: '#fff', display: 'flex', justifyContent: 'center' }}><Icon name={icon} size={isMobile ? 20 : 24} color={isNativeApp() ? '#6D28D9' : '#fff'} /></div>
                 <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '26px' : '34px', fontWeight: '700', color: YELLOW, lineHeight: 1 }}>{count}</div>
                 <div style={{ fontSize: '11px', color: 'rgba(0,0,0,0.65)', marginTop: '5px', textTransform: 'uppercase', letterSpacing: '0.07em', fontWeight: '600' }}>{label}</div>
               </div>
             ))}
           </div>
+          {isNativeApp() && (
+            <div style={{ display: 'flex', gap: '8px', marginTop: '14px' }}>
+              {[['pending', '⏳ Pending', pending.length], ['upcoming', 'Upcoming', upcomingList.length], ['past', 'Past', pastList.length]].map(([key, label, count]) => (
+                <button key={key} onClick={() => setTab(key)} style={{ flex: 1, padding: '9px 8px', border: 'none', borderRadius: '50px', fontSize: '12.5px', fontWeight: '700', fontFamily: 'inherit', cursor: 'pointer', background: tab === key ? '#6D28D9' : '#F3F2F7', color: tab === key ? '#fff' : '#4A4458', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                  {label}<span style={{ background: tab === key ? 'rgba(255,255,255,0.25)' : '#fff', color: tab === key ? '#fff' : TEXT_MUTED, borderRadius: '50px', padding: '0 7px', fontSize: '11px', fontWeight: '800' }}>{count}</span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
@@ -188,7 +197,7 @@ export default function BookingRequests() {
           </div>
         )}
 
-        <div style={{ display: 'flex', gap: '4px', marginBottom: '1.5rem', background: '#fff', padding: '4px', borderRadius: '24px', border: BORDER, maxWidth: '100%', flexWrap: 'wrap', boxShadow: SHADOW_LG }}>
+        {!isNativeApp() && (<div style={{ display: 'flex', gap: '4px', marginBottom: '1.5rem', background: '#fff', padding: '4px', borderRadius: '24px', border: BORDER, maxWidth: '100%', flexWrap: 'wrap', boxShadow: SHADOW_LG }}>
           {[
             ['pending', '⏳ Pending', pending.length],
             ['upcoming', 'Upcoming', upcomingList.length],
@@ -200,7 +209,7 @@ export default function BookingRequests() {
               <span style={{ background: tab === key ? 'rgba(0,0,0,0.25)' : GREY_LIGHT, color: tab === key ? '#fff' : TEXT_MUTED, borderRadius: '50px', padding: '1px 8px', fontSize: '11px', fontWeight: '800' }}>{count}</span>
             </button>
           ))}
-        </div>
+        </div>)}
 
         {tab === 'pending' && pending.length > 0 && (
           <div style={{ background: '#F5F5F5', borderRadius: '14px', padding: '12px 16px', marginBottom: '1.25rem', border: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', gap: '10px' }}>

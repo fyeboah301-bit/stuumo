@@ -299,15 +299,15 @@ export default function LiveSessions() {
       {/* HERO */}
       <div style={{ background: '#FFFFFF', borderBottom: '1px solid #E2E8F0', position: isNativeApp() ? 'sticky' : 'static', top: 0, zIndex: 20 }}>
         <div style={{ position: 'relative', zIndex: 2, padding: isNativeApp() ? 'calc(env(safe-area-inset-top, 0px) + 14px) 1.25rem 1.25rem' : (isMobile ? '2.5rem 1.25rem' : '3.5rem 2.5rem'), maxWidth: '920px', margin: '0 auto' }}>
-          <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem', marginBottom: !isTeacher ? '1.75rem' : 0, flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem', marginBottom: isNativeApp() ? (!isTeacher ? '0.85rem' : 0) : (!isTeacher ? '1.75rem' : 0), flexWrap: 'wrap' }}>
             <div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#F5F5F5', border: '1px solid #E2E8F0', color: YELLOW, fontSize: '11px', fontWeight: '700', letterSpacing: '0.08em', textTransform: 'uppercase', padding: '4px 14px', borderRadius: '50px', marginBottom: '12px' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#F5F5F5', border: '1px solid #E2E8F0', color: YELLOW, fontSize: '11px', fontWeight: '700', letterSpacing: '0.08em', textTransform: 'uppercase', padding: '4px 14px', borderRadius: '50px', marginBottom: '12px', display: isNativeApp() ? 'none' : 'inline-flex' }}>
                 <Icon name="video" size={16} style={{marginRight:7,verticalAlign:'-2px'}} />{isTeacher ? 'Teacher dashboard' : `${upcomingSessions.length} upcoming session${upcomingSessions.length !== 1 ? 's' : ''}`}
               </div>
-              <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '28px' : '42px', color: '#0B0B0B', marginBottom: '8px', fontWeight: '700', letterSpacing: '-0.02em', lineHeight: '1.15' }}>
+              <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isNativeApp() ? '25px' : (isMobile ? '28px' : '42px'), color: '#0B0B0B', marginBottom: isNativeApp() ? '0' : '8px', fontWeight: '800', letterSpacing: '-0.02em', lineHeight: '1.15' }}>
                 {isTeacher ? 'My Live Sessions' : 'Live Online Sessions'}
               </h1>
-              <p style={{ fontSize: isMobile ? '14px' : '16px', color: 'rgba(0,0,0,0.75)', margin: 0, lineHeight: '1.6', maxWidth: '480px' }}>
+              <p style={{ fontSize: isMobile ? '14px' : '16px', color: 'rgba(0,0,0,0.75)', margin: 0, lineHeight: '1.6', maxWidth: '480px', display: isNativeApp() ? 'none' : 'block' }}>
                 {isTeacher ? 'Create and manage your group sessions with enrolled students' : 'Join live classes with verified teachers from anywhere'}
               </p>
             </div>

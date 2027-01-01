@@ -719,11 +719,18 @@ export default function Booking() {
       {/* HERO */}
       <div style={{ background: isNativeApp() ? '#fff' : GRADIENT_HERO, borderBottom: isNativeApp() ? '1px solid #ECEAF1' : 'none', padding: isNativeApp() ? 'calc(env(safe-area-inset-top, 0px) + 16px) 20px 18px' : (isMobile ? '2rem 1.25rem' : '2.5rem 2rem'), position: isNativeApp() ? 'sticky' : 'relative', top: 0, zIndex: 20, overflow: 'hidden' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
-          <p style={{ fontSize: '12px', fontWeight: '700', color: YELLOW, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '8px' }}>Private Sessions</p>
-          <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '26px' : '36px', color: '#0B0B0B', marginBottom: '8px', fontWeight: '700', letterSpacing: '-0.02em' }}>Book a private session</h1>
-          <p style={{ fontSize: isMobile ? '14px' : '15px', color: 'rgba(0,0,0,0.75)', margin: 0, lineHeight: '1.6' }}>
+          <p style={{ fontSize: '12px', fontWeight: '700', color: YELLOW, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '8px', display: isNativeApp() ? 'none' : 'block' }}>Private Sessions</p>
+          <h1 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isNativeApp() ? '25px' : (isMobile ? '26px' : '36px'), color: '#0B0B0B', marginBottom: isNativeApp() ? '0' : '8px', fontWeight: '800', letterSpacing: '-0.02em' }}>Book a private session</h1>
+          <p style={{ fontSize: isMobile ? '14px' : '15px', color: 'rgba(0,0,0,0.75)', margin: 0, lineHeight: '1.6', display: isNativeApp() ? 'none' : 'block' }}>
             One-on-one online sessions with verified teachers — free to request, no payment until confirmed
           </p>
+          {isNativeApp() && (
+            <div style={{ display: 'flex', gap: '8px', marginTop: '12px' }}>
+              {[['new', 'New booking'], ['history', `My bookings${unpaidCount > 0 ? ` · ${unpaidCount} to pay` : ''}`]].map(([key, label]) => (
+                <button key={key} onClick={() => setActiveTab(key)} style={{ flex: 1, padding: '9px 10px', border: 'none', borderRadius: '50px', fontSize: '12.5px', fontWeight: '700', fontFamily: 'inherit', cursor: 'pointer', background: activeTab === key ? '#6D28D9' : '#F3F2F7', color: activeTab === key ? '#fff' : (key === 'history' && unpaidCount > 0 ? '#6D28D9' : '#4A4458'), whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{label}</button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
@@ -733,7 +740,7 @@ export default function Booking() {
         <PayNowBanner bookings={bookings} userEmail={user?.email} onSuccess={fetchMyBookings} />
 
         {/* TABS */}
-        <div style={{ display: 'flex', gap: '4px', background: '#fff', padding: '4px', borderRadius: '50px', border: BORDER, marginBottom: '1.75rem', width: 'fit-content', boxShadow: SHADOW_LG }}>
+        {!isNativeApp() && (<div style={{ display: 'flex', gap: '4px', background: '#fff', padding: '4px', borderRadius: '50px', border: BORDER, marginBottom: '1.75rem', width: 'fit-content', boxShadow: SHADOW_LG }}>
           {[
             ['new',     'New booking'],
             ['history', `My bookings (${bookings.length})${unpaidCount > 0 ? ` · ${unpaidCount} to pay` : ''}`],
@@ -743,7 +750,7 @@ export default function Booking() {
               {label}
             </button>
           ))}
-        </div>
+        </div>)}
 
         {/* NEW BOOKING TAB */}
         <PullToRefresh onRefresh={async () => { await Promise.all([fetchMyBookings(), fetchTeachers()]) }} />
