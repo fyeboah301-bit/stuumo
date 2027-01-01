@@ -19,6 +19,7 @@ import Footer from '../components/Footer'
 import { isNativeApp } from '../lib/platform'
 import heroImg from '../assets/images/hero.png'
 import usePageMeta from '../hooks/usePageMeta'
+import PullToRefresh from '../components/PullToRefresh'
 
 const toMin = (t) => { const [h, m] = t.slice(0, 5).split(':').map(Number); return h * 60 + m }
 
@@ -293,6 +294,7 @@ export default function LiveSessions() {
     <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
 
       {!isNativeApp() && (user ? <NavBar /> : <PublicNav />)}
+      <PullToRefresh onRefresh={fetchSessions} />
 
       {/* HERO */}
       <div style={{ background: '#FFFFFF', borderBottom: '1px solid #E2E8F0', position: isNativeApp() ? 'sticky' : 'static', top: 0, zIndex: 20 }}>

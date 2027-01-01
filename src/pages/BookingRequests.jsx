@@ -13,6 +13,7 @@ import NavBar from '../components/NavBar'
 import Footer from '../components/Footer'
 import { isNativeApp } from '../lib/platform'
 import usePageMeta from '../hooks/usePageMeta'
+import PullToRefresh from '../components/PullToRefresh'
 
 const sendEmail = async (payload) => {
   try { await supabase.functions.invoke('send-booking-email', { body: payload }) }
@@ -146,6 +147,7 @@ export default function BookingRequests() {
   return (
     <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
       {!isNativeApp() && <NavBar />}
+      <PullToRefresh onRefresh={fetchBookings} />
 
       <div style={{ background: isNativeApp() ? '#fff' : GRADIENT_HERO, borderBottom: isNativeApp() ? '1px solid #ECEAF1' : 'none', padding: isNativeApp() ? 'calc(env(safe-area-inset-top, 0px) + 16px) 20px 18px' : (isMobile ? '2rem 1.25rem' : '2.5rem 2rem'), position: isNativeApp() ? 'sticky' : 'relative', top: 0, zIndex: 20, overflow: 'hidden' }}>
         <div style={{ maxWidth: '960px', margin: '0 auto', position: 'relative', zIndex: 1 }}>

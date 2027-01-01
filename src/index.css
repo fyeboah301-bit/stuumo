@@ -94,3 +94,5 @@ html.native-app [role="button"] { -webkit-user-select: none; user-select: none; 
 html.native-app input,
 html.native-app textarea,
 html.native-app [contenteditable="true"] { -webkit-user-select: text; user-select: text; }
+
+@keyframes ptr-spin { to { transform: rotate(360deg); } }

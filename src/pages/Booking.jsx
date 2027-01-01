@@ -17,6 +17,7 @@ import Footer from '../components/Footer'
 import { isNativeApp } from '../lib/platform'
 import CreateChildForm from '../components/CreateChildForm'
 import usePageMeta from '../hooks/usePageMeta'
+import PullToRefresh from '../components/PullToRefresh'
 
 const sendEmail = async (payload) => {
   try { await supabase.functions.invoke('send-booking-email', { body: payload }) }
@@ -745,6 +746,7 @@ export default function Booking() {
         </div>
 
         {/* NEW BOOKING TAB */}
+        <PullToRefresh onRefresh={async () => { await Promise.all([fetchMyBookings(), fetchTeachers()]) }} />
         {activeTab === 'new' && (
           <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '1.5rem', alignItems: 'start' }}>
 

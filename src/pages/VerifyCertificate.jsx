@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { isNativeApp } from '../lib/platform'
 import Logo from '../components/Logo'
 import { supabase } from '../lib/supabase'
 import { Link, useParams } from 'react-router-dom'
@@ -48,7 +49,7 @@ export default function VerifyCertificate() {
     <div style={{ minHeight: '100vh', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column' }}>
 
       {/* NAV */}
-      <nav style={{ background: GRADIENT_HERO, padding: '0.875rem 1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'sticky', top: 0, zIndex: 100, borderBottom: '1px solid rgba(0,0,0,0.08)' }}>
+      <nav style={{ background: GRADIENT_HERO, padding: isNativeApp() ? 'calc(env(safe-area-inset-top, 0px) + 0.875rem) 1.5rem 0.875rem' : '0.875rem 1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'sticky', top: 0, zIndex: 100, borderBottom: '1px solid rgba(0,0,0,0.08)' }}>
         <Link to="/" style={{ display: 'inline-block', textDecoration: 'none' }}>
           <Logo variant="yellow" height={30} />
         </Link>
