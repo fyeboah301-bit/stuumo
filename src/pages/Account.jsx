@@ -1,48 +1,96 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { supabase } from '../lib/supabase'
 import { isNativeApp } from '../lib/platform'
 import usePageMeta from '../hooks/usePageMeta'
 import Icon from '../components/Icon'
 import NavBar from '../components/NavBar'
-import {
-  GREY_BG, GREY_LIGHT, TEXT, TEXT_MUTED,
-} from '../styles/colors'
+import { GREY_BG, TEXT, TEXT_MUTED } from '../styles/colors'
+
+const COLUMN = { name: 'full_name', phone: 'phone', city: 'city', country: 'country' }
 
 export default function Account() {
   usePageMeta('Account')
-  const { user, profile, signOut } = useAuth()
+  const { user, profile, refreshProfile, signOut } = useAuth()
   const navigate = useNavigate()
   const [loggingOut, setLoggingOut] = useState(false)
+  const [editingField, setEditingField] = useState(null)
+  const [fieldVal, setFieldVal] = useState('')
+  const [savingField, setSavingField] = useState(false)
 
   const role = profile?.role
   const isTeacher = role === 'teacher'
   const roleLabel = isTeacher ? 'Teacher' : role === 'parent' ? 'Parent' : 'Learner'
   const roleIcon = isTeacher ? 'cap' : role === 'parent' ? 'users' : 'book'
-  const editDest = '/edit-profile'
 
   const handleLogout = async () => {
     setLoggingOut(true)
     try { await signOut() } finally { navigate('/') }
   }
 
-  const Row = ({ icon, label, value, onClick, soon, danger }) => (
-    <div onClick={onClick}
-      style={{ display: 'flex', alignItems: 'center', gap: '13px', padding: '13px 2px', borderBottom: `1px solid #F3F1F7`, cursor: onClick ? 'pointer' : 'default' }}>
-      <div style={{ width: '34px', height: '34px', borderRadius: '10px', background: danger ? '#FEECEC' : '#F3F2F7', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-        <Icon name={icon} size={17} color={danger ? '#DC2626' : '#6D28D9'} />
+  const startEdit = (key, current) => { setEditingField(key); setFieldVal(current || '') }
+  const saveField = async () => {
+    if (!editingField) return
+    const col = COLUMN[editingField]
+    const val = fieldVal.trim()
+    setSavingField(true)
+    try {
+      await supabase.from('profiles').update({ [col]: val || null }).eq('id', user.id)
+      await refreshProfile()
+    } catch { /* ignore */ }
+    setSavingField(false)
+    setEditingField(null)
+  }
+
+  const rowStyle = { display: 'flex', alignItems: 'center', gap: '13px', padding: '13px 2px', borderBottom: '1px solid #F3F1F7', minHeight: '54px' }
+  const iconBox = (danger) => ({ width: '34px', height: '34px', borderRadius: '10px', background: danger ? '#FEECEC' : '#F3F2F7', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 })
+  const groupStyle = { background: '#fff', borderRadius: '16px', padding: '2px 14px', boxShadow: '0 2px 10px rgba(23,16,40,0.05)' }
+  const grpLabel = { fontSize: '11.5px', fontWeight: '800', color: '#9A94A6', letterSpacing: '0.06em', margin: '18px 4px 7px' }
+
+  const EditRow = ({ icon, label, fieldKey, value, placeholder }) => {
+    const active = editingField === fieldKey
+    return (
+      <div style={rowStyle}>
+        <div style={iconBox(false)}><Icon name={icon} size={17} color="#6D28D9" /></div>
+        {active ? (
+          <>
+            <input autoFocus value={fieldVal} onChange={e => setFieldVal(e.target.value)} placeholder={placeholder}
+              onKeyDown={e => { if (e.key === 'Enter') saveField() }}
+              style={{ flex: 1, minWidth: 0, border: 'none', outline: 'none', fontSize: '15px', fontFamily: 'inherit', color: TEXT, background: 'transparent', fontWeight: '600' }} />
+            <button onClick={() => setEditingField(null)} style={{ fontSize: '13px', fontWeight: '600', color: TEXT_MUTED, background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', flexShrink: 0 }}>Cancel</button>
+            <button onClick={saveField} disabled={savingField} style={{ fontSize: '13px', fontWeight: '800', color: '#fff', background: '#6D28D9', border: 'none', borderRadius: '50px', padding: '7px 16px', cursor: 'pointer', fontFamily: 'inherit', flexShrink: 0 }}>{savingField ? '…' : 'Save'}</button>
+          </>
+        ) : (
+          <div onClick={() => startEdit(fieldKey, value)} style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1, cursor: 'pointer', minWidth: 0 }}>
+            <span style={{ fontSize: '14.5px', fontWeight: '600', color: TEXT, flexShrink: 0 }}>{label}</span>
+            <span style={{ marginLeft: 'auto', fontSize: '13.5px', color: value ? TEXT_MUTED : '#9A94A6', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '55%', textAlign: 'right' }}>{value || placeholder}</span>
+            <Icon name="edit" size={15} color="#C9C4D4" />
+          </div>
+        )}
       </div>
+    )
+  }
+
+  const ReadRow = ({ icon, label, value }) => (
+    <div style={rowStyle}>
+      <div style={iconBox(false)}><Icon name={icon} size={17} color="#6D28D9" /></div>
+      <span style={{ fontSize: '14.5px', fontWeight: '600', color: TEXT }}>{label}</span>
+      <span style={{ marginLeft: 'auto', fontSize: '13.5px', color: TEXT_MUTED, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '55%', textAlign: 'right' }}>{value}</span>
+    </div>
+  )
+
+  const NavRow = ({ icon, label, onClick, value, soon, danger }) => (
+    <div onClick={onClick} style={{ ...rowStyle, cursor: onClick ? 'pointer' : 'default' }}>
+      <div style={iconBox(danger)}><Icon name={icon} size={17} color={danger ? '#DC2626' : '#6D28D9'} /></div>
       <span style={{ fontSize: '14.5px', fontWeight: '600', color: danger ? '#DC2626' : TEXT }}>{label}</span>
       <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '8px' }}>
-        {value && <span style={{ fontSize: '13.5px', color: TEXT_MUTED, maxWidth: '150px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{value}</span>}
+        {value && <span style={{ fontSize: '13.5px', color: TEXT_MUTED }}>{value}</span>}
         {soon && <span style={{ fontSize: '10.5px', fontWeight: '700', color: '#8A8594', background: '#F1EFF6', padding: '2px 8px', borderRadius: '50px' }}>Soon</span>}
         {onClick && <Icon name="chevronRight" size={18} color="#C9C4D4" />}
       </div>
     </div>
   )
-
-  const groupStyle = { background: '#fff', borderRadius: '16px', padding: '2px 14px', boxShadow: '0 2px 10px rgba(23,16,40,0.05)' }
-  const grpLabel = { fontSize: '11.5px', fontWeight: '800', color: '#9A94A6', letterSpacing: '0.06em', margin: '18px 4px 7px' }
 
   const body = (
     <>
@@ -59,31 +107,28 @@ export default function Account() {
         </div>
       </div>
 
-      <button onClick={() => navigate(editDest)} style={{ width: '100%', padding: '11px', fontSize: '13.5px', fontWeight: '800', color: '#6D28D9', background: '#fff', border: '1.5px solid #E2D9F7', borderRadius: '50px', fontFamily: 'inherit', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '7px' }}>
-        <Icon name="edit" size={15} color="#6D28D9" />Edit profile
-      </button>
-
       <div style={grpLabel}>PERSONAL DETAILS</div>
       <div style={groupStyle}>
-        <Row icon="user" label="Full name" value={profile?.full_name} onClick={() => navigate(editDest)} />
-        <Row icon="mail" label="Email" value={profile?.email || user?.email} onClick={() => navigate(editDest)} />
-        <Row icon="phone" label="Phone" value={profile?.phone || 'Add'} onClick={() => navigate(editDest)} />
-        <Row icon="pin" label="Location" value={[profile?.city, profile?.country].filter(Boolean).join(', ') || 'Add'} onClick={() => navigate(editDest)} />
+        <EditRow icon="user" label="Full name" fieldKey="name" value={profile?.full_name} placeholder="Add your name" />
+        <ReadRow icon="mail" label="Email" value={profile?.email || user?.email} />
+        <EditRow icon="phone" label="Phone" fieldKey="phone" value={profile?.phone} placeholder="Add phone" />
+        <EditRow icon="pin" label="City" fieldKey="city" value={profile?.city} placeholder="Add city" />
+        <EditRow icon="globe" label="Country" fieldKey="country" value={profile?.country} placeholder="Add country" />
       </div>
-      {isTeacher && <div style={{ fontSize: '11.5px', color: TEXT_MUTED, margin: '7px 4px 0', lineHeight: '1.5' }}>Changes to your public profile are reviewed before going live.</div>}
+      <div style={{ fontSize: '11.5px', color: TEXT_MUTED, margin: '7px 4px 0', lineHeight: '1.5' }}>Tap a field to edit it. {isTeacher && 'Your profile photo is reviewed before going live.'}</div>
 
       <div style={grpLabel}>SETTINGS</div>
       <div style={groupStyle}>
-        <Row icon="bell" label="Notifications" soon />
-        <Row icon="lock" label="Change password" onClick={() => navigate('/reset-password')} />
-        <Row icon="globe" label="Language" value="English" soon />
+        <NavRow icon="bell" label="Notifications" soon />
+        <NavRow icon="lock" label="Change password" onClick={() => navigate('/reset-password')} />
+        <NavRow icon="globe" label="Language" value="English" soon />
       </div>
 
       <div style={grpLabel}>PRIVACY &amp; SUPPORT</div>
       <div style={groupStyle}>
-        <Row icon="chat" label="Help &amp; Support" onClick={() => navigate('/support')} />
-        <Row icon="shield" label="Request data changes" onClick={() => navigate('/support?topic=data')} />
-        <Row icon="doc" label="Terms &amp; Privacy" onClick={() => navigate('/terms')} />
+        <NavRow icon="chat" label="Help &amp; Support" onClick={() => navigate('/support')} />
+        <NavRow icon="shield" label="Request data changes" onClick={() => navigate('/support?topic=data')} />
+        <NavRow icon="doc" label="Terms &amp; Privacy" onClick={() => navigate('/terms')} />
       </div>
 
       <button onClick={handleLogout} disabled={loggingOut}
@@ -97,7 +142,7 @@ export default function Account() {
   if (isNativeApp()) {
     return (
       <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 'calc(64px + env(safe-area-inset-bottom, 0px))', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column', zIndex: 1 }}>
-        <div style={{ paddingTop: 'calc(env(safe-area-inset-top, 0px) + 8px)', padding: 'calc(env(safe-area-inset-top, 0px) + 8px) 18px 10px', display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+        <div style={{ padding: 'calc(env(safe-area-inset-top, 0px) + 8px) 18px 10px', display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
           <button onClick={() => navigate(-1)} style={{ background: 'none', border: 'none', color: '#6D28D9', cursor: 'pointer', padding: '2px', display: 'flex' }}><Icon name="chevronLeft" size={26} color="#6D28D9" /></button>
           <div style={{ fontSize: '19px', fontWeight: '800', color: TEXT }}>Account</div>
         </div>

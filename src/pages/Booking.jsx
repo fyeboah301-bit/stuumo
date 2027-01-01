@@ -403,9 +403,15 @@ export default function Booking() {
 
   useEffect(() => {
     const teacherId = searchParams.get('teacher')
-    if (teacherId && teachers.length > 0) {
-      const t = teachers.find(t => t.id === teacherId)
-      if (t) selectTeacher(t)
+    if (!teacherId || selectedTeacher) return
+    const t = teachers.find(x => x.id === teacherId)
+    if (t) { selectTeacher(t); return }
+    // Teacher tapped from Tutors may not be in the verified list — fetch directly.
+    if (teachers.length > 0) {
+      supabase.from('teachers')
+        .select('*, profiles (full_name, city, country, avatar_url), reviews (rating), certificates (status)')
+        .eq('id', teacherId).single()
+        .then(({ data }) => { if (data) selectTeacher(data) })
     }
   }, [teachers, searchParams])
 
