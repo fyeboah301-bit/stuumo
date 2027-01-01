@@ -831,10 +831,10 @@ export default function Booking() {
                   </div>
                 ) : (
                   <div style={{ padding: '1.25rem' }}>
-                    <div style={{ background: LIGHT_BLUE, borderRadius: '16px', padding: '1.25rem', border: `2px solid ${BLUE}`, marginBottom: '12px', boxShadow: SHADOW_BLUE }}>
+                    <div style={{ background: '#fff', borderRadius: '18px', padding: '1.25rem', border: '1.5px solid #E9D8FB', marginBottom: '12px', boxShadow: '0 4px 16px rgba(23,16,40,0.06)' }}>
                       <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start', marginBottom: availableDays.length > 0 ? '14px' : 0 }}>
                         {selectedTeacher.profiles?.avatar_url ? (
-                          <img src={selectedTeacher.profiles.avatar_url} alt="" style={{ width: '60px', height: '60px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0, border: `3px solid ${BLUE}` }} />
+                          <img src={selectedTeacher.profiles.avatar_url} alt="" style={{ width: '60px', height: '60px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0, border: '3px solid #6D28D9' }} />
                         ) : (
                           <div style={{ width: '60px', height: '60px', borderRadius: '50%', background: GRADIENT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '24px', fontWeight: '800', color: '#fff', flexShrink: 0 }}>
                             {selectedTeacher.profiles?.full_name?.charAt(0)}
@@ -842,33 +842,33 @@ export default function Booking() {
                         )}
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '4px' }}>
-                            <span style={{ fontSize: '17px', fontWeight: '800', color: BLUE }}>{selectedTeacher.profiles?.full_name}</span>
+                            <span style={{ fontSize: '17px', fontWeight: '800', color: '#17141D' }}>{selectedTeacher.profiles?.full_name}</span>
                             {selectedTeacher.is_verified && <span style={{ fontSize: '11px', background: '#F5F5F5', color: '#0B0B0B', padding: '3px 10px', borderRadius: '50px', fontWeight: '800' }}><Icon name="check" size={10} strokeWidth={3} style={{marginRight:3,verticalAlign:'-1px'}} />Verified</span>}
                           </div>
                           <div style={{ fontSize: '13px', color: TEXT_MUTED, marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '5px' }}><Icon name="pin" size={13} color={TEXT_MUTED} />{selectedTeacher.profiles?.city}, {selectedTeacher.profiles?.country}</div>
                           <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap', marginBottom: '8px' }}>
-                            {selectedTeacher.subjects?.slice(0, 5).map(s => <span key={s} style={{ fontSize: '12px', background: '#fff', color: BLUE, padding: '3px 10px', borderRadius: '50px', border: `1px solid ${BLUE}`, fontWeight: '600' }}>{s}</span>)}
+                            {selectedTeacher.subjects?.slice(0, 5).map(s => <span key={s} style={{ fontSize: '12px', background: '#F3F2F7', color: '#4A4458', padding: '4px 11px', borderRadius: '50px', fontWeight: '600' }}>{s}</span>)}
                             {selectedTeacher.subjects?.length > 5 && (
                               <span style={{ fontSize: '12px', background: PURPLE_TINT, color: '#6D28D9', padding: '3px 10px', borderRadius: '50px', fontWeight: '700' }}>+{selectedTeacher.subjects.length - 5} more</span>
                             )}
                           </div>
                           <div style={{ display: 'flex', gap: '14px', alignItems: 'center', flexWrap: 'wrap' }}>
-                            {selectedTeacher.hourly_rate > 0 && <span style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '16px', fontWeight: '700', color: BLUE }}>GH₵ {selectedTeacher.hourly_rate}/session</span>}
+                            {selectedTeacher.hourly_rate > 0 && <span style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '16px', fontWeight: '800', color: '#6D28D9' }}>GH₵ {selectedTeacher.hourly_rate}/session</span>}
                             {(() => {
                               const avg = selectedTeacher.reviews?.length > 0 ? (selectedTeacher.reviews.reduce((s, r) => s + r.rating, 0) / selectedTeacher.reviews.length).toFixed(1) : null
                               return avg ? <span style={{ fontSize: '13px', color: '#0B0B0B', fontWeight: '700', background: '#F5F5F5', padding: '3px 10px', borderRadius: '50px' }}><Icon name="star" size={12} color="#6D28D9" style={{marginRight:3,verticalAlign:'-1px'}} />{avg} ({selectedTeacher.reviews.length})</span> : null
                             })()}
                           </div>
                         </div>
-                        <Link to={`/teachers/${selectedTeacher.id}`} style={{ fontSize: '12px', color: BLUE, fontWeight: '700', textDecoration: 'none', background: '#fff', padding: '6px 12px', borderRadius: '50px', flexShrink: 0, border: `1px solid ${BLUE}` }}>View →</Link>
+                        <Link to={`/teachers/${selectedTeacher.id}`} style={{ fontSize: '12px', color: '#6D28D9', fontWeight: '800', textDecoration: 'none', background: '#F2ECFD', padding: '7px 14px', borderRadius: '50px', flexShrink: 0, border: 'none' }}>View →</Link>
                       </div>
                       {availableDays.length > 0 && (
-                        <div style={{ borderTop: 'rgba(0,0,0,0.15) solid 1px', paddingTop: '12px' }}>
+                        <div style={{ borderTop: '1px solid #F0EEF5', paddingTop: '14px' }}>
                           <div style={{ fontSize: '11px', fontWeight: '800', color: TEXT_MUTED, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '8px' }}>Available days</div>
                           <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap' }}>
                             {DAYS_FULL.map((day, i) => {
                               const avail = availableDays.includes(day)
-                              return <span key={day} style={{ fontSize: '12px', padding: '4px 10px', borderRadius: '50px', fontWeight: '700', background: avail ? '#F5F5F5' : GREY_BG, color: avail ? '#0B0B0B' : '#E2E8F0', border: `1px solid ${avail ? '#E2E8F0' : GREY_LIGHT}` }}>{DAYS_SHORT[i]}</span>
+                              return <span key={day} style={{ fontSize: '12px', padding: '5px 12px', borderRadius: '50px', fontWeight: avail ? '800' : '600', background: avail ? '#F2ECFD' : '#F7F6FA', color: avail ? '#6D28D9' : '#C4BED0', border: 'none' }}>{DAYS_SHORT[i]}</span>
                             })}
                           </div>
                         </div>
@@ -971,7 +971,7 @@ export default function Booking() {
                       <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '10px' }}>
                         {MESSAGE_TEMPLATES.map((t, i) => (
                           <button key={i} type="button" onClick={() => { setForm({ ...form, message: t }); setTemplateUsed(i) }}
-                            style={{ fontSize: '11px', padding: '5px 13px', borderRadius: '50px', border: `1px solid ${templateUsed === i ? BLUE : GREY_LIGHT}`, background: templateUsed === i ? LIGHT_BLUE : '#fff', color: templateUsed === i ? BLUE : TEXT_MUTED, cursor: 'pointer', fontFamily: 'inherit', fontWeight: templateUsed === i ? '700' : '400', transition: TRANSITION }}>
+                            style={{ fontSize: '11px', padding: '5px 13px', borderRadius: '50px', border: `1px solid ${templateUsed === i ? '#6D28D9' : GREY_LIGHT}`, background: templateUsed === i ? '#F2ECFD' : '#fff', color: templateUsed === i ? '#6D28D9' : TEXT_MUTED, cursor: 'pointer', fontFamily: 'inherit', fontWeight: templateUsed === i ? '700' : '400', transition: TRANSITION }}>
                             {t.slice(0, 26)}…
                           </button>
                         ))}
