@@ -10,6 +10,7 @@ import {
 import Icon from '../components/Icon'
 import Footer from '../components/Footer'
 import Logo from '../components/Logo'
+import { isNativeApp } from '../lib/platform'
 import heroImg from '../assets/images/hero.png'
 import usePageMeta from '../hooks/usePageMeta'
 
@@ -41,7 +42,8 @@ export default function Login() {
     setError('')
     try {
       await signIn(form.email, form.password)
-      navigate(next && next.startsWith('/') ? next : '/dashboard')
+      if (isNativeApp()) navigate('/', { replace: true })
+      else navigate(next && next.startsWith('/') ? next : '/dashboard', { replace: true })
     } catch (err) {
       setError(err.message)
     } finally {

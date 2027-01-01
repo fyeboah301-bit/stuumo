@@ -286,11 +286,11 @@ function PayNowBanner({ bookings, userEmail, onSuccess }) {
 function BookingConfirmation({ booking, teacher, navigate }) {
   return (
     <div style={{ maxWidth: '560px', margin: '0 auto', padding: '2rem 1.25rem' }}>
-      <div style={{ background: 'linear-gradient(135deg, #4B5563 0%, #6B7280 100%)', borderRadius: '20px', padding: '2.5rem 2rem', textAlign: 'center', marginBottom: '1.25rem', boxShadow: '0 12px 32px rgba(0,0,0,0.25)' }}>
-        <div style={{ width: '72px', height: '72px', borderRadius: '50%', background: 'rgba(0,0,0,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem', color: '#6D28D9' }}><Icon name="checkCircle" size={40} /></div>
-        <h2 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '26px', fontWeight: '700', color: '#0B0B0B', marginBottom: '8px' }}>Booking request sent!</h2>
-        <p style={{ fontSize: '15px', color: 'rgba(0,0,0,0.8)', margin: 0, lineHeight: '1.6' }}>
-          Your request has been sent to <strong>{teacher?.profiles?.full_name}</strong>. They'll respond within 24 hours.
+      <div style={{ background: 'linear-gradient(135deg, #7C3AED 0%, #5B21B6 100%)', borderRadius: '24px', padding: '2.5rem 2rem', textAlign: 'center', marginBottom: '1.25rem', boxShadow: '0 16px 40px rgba(109,40,217,0.32)' }}>
+        <div style={{ width: '76px', height: '76px', borderRadius: '50%', background: 'rgba(255,255,255,0.18)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.1rem', color: '#fff' }}><Icon name="checkCircle" size={42} /></div>
+        <h2 style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '25px', fontWeight: '800', color: '#fff', marginBottom: '8px', letterSpacing: '-0.01em' }}>Booking request sent!</h2>
+        <p style={{ fontSize: '14.5px', color: 'rgba(255,255,255,0.92)', margin: 0, lineHeight: '1.6' }}>
+          Your request has been sent to <strong style={{ color: '#fff' }}>{teacher?.profiles?.full_name}</strong>. They'll respond within 24 hours.
         </p>
       </div>
 
@@ -344,14 +344,14 @@ function BookingConfirmation({ booking, teacher, navigate }) {
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-        <button onClick={() => navigate('/booking')} style={{ padding: '14px', background: YELLOW, color: '#FFFFFF', border: 'none', borderRadius: '50px', fontSize: '15px', cursor: 'pointer', fontFamily: 'inherit', fontWeight: '800', boxShadow: SHADOW_YELLOW, transition: TRANSITION }}>
-          <Icon name="calendar" size={16} style={{marginRight:7,verticalAlign:'-2px'}} />View my bookings
+        <button onClick={() => navigate('/booking')} style={{ padding: '15px', background: '#6D28D9', color: '#FFFFFF', border: 'none', borderRadius: '50px', fontSize: '15px', cursor: 'pointer', fontFamily: 'inherit', fontWeight: '800', boxShadow: '0 8px 20px rgba(109,40,217,0.28)', transition: TRANSITION, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '9px' }}>
+          <Icon name="calendar" size={17} color="#fff" />View my bookings
         </button>
-        <button onClick={() => navigate('/teachers')} style={{ padding: '12px', background: '#fff', color: TEXT_MUTED, border: BORDER, borderRadius: '50px', fontSize: '14px', cursor: 'pointer', fontFamily: 'inherit', fontWeight: '600' }}>
-          <Icon name="search" size={16} style={{marginRight:7,verticalAlign:'-2px'}} />Find another teacher
+        <button onClick={() => navigate('/teachers')} style={{ padding: '14px', background: '#fff', color: TEXT, border: BORDER, borderRadius: '50px', fontSize: '14px', cursor: 'pointer', fontFamily: 'inherit', fontWeight: '700', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '9px' }}>
+          <Icon name="search" size={17} color="#6D28D9" />Find another teacher
         </button>
-        <button onClick={() => navigate('/sessions')} style={{ padding: '12px', background: '#fff', color: TEXT_MUTED, border: BORDER, borderRadius: '50px', fontSize: '14px', cursor: 'pointer', fontFamily: 'inherit', fontWeight: '600' }}>
-          <Icon name="video" size={16} style={{marginRight:7,verticalAlign:'-2px'}} />Browse live sessions
+        <button onClick={() => navigate('/sessions')} style={{ padding: '14px', background: '#fff', color: TEXT, border: BORDER, borderRadius: '50px', fontSize: '14px', cursor: 'pointer', fontFamily: 'inherit', fontWeight: '700', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '9px' }}>
+          <Icon name="video" size={17} color="#6D28D9" />Browse live sessions
         </button>
       </div>
     </div>
@@ -937,7 +937,7 @@ export default function Booking() {
                         <>
                           <input type="date" min={todayStr} max="2100-12-31" value={form.session_date} required
                             onChange={e => setForm({ ...form, session_date: e.target.value, start_time: '' })}
-                            style={{ ...inp, cursor: 'pointer' }} />
+                            style={{ ...inp, cursor: 'pointer', WebkitAppearance: 'none', appearance: 'none', minWidth: 0, maxWidth: '100%', display: 'block' }} />
                           {form.session_date && dayWindows.length === 0 && (
                             <p style={{ fontSize: '13px', color: '#6D28D9', margin: '10px 0 0', fontWeight: '600' }}>
                               {selectedWeekday} isn't available. This teacher takes sessions on {availableDays.join(', ')}.

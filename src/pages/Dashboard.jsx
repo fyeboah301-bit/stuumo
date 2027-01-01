@@ -226,7 +226,7 @@ export default function Dashboard() {
         ) : (
           <div>
             <LearnerOverview userId={user.id} profile={profile} />
-            <ProfileEditor />
+            {!isNativeApp() && <ProfileEditor />}
           </div>
         )}
       </div>

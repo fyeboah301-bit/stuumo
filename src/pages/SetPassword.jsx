@@ -78,6 +78,9 @@ export default function SetPassword() {
   return (
     <div style={{ minHeight: '100vh', background: '#F5F5F5', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '2rem 1rem', fontFamily: 'Inter, system-ui, sans-serif' }}>
       <div style={{ width: '100%', maxWidth: '420px' }}>
+        {typeof window !== 'undefined' && window.history.length > 1 && (
+          <button onClick={() => navigate(-1)} style={{ background: 'none', border: 'none', color: '#6D28D9', cursor: 'pointer', padding: '2px 0', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '4px', fontFamily: 'inherit', fontSize: '14px', fontWeight: '700' }}><Icon name="chevronLeft" size={20} color="#6D28D9" />Back</button>
+        )}
         <div style={{ textAlign: 'center', marginBottom: '1.75rem' }}>
           <Logo variant="yellow" height={32} />
         </div>

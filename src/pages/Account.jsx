@@ -18,11 +18,31 @@ export default function Account() {
   const [editingField, setEditingField] = useState(null)
   const [fieldVal, setFieldVal] = useState('')
   const [savingField, setSavingField] = useState(false)
+  const [detecting, setDetecting] = useState(false)
 
   const role = profile?.role
   const isTeacher = role === 'teacher'
   const roleLabel = isTeacher ? 'Teacher' : role === 'parent' ? 'Parent' : 'Learner'
   const roleIcon = isTeacher ? 'cap' : role === 'parent' ? 'users' : 'book'
+
+  const goHome = () => navigate(profile?.role === 'parent' ? '/progress' : '/dashboard')
+
+  const detectLocation = () => {
+    if (!navigator.geolocation) return
+    setDetecting(true)
+    navigator.geolocation.getCurrentPosition(async (pos) => {
+      try {
+        const { latitude, longitude } = pos.coords
+        const res = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=en`)
+        const d = await res.json()
+        const city = d.city || d.locality || d.principalSubdivision || ''
+        const country = d.countryName || ''
+        await supabase.from('profiles').update({ city: city || null, country: country || null }).eq('id', user.id)
+        await refreshProfile()
+      } catch { /* ignore */ }
+      setDetecting(false)
+    }, () => setDetecting(false), { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 })
+  }
 
   const handleLogout = async () => {
     setLoggingOut(true)
@@ -112,10 +132,11 @@ export default function Account() {
         <EditRow icon="user" label="Full name" fieldKey="name" value={profile?.full_name} placeholder="Add your name" />
         <ReadRow icon="mail" label="Email" value={profile?.email || user?.email} />
         <EditRow icon="phone" label="Phone" fieldKey="phone" value={profile?.phone} placeholder="Add phone" />
-        <EditRow icon="pin" label="City" fieldKey="city" value={profile?.city} placeholder="Add city" />
-        <EditRow icon="globe" label="Country" fieldKey="country" value={profile?.country} placeholder="Add country" />
+        <ReadRow icon="pin" label="City" value={profile?.city || 'Not set'} />
+        <ReadRow icon="globe" label="Country" value={profile?.country || 'Not set'} />
+        <NavRow icon="pin" label={detecting ? 'Detecting your location…' : 'Update location automatically'} onClick={detecting ? undefined : detectLocation} />
       </div>
-      <div style={{ fontSize: '11.5px', color: TEXT_MUTED, margin: '7px 4px 0', lineHeight: '1.5' }}>Tap a field to edit it. {isTeacher && 'Your profile photo is reviewed before going live.'}</div>
+      <div style={{ fontSize: '11.5px', color: TEXT_MUTED, margin: '7px 4px 0', lineHeight: '1.5' }}>Tap name or phone to edit. Your city and country are set from your device location. {isTeacher && 'Your profile photo is reviewed before going live.'}</div>
 
       <div style={grpLabel}>SETTINGS</div>
       <div style={groupStyle}>
@@ -143,7 +164,7 @@ export default function Account() {
     return (
       <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 'calc(64px + env(safe-area-inset-bottom, 0px))', background: GREY_BG, fontFamily: 'Inter, system-ui, sans-serif', display: 'flex', flexDirection: 'column', zIndex: 1 }}>
         <div style={{ padding: 'calc(env(safe-area-inset-top, 0px) + 8px) 18px 10px', display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
-          <button onClick={() => navigate(-1)} style={{ background: 'none', border: 'none', color: '#6D28D9', cursor: 'pointer', padding: '2px', display: 'flex' }}><Icon name="chevronLeft" size={26} color="#6D28D9" /></button>
+          <button onClick={goHome} style={{ background: 'none', border: 'none', color: '#6D28D9', cursor: 'pointer', padding: '2px', display: 'flex' }}><Icon name="chevronLeft" size={26} color="#6D28D9" /></button>
           <div style={{ fontSize: '19px', fontWeight: '800', color: TEXT }}>Account</div>
         </div>
         <div style={{ flex: 1, overflowY: 'auto', padding: '0 18px 24px' }}>{body}</div>

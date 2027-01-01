@@ -70,5 +70,7 @@
 	<string>Stuumo needs camera access for your live video sessions.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Stuumo needs microphone access for your live video sessions.</string>
+  <key>NSLocationWhenInUseUsageDescription</key>
+  <string>Stuumo uses your location to set your city and country automatically.</string>
 </dict>
 </plist>
