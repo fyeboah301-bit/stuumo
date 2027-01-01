@@ -25,10 +25,10 @@ const sendEmail = async (payload) => {
 }
 
 const MESSAGE_TEMPLATES = [
-  'My child needs help preparing for BECE exams.',
-  'Looking for weekly after-school sessions.',
-  'Need urgent help before upcoming exams.',
-  'My child is struggling and needs extra support.',
+  { label: 'Exam prep',       parent: 'My child needs help preparing for upcoming exams.',     self: 'I need help preparing for my upcoming exams.' },
+  { label: 'Weekly sessions', parent: 'Looking for regular weekly after-school sessions.',      self: "I'm looking for regular weekly sessions." },
+  { label: 'Urgent help',     parent: 'Need urgent help before an upcoming test.',              self: 'I need urgent help before an upcoming test.' },
+  { label: 'Extra support',   parent: 'My child is struggling and needs extra support.',        self: "I'm struggling with this subject and need extra support." },
 ]
 
 const DAYS_FULL  = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
@@ -832,7 +832,7 @@ export default function Booking() {
                 ) : (
                   <div style={{ padding: '1.25rem' }}>
                     <div style={{ background: '#fff', borderRadius: '18px', padding: '1.25rem', border: '1.5px solid #E9D8FB', marginBottom: '12px', boxShadow: '0 4px 16px rgba(23,16,40,0.06)' }}>
-                      <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start', marginBottom: availableDays.length > 0 ? '14px' : 0 }}>
+                      <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start', marginBottom: '12px' }}>
                         {selectedTeacher.profiles?.avatar_url ? (
                           <img src={selectedTeacher.profiles.avatar_url} alt="" style={{ width: '60px', height: '60px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0, border: '3px solid #6D28D9' }} />
                         ) : (
@@ -846,12 +846,6 @@ export default function Booking() {
                             {selectedTeacher.is_verified && <span style={{ fontSize: '11px', background: '#F5F5F5', color: '#0B0B0B', padding: '3px 10px', borderRadius: '50px', fontWeight: '800' }}><Icon name="check" size={10} strokeWidth={3} style={{marginRight:3,verticalAlign:'-1px'}} />Verified</span>}
                           </div>
                           <div style={{ fontSize: '13px', color: TEXT_MUTED, marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '5px' }}><Icon name="pin" size={13} color={TEXT_MUTED} />{selectedTeacher.profiles?.city}, {selectedTeacher.profiles?.country}</div>
-                          <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap', marginBottom: '8px' }}>
-                            {selectedTeacher.subjects?.slice(0, 5).map(s => <span key={s} style={{ fontSize: '12px', background: '#F3F2F7', color: '#4A4458', padding: '4px 11px', borderRadius: '50px', fontWeight: '600' }}>{s}</span>)}
-                            {selectedTeacher.subjects?.length > 5 && (
-                              <span style={{ fontSize: '12px', background: PURPLE_TINT, color: '#6D28D9', padding: '3px 10px', borderRadius: '50px', fontWeight: '700' }}>+{selectedTeacher.subjects.length - 5} more</span>
-                            )}
-                          </div>
                           <div style={{ display: 'flex', gap: '14px', alignItems: 'center', flexWrap: 'wrap' }}>
                             {selectedTeacher.hourly_rate > 0 && <span style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '16px', fontWeight: '800', color: '#6D28D9' }}>GH₵ {selectedTeacher.hourly_rate}/session</span>}
                             {(() => {
@@ -862,6 +856,14 @@ export default function Booking() {
                         </div>
                         <Link to={`/teachers/${selectedTeacher.id}`} style={{ fontSize: '12px', color: '#6D28D9', fontWeight: '800', textDecoration: 'none', background: '#F2ECFD', padding: '7px 14px', borderRadius: '50px', flexShrink: 0, border: 'none' }}>View →</Link>
                       </div>
+                      {selectedTeacher.subjects?.length > 0 && (
+                        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: availableDays.length > 0 ? '14px' : 0 }}>
+                          {selectedTeacher.subjects.slice(0, 4).map(s => <span key={s} style={{ fontSize: '11.5px', background: '#F3F2F7', color: '#4A4458', padding: '5px 12px', borderRadius: '50px', fontWeight: '600', whiteSpace: 'nowrap' }}>{s}</span>)}
+                          {selectedTeacher.subjects.length > 4 && (
+                            <span style={{ fontSize: '11.5px', background: PURPLE_TINT, color: '#6D28D9', padding: '5px 12px', borderRadius: '50px', fontWeight: '700', whiteSpace: 'nowrap' }}>+{selectedTeacher.subjects.length - 4} more</span>
+                          )}
+                        </div>
+                      )}
                       {availableDays.length > 0 && (
                         <div style={{ borderTop: '1px solid #F0EEF5', paddingTop: '14px' }}>
                           <div style={{ fontSize: '11px', fontWeight: '800', color: TEXT_MUTED, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '8px' }}>Available days</div>
@@ -970,14 +972,22 @@ export default function Booking() {
                       <label style={lbl}>Message to teacher</label>
                       <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '10px' }}>
                         {MESSAGE_TEMPLATES.map((t, i) => (
-                          <button key={i} type="button" onClick={() => { setForm({ ...form, message: t }); setTemplateUsed(i) }}
-                            style={{ fontSize: '11px', padding: '5px 13px', borderRadius: '50px', border: `1px solid ${templateUsed === i ? '#6D28D9' : GREY_LIGHT}`, background: templateUsed === i ? '#F2ECFD' : '#fff', color: templateUsed === i ? '#6D28D9' : TEXT_MUTED, cursor: 'pointer', fontFamily: 'inherit', fontWeight: templateUsed === i ? '700' : '400', transition: TRANSITION }}>
-                            {t.slice(0, 26)}…
+                          <button key={i} type="button" onClick={() => { setForm({ ...form, message: profile?.role === 'parent' ? t.parent : t.self }); setTemplateUsed(i) }}
+                            style={{ fontSize: '12px', padding: '7px 14px', borderRadius: '50px', border: `1px solid ${templateUsed === i ? '#6D28D9' : GREY_LIGHT}`, background: templateUsed === i ? '#F2ECFD' : '#fff', color: templateUsed === i ? '#6D28D9' : TEXT_MUTED, cursor: 'pointer', fontFamily: 'inherit', fontWeight: templateUsed === i ? '700' : '600', transition: TRANSITION, whiteSpace: 'nowrap' }}>
+                            {t.label}
                           </button>
                         ))}
                       </div>
                       <textarea style={{ ...inp, height: '110px', resize: 'vertical' }} placeholder="Introduce yourself. What level is the subject? What are your goals?" value={form.message} onChange={e => { setForm({ ...form, message: e.target.value }); setTemplateUsed(null) }} required />
                     </div>
+
+                    <button type="submit" disabled={bookingIncomplete}
+                      style={{ padding: '15px', background: bookingIncomplete ? GREY_BG : YELLOW, color: bookingIncomplete ? TEXT_MUTED : '#fff', border: 'none', borderRadius: '50px', fontSize: '16px', cursor: bookingIncomplete ? 'not-allowed' : 'pointer', fontFamily: 'inherit', fontWeight: '800', transition: TRANSITION, boxShadow: !bookingIncomplete ? SHADOW_YELLOW : 'none' }}>
+                      {submitting ? 'Sending request…' : `Send booking request${isMobile && estimatedTotal ? ` · GH₵ ${estimatedTotal}` : ''}`}
+                    </button>
+                    {isMobile && estimatedTotal && (
+                      <p style={{ fontSize: '12px', color: TEXT_MUTED, textAlign: 'center', margin: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px' }}><Icon name="lock" size={12} color={TEXT_MUTED} />You only pay GH₵ {estimatedTotal} after the teacher accepts</p>
+                    )}
 
                     <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', padding: '14px 16px', background: '#F5F5F5', borderRadius: '14px', border: '1px solid #E2E8F0' }}>
                       <Icon name="video" size={20} color="#6D28D9" style={{ flexShrink: 0 }} />
@@ -992,14 +1002,6 @@ export default function Booking() {
                         Teachers typically respond within <strong>24 hours</strong>. You'll get a notification when they do.
                       </p>
                     </div>
-
-                    <button type="submit" disabled={bookingIncomplete}
-                      style={{ padding: '15px', background: bookingIncomplete ? GREY_BG : YELLOW, color: bookingIncomplete ? TEXT_MUTED : '#fff', border: 'none', borderRadius: '50px', fontSize: '16px', cursor: bookingIncomplete ? 'not-allowed' : 'pointer', fontFamily: 'inherit', fontWeight: '800', transition: TRANSITION, boxShadow: !bookingIncomplete ? SHADOW_YELLOW : 'none' }}>
-                      {submitting ? 'Sending request…' : `Send booking request${isMobile && estimatedTotal ? ` · GH₵ ${estimatedTotal}` : ''}`}
-                    </button>
-                    {isMobile && estimatedTotal && (
-                      <p style={{ fontSize: '12px', color: TEXT_MUTED, textAlign: 'center', margin: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px' }}><Icon name="lock" size={12} color={TEXT_MUTED} />You only pay GH₵ {estimatedTotal} after the teacher accepts</p>
-                    )}
                   </form>
                 </div>
               )}
