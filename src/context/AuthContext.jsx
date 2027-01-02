@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
+import { normalizeCity } from '../lib/locations'
 import { identifyUser, resetAnalytics } from '../lib/analytics'
 
 const AuthContext = createContext({})
@@ -33,6 +34,13 @@ export const AuthProvider = ({ children }) => {
       .select('*')
       .eq('id', userId)
       .single()
+    if (data && data.city) {
+      const norm = normalizeCity(data.city)
+      if (norm && norm !== data.city) {
+        data.city = norm
+        supabase.from('profiles').update({ city: norm }).eq('id', userId).then(() => {})
+      }
+    }
     setProfile(data)
   }
 
