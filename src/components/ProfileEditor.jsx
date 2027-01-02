@@ -229,41 +229,15 @@ export default function ProfileEditor() {
 
               <div>
                 <label style={lbl}>Country</label>
-                {isTeacher ? (
-                  <input style={{ ...inp, background: GREY_BG, color: TEXT_MUTED, cursor: 'not-allowed' }} value={form.country} disabled />
-                ) : (
-                  <SearchableDropdown
-                    options={COUNTRIES}
-                    value={form.country}
-                    onChange={onCountryChange}
-                    placeholder="Select country"
-                  />
-                )}
+                <input style={{ ...inp, background: GREY_BG, color: TEXT_MUTED, cursor: 'not-allowed' }} value={form.country} disabled />
               </div>
 
               <div>
                 <label style={lbl}>City</label>
-                {isTeacher ? (
-                  <input style={{ ...inp, background: GREY_BG, color: TEXT_MUTED, cursor: 'not-allowed' }} value={form.city} disabled />
-                ) : cityOptions ? (
-                  <SearchableDropdown
-                    options={cityOptions}
-                    value={form.city}
-                    onChange={val => setField('city', val)}
-                    placeholder="Select city"
-                  />
-                ) : (
-                  <input
-                    style={inp}
-                    value={form.city}
-                    onChange={e => setField('city', e.target.value)}
-                    placeholder={form.country ? 'Enter your city' : 'Select a country first'}
-                    onFocus={e => (e.currentTarget.style.borderColor = BLUE)}
-                    onBlur={e => (e.currentTarget.style.borderColor = '#E2E8F0')}
-                  />
-                )}
+                <input style={{ ...inp, background: GREY_BG, color: TEXT_MUTED, cursor: 'not-allowed' }} value={form.city} disabled />
               </div>
             </div>
+            <div style={{ fontSize: '12px', color: TEXT_MUTED, marginTop: '10px' }}>Your city and country are set automatically from your device location — update them from the Account screen.</div>
 
             <div style={{ display: 'flex', gap: '10px', marginTop: '1.25rem', flexWrap: 'wrap' }}>
               <button
