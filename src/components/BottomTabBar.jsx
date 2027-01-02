@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { isNativeApp } from '../lib/platform'
@@ -36,7 +36,8 @@ export default function BottomTabBar() {
   const location = useLocation()
   const navigate = useNavigate()
   const path = location.pathname
-  const hidden = !isNativeApp() || !user || path === '/' || HIDDEN.includes(path) || path.startsWith('/call/')
+  const [kbOpen, setKbOpen] = useState(false)
+  const hidden = !isNativeApp() || !user || path === '/' || HIDDEN.includes(path) || path.startsWith('/call/') || kbOpen
 
   useEffect(() => {
     const scroller = document.getElementById('root') || document.body
@@ -44,6 +45,16 @@ export default function BottomTabBar() {
     scroller.style.paddingBottom = 'calc(64px + env(safe-area-inset-bottom))'
     return () => { scroller.style.paddingBottom = '' }
   }, [hidden])
+
+  useEffect(() => {
+    if (!isNativeApp()) return
+    let showH, hideH
+    import('@capacitor/keyboard').then(({ Keyboard }) => {
+      Keyboard.addListener('keyboardWillShow', () => setKbOpen(true)).then(h => { showH = h })
+      Keyboard.addListener('keyboardWillHide', () => setKbOpen(false)).then(h => { hideH = h })
+    }).catch(() => {})
+    return () => { showH && showH.remove(); hideH && hideH.remove() }
+  }, [])
 
   if (hidden) return null
   const tabs = TABS[profile?.role] || TABS.learner

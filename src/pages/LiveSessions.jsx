@@ -562,7 +562,7 @@ export default function LiveSessions() {
                   <div style={{ fontSize: '11px', fontWeight: '800', color: TEXT_MUTED, textTransform: 'uppercase', letterSpacing: '0.08em', margin: '2px 2px 0' }}>More sessions</div>
                 )}
                 <div
-                  style={{ background: '#fff', borderRadius: '20px', border: `1px solid ${isEnrolled ? '#6D28D9' : GREY_LIGHT}`, overflow: 'hidden', boxShadow: isEnrolled ? '0 4px 16px rgba(0,0,0,0.06)' : SHADOW_LG, transition: TRANSITION }}
+                  style={{ background: (!isHero && isUpcoming && !isEnrolled) ? th.tint : '#fff', borderRadius: '20px', border: `1px solid ${isEnrolled ? '#6D28D9' : (!isHero && isUpcoming ? th.color + '2E' : GREY_LIGHT)}`, overflow: 'hidden', boxShadow: isEnrolled ? '0 4px 16px rgba(0,0,0,0.06)' : SHADOW_LG, transition: TRANSITION }}
                   onMouseEnter={e => { e.currentTarget.style.boxShadow = isEnrolled ? '0 8px 28px rgba(0,0,0,0.07)' : SHADOW_BLUE; e.currentTarget.style.transform = 'translateY(-2px)' }}
                   onMouseLeave={e => { e.currentTarget.style.boxShadow = isEnrolled ? '0 4px 16px rgba(0,0,0,0.06)' : SHADOW_LG; e.currentTarget.style.transform = 'translateY(0)' }}
                 >

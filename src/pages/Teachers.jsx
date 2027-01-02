@@ -15,6 +15,7 @@ import {
 } from '../styles/colors'
 import Icon from '../components/Icon'
 import MultiSelectFilter from '../components/MultiSelectFilter'
+import { subjectTheme } from '../styles/subjectThemes'
 import teacherImg from '../assets/images/teacher.png'
 
 const SUBJECTS = ['Mathematics', 'English', 'Physics', 'Chemistry', 'Biology', 'ICT', 'French', 'Economics', 'History', 'Geography']
@@ -582,6 +583,7 @@ function SkeletonCard() {
 
 function NativeTeacherCard({ teacher, selectedSubjects, setSelectedSubjects }) {
   const navigate = useNavigate()
+  const th = subjectTheme(teacher.subjects?.[0])
   const avgRating = teacher.reviews?.length > 0 ? (teacher.reviews.reduce((x, r) => x + r.rating, 0) / teacher.reviews.length).toFixed(1) : null
   const approvedCerts = teacher.certificates?.filter(c => c.status === 'approved') || []
   const isVerifiedPro = teacher.is_verified && approvedCerts.length > 0
@@ -596,7 +598,7 @@ function NativeTeacherCard({ teacher, selectedSubjects, setSelectedSubjects }) {
     <button onClick={e => go(e, `/booking?teacher=${teacher.id}`)} style={{ fontSize: '13px', fontWeight: '800', color: '#fff', background: '#6D28D9', border: 'none', padding: '9px 20px', borderRadius: '50px', boxShadow: '0 4px 12px rgba(109,40,217,0.3)', fontFamily: 'inherit' }}>Book</button>
   )
   return (
-    <div onClick={() => navigate(`/teachers/${teacher.id}`)} style={{ background: '#fff', borderRadius: '20px', padding: '15px 16px', boxShadow: '0 4px 16px rgba(23,16,40,0.06)', cursor: 'pointer' }}>
+    <div onClick={() => navigate(`/teachers/${teacher.id}`)} style={{ background: th.tint, borderRadius: '20px', padding: '15px 16px', border: `1px solid ${th.color}2E`, boxShadow: '0 4px 16px rgba(23,16,40,0.05)', cursor: 'pointer' }}>
       <div style={{ display: 'flex', gap: '13px', alignItems: 'flex-start' }}>
         <div style={{ position: 'relative', flexShrink: 0 }}>
           {teacher.profiles?.avatar_url ? (
@@ -617,7 +619,7 @@ function NativeTeacherCard({ teacher, selectedSubjects, setSelectedSubjects }) {
         </div>
         <div style={{ textAlign: 'right', flexShrink: 0 }}>
           {teacher.hourly_rate > 0 ? (
-            <><div style={{ fontSize: '17px', fontWeight: '800', color: TEXT, letterSpacing: '-0.02em' }}>GH&#8373; {teacher.hourly_rate}</div><div style={{ fontSize: '11px', color: TEXT_MUTED, fontWeight: '500' }}>per hour</div></>
+            <><div style={{ fontSize: '17px', fontWeight: '800', color: th.color, letterSpacing: '-0.02em' }}>GH&#8373; {teacher.hourly_rate}</div><div style={{ fontSize: '11px', color: TEXT_MUTED, fontWeight: '500' }}>per hour</div></>
           ) : (
             <span style={{ fontSize: '11px', fontWeight: '800', color: '#0B7A4B', background: '#E3F5EC', padding: '4px 9px', borderRadius: '50px', whiteSpace: 'nowrap' }}>Free first lesson</span>
           )}
