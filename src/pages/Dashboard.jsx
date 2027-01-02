@@ -936,7 +936,7 @@ function Qualifications({ userId }) {
 
   const TYPE_META = {
     academic: { icon: 'cap', label: 'Academic degree' },
-    teaching: { icon: 'doc', label: 'Teaching certificate' },
+    teaching: { icon: 'doc', label: 'Teaching License' },
   }
 
   const fetchUploads = async () => {

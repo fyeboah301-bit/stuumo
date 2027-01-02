@@ -8,7 +8,7 @@ export const COUNTRIES = [
 ]
 
 export const CITIES = {
-  Ghana: ['Accra', 'Kumasi', 'Tamale', 'Sekondi-Takoradi', 'Ashaiman', 'Sunyani', 'Cape Coast', 'Obuasi', 'Tema', 'Koforidua', 'Ho', 'Wa', 'Bolgatanga', 'Techiman', 'Nkawkaw', 'Hohoe', 'Teshie', 'Madina', 'Kasoa', 'Winneba', 'Aflao', 'Nsawam', 'Agona Swedru', 'Berekum', 'Dunkwa-on-Offin'],
+  Ghana: ['Accra', 'Kumasi', 'Sekondi-Takoradi', 'Tamale', 'Cape Coast', 'Koforidua', 'Ho', 'Sunyani', 'Bolgatanga', 'Wa', 'Techiman', 'Goaso', 'Damongo', 'Nalerigu', 'Dambai', 'Sefwi Wiawso'],
   Nigeria: ['Lagos', 'Abuja', 'Kano', 'Ibadan', 'Benin City', 'Port Harcourt', 'Kaduna', 'Enugu', 'Onitsha', 'Aba', 'Warri', 'Ilorin', 'Jos', 'Zaria', 'Owerri', 'Uyo', 'Abeokuta', 'Sokoto', 'Maiduguri', 'Calabar'],
   Kenya: ['Nairobi', 'Mombasa', 'Kisumu', 'Nakuru', 'Eldoret', 'Thika', 'Malindi', 'Kitale', 'Machakos', 'Nyeri', 'Garissa', 'Kisii'],
   'South Africa': ['Johannesburg', 'Cape Town', 'Durban', 'Pretoria', 'Port Elizabeth', 'Bloemfontein', 'East London', 'Polokwane', 'Nelspruit', 'Kimberley'],

@@ -629,7 +629,7 @@ export default function TeacherApplication() {
       }).select().single()
       setUploadedCerts(prev => [...prev, cert])
       if (type === 'academic') setAcadName(''); else setTeachName('')
-      setUploadMsg('✅ ' + (type === 'academic' ? 'Academic certificate' : 'Teaching licence') + ' uploaded')
+      setUploadMsg('✅ ' + (type === 'academic' ? 'Academic certificate' : 'Teaching License') + ' uploaded')
     } catch (err) { setUploadMsg('Upload failed: ' + err.message) }
     finally { setUploading(false) }
   }
@@ -661,7 +661,7 @@ export default function TeacherApplication() {
       const { data: urlData } = supabase.storage.from('certificates').getPublicUrl(path)
       await supabase.from('certificates').update({ file_url: urlData.publicUrl, status: 'pending' }).eq('id', cert.id)
       setUploadedCerts(prev => prev.map(c => c.id === cert.id ? { ...c, file_url: urlData.publicUrl, status: 'pending' } : c))
-      setUploadMsg('✅ ' + (cert.certificate_type === 'academic' ? 'Academic certificate' : 'Teaching licence') + ' replaced')
+      setUploadMsg('✅ ' + (cert.certificate_type === 'academic' ? 'Academic certificate' : 'Teaching License') + ' replaced')
     } catch (err) { setUploadMsg('Replace failed: ' + err.message) }
     finally { setUploading(false) }
   }
@@ -1095,15 +1095,15 @@ export default function TeacherApplication() {
                 <div style={{ border: '1.5px solid #E2E8F0', borderRadius: '12px', padding: '1.25rem', background: '#F5F5F5' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
                     <Icon name="clipboard" size={18} color="#6D28D9" />
-                    <h4 style={{ fontSize: '14px', fontWeight: '700', margin: 0, color: '#0B0B0B' }}>Teaching licence</h4>
+                    <h4 style={{ fontSize: '14px', fontWeight: '700', margin: 0, color: '#0B0B0B' }}>Teaching License</h4>
                     <span style={{ fontSize: '11px', background: '#fff', color: '#6B7280', padding: '2px 8px', borderRadius: '20px', fontWeight: '700', border: '1px solid #E2E8F0' }}>Optional</span>
                   </div>
                   {uploadedCerts.some(c => c.certificate_type === 'teaching') ? (
-                    <div style={{ fontSize: '13px', color: '#166534', fontWeight: '600', background: '#DCFCE7', border: '1px solid #BBF7D0', borderRadius: '8px', padding: '10px 12px' }}>Teaching licence added. Only one is allowed — use Replace above to change it.</div>
+                    <div style={{ fontSize: '13px', color: '#166534', fontWeight: '600', background: '#DCFCE7', border: '1px solid #BBF7D0', borderRadius: '8px', padding: '10px 12px' }}>Teaching License added. Only one is allowed — use Replace above to change it.</div>
                   ) : (
                     <>
                       <label style={lbl}>Licence name</label>
-                      <input style={inp} placeholder="e.g. NTC Teaching Licence" value={teachName} onChange={e => setTeachName(e.target.value)} />
+                      <input style={inp} placeholder="e.g. NTC Teaching License" value={teachName} onChange={e => setTeachName(e.target.value)} />
                       <div style={{ border: '2px dashed #E2E8F0', borderRadius: '8px', padding: '14px', background: '#fff', textAlign: 'center', marginTop: '10px' }}>
                         <input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={e => uploadCert(e.target.files[0], 'teaching', teachName)} style={{ fontSize: '13px', cursor: 'pointer' }} />
                       </div>

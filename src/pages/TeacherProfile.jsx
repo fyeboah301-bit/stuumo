@@ -398,7 +398,7 @@ export default function TeacherProfile() {
           )}
 
           {teachingCerts.length > 0 && (
-            <Section title="Teaching certificates" icon="clipboard">
+            <Section title="Teaching licenses" icon="clipboard">
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 {teachingCerts.map((cert, i) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 14px', background: GREY_BG, borderRadius: '12px', border: BORDER }}>

@@ -35,7 +35,9 @@ export default function Account() {
         const { latitude, longitude } = pos.coords
         const res = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=en`)
         const d = await res.json()
-        const city = d.city || d.locality || d.principalSubdivision || ''
+        const GH_CAPITALS = { 'greater accra': 'Accra', 'ashanti': 'Kumasi', 'western': 'Sekondi-Takoradi', 'western north': 'Sefwi Wiawso', 'central': 'Cape Coast', 'eastern': 'Koforidua', 'volta': 'Ho', 'oti': 'Dambai', 'northern': 'Tamale', 'savannah': 'Damongo', 'north east': 'Nalerigu', 'upper east': 'Bolgatanga', 'upper west': 'Wa', 'bono': 'Sunyani', 'bono east': 'Techiman', 'ahafo': 'Goaso' }
+        const region = (d.principalSubdivision || '').toLowerCase().replace(/ region$/, '').trim()
+        const city = GH_CAPITALS[region] || d.city || d.locality || d.principalSubdivision || ''
         const country = d.countryName || ''
         await supabase.from('profiles').update({ city: city || null, country: country || null }).eq('id', user.id)
         await refreshProfile()
