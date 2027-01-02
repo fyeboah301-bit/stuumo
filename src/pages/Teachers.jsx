@@ -322,7 +322,7 @@ export default function Teachers() {
         {showMobileFilters && (
           <div style={{ position: 'fixed', inset: 0, zIndex: 300, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
             <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.45)' }} onClick={() => setShowMobileFilters(false)} />
-            <div style={{ position: 'relative', background: '#fff', borderRadius: '22px 22px 0 0', maxHeight: '85vh', overflowY: 'auto', padding: '8px 20px calc(env(safe-area-inset-bottom, 0px) + 20px)' }}>
+            <div style={{ position: 'relative', background: '#fff', borderRadius: '22px 22px 0 0', maxHeight: '85vh', overflowY: 'auto', padding: '8px 20px calc(env(safe-area-inset-bottom, 0px) + 92px)' }}>
               <div style={{ width: '40px', height: '4px', borderRadius: '2px', background: '#D9D4E6', margin: '8px auto 14px' }} />
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
                 <span style={{ fontSize: '18px', fontWeight: '800', color: TEXT }}>Filters</span>
@@ -350,7 +350,7 @@ export default function Teachers() {
           return (
             <div style={{ position: 'fixed', inset: 0, zIndex: 300, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
               <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.45)' }} onClick={close} />
-              <div style={{ position: 'relative', background: '#fff', borderRadius: '22px 22px 0 0', maxHeight: '80vh', overflowY: 'auto', padding: '8px 20px calc(env(safe-area-inset-bottom, 0px) + 20px)' }}>
+              <div style={{ position: 'relative', background: '#fff', borderRadius: '22px 22px 0 0', maxHeight: '80vh', overflowY: 'auto', padding: '8px 20px calc(env(safe-area-inset-bottom, 0px) + 92px)' }}>
                 <div style={{ width: '40px', height: '4px', borderRadius: '2px', background: '#D9D4E6', margin: '8px auto 14px' }} />
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
                   <span style={{ fontSize: '18px', fontWeight: '800', color: TEXT }}>{title}</span>

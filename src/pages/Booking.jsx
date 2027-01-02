@@ -342,6 +342,9 @@ export default function Booking() {
   const [search, setSearch]                   = useState('')
   const [cityFilter, setCityFilter]           = useState([])
   const [subjectFilter, setSubjectFilter]     = useState([])
+  const [priceMin, setPriceMin]               = useState('')
+  const [priceMax, setPriceMax]               = useState('')
+  const [showPricePop, setShowPricePop]       = useState(false)
   const [form, setForm]                       = useState({ subject: '', message: '', session_date: '', start_time: '' })
   const [activeTab, setActiveTab]             = useState(() => new URLSearchParams(window.location.search).get('tab') === 'bookings' ? 'history' : 'new')
   const [confirmation, setConfirmation]       = useState(null)
@@ -527,6 +530,9 @@ export default function Booking() {
     }
     if (cityFilter.length && !cityFilter.includes(teacher.profiles?.city)) return false
     if (subjectFilter.length && !subjectFilter.some(sf => subjects.includes(sf))) return false
+    const rate = teacher.hourly_rate || 0
+    if (priceMin !== '' && rate < parseFloat(priceMin || '0')) return false
+    if (priceMax !== '' && rate > parseFloat(priceMax || '0')) return false
     return true
   }).sort((a, b) => (b.hourly_rate > 0 ? 1 : 0) - (a.hourly_rate > 0 ? 1 : 0))
 
@@ -752,14 +758,27 @@ export default function Booking() {
                 {!selectedTeacher ? (
                   <div style={{ padding: '1.25rem' }}>
                     {/* Filters */}
-                    <div style={{ display: 'flex', gap: '8px', marginBottom: '16px', flexWrap: 'wrap' }}>
-                      <div style={{ flex: '1 1 100%', minWidth: 0, display: 'flex', alignItems: 'center', gap: '10px', border: `1.5px solid ${GREY_LIGHT}`, borderRadius: '50px', background: '#fff', padding: '0 16px', boxShadow: '0 1px 6px rgba(0,0,0,0.05)' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '16px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', border: `1.5px solid ${GREY_LIGHT}`, borderRadius: '50px', background: '#fff', padding: '0 16px', boxShadow: '0 1px 6px rgba(0,0,0,0.05)' }}>
                         <Icon name="search" size={15} color={TEXT_MUTED} />
                         <input style={{ flex: 1, minWidth: 0, border: 'none', outline: 'none', fontSize: '14px', fontFamily: 'inherit', padding: '12px 0', color: TEXT, background: 'transparent' }} placeholder="Search by name…" value={search} onChange={e => setSearch(e.target.value)} />
                         {search && <button onClick={() => setSearch('')} style={{ background: 'none', border: 'none', fontSize: '18px', color: TEXT_MUTED, cursor: 'pointer', padding: 0, lineHeight: 1 }}>×</button>}
                       </div>
-                      <MultiSelectFilter label="All cities" options={allCities} value={cityFilter} onChange={setCityFilter} minWidth={140} />
-                      <MultiSelectFilter label="All subjects" options={allSubjects} value={subjectFilter} onChange={setSubjectFilter} minWidth={150} />
+                      <div style={{ display: 'flex', gap: '8px', alignItems: 'stretch' }}>
+                        <div style={{ flex: '1 1 0', minWidth: '104px' }}><MultiSelectFilter label="All cities" options={allCities} value={cityFilter} onChange={setCityFilter} minWidth={'100%'} /></div>
+                        <div style={{ flex: '1 1 0', minWidth: '112px' }}><MultiSelectFilter label="All subjects" options={allSubjects} value={subjectFilter} onChange={setSubjectFilter} minWidth={'100%'} /></div>
+                        <button type="button" onClick={() => setShowPricePop(v => !v)} style={{ flex: '1 1 0', minWidth: '90px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', padding: '12px 16px', border: `1.5px solid ${(priceMin !== '' || priceMax !== '') ? '#6D28D9' : GREY_LIGHT}`, borderRadius: '50px', fontSize: '13px', fontFamily: 'inherit', color: (priceMin !== '' || priceMax !== '') ? '#6D28D9' : TEXT, cursor: 'pointer', background: (priceMin !== '' || priceMax !== '') ? PURPLE_TINT : '#fff', boxShadow: '0 1px 6px rgba(0,0,0,0.05)', fontWeight: (priceMin !== '' || priceMax !== '') ? '700' : '500', whiteSpace: 'nowrap' }}>
+                          <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{(priceMin !== '' || priceMax !== '') ? `GH₵ ${priceMin || '0'}–${priceMax || '∞'}` : 'Price'}</span>
+                          <Icon name="chevronDown" size={14} color={(priceMin !== '' || priceMax !== '') ? '#6D28D9' : TEXT_MUTED} style={{ flexShrink: 0, transform: showPricePop ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
+                        </button>
+                      </div>
+                      {showPricePop && (
+                        <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-end', background: '#FBFAFE', border: '1px solid #EADDFB', borderRadius: '14px', padding: '12px 14px' }}>
+                          <div style={{ flex: 1 }}><div style={{ fontSize: '11px', fontWeight: '700', color: TEXT_MUTED, marginBottom: '5px' }}>Min (GH₵)</div><input type="number" inputMode="numeric" placeholder="0" value={priceMin} onChange={e => setPriceMin(e.target.value)} style={{ ...inp, padding: '10px 12px' }} /></div>
+                          <div style={{ flex: 1 }}><div style={{ fontSize: '11px', fontWeight: '700', color: TEXT_MUTED, marginBottom: '5px' }}>Max (GH₵)</div><input type="number" inputMode="numeric" placeholder="Any" value={priceMax} onChange={e => setPriceMax(e.target.value)} style={{ ...inp, padding: '10px 12px' }} /></div>
+                          <button onClick={() => { setPriceMin(''); setPriceMax('') }} style={{ padding: '10px 12px', background: 'none', border: 'none', color: TEXT_MUTED, fontSize: '13px', fontWeight: '700', fontFamily: 'inherit', cursor: 'pointer' }}>Clear</button>
+                        </div>
+                      )}
                     </div>
 
                     {loading ? (
