@@ -132,104 +132,68 @@ function useIsMobile() {
 // ── Teacher Card ──────────────────────────────────────────────────────────────
 function TeacherCard({ teacher, avg, hasCerts, hasRate, onSelect }) {
   const [hovered, setHovered] = useState(false)
-
+  const name = teacher.profiles?.full_name || ''
+  const subs = teacher.subjects?.slice(0, 3) || []
+  const more = (teacher.subjects?.length || 0) - subs.length
   return (
     <div
       onClick={hasRate ? onSelect : undefined}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '12px',
-        padding: '14px 18px',
-        border: `2px solid ${hovered && hasRate ? BLUE : '#E2E8F0'}`,
-        borderRadius: '16px',
+        background: !hasRate ? '#fff' : hovered ? '#F2ECFD' : '#FBFAFE',
+        border: `1.5px solid ${hovered && hasRate ? '#6D28D9' : '#EADDFB'}`,
+        borderRadius: '20px',
+        padding: '15px 16px',
         cursor: hasRate ? 'pointer' : 'not-allowed',
-        background: hovered && hasRate ? '#F5F5F5' : '#fff',
-        transition: TRANSITION,
-        boxShadow: hovered && hasRate ? SHADOW_BLUE : '0 1px 4px rgba(0,0,0,0.05)',
-        transform: hovered && hasRate ? 'translateY(-2px)' : 'translateY(0)',
         opacity: hasRate ? 1 : 0.6,
+        boxShadow: hovered && hasRate ? '0 8px 22px rgba(109,40,217,0.16)' : '0 2px 10px rgba(23,16,40,0.05)',
+        transform: hovered && hasRate ? 'translateY(-2px)' : 'none',
+        transition: TRANSITION,
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: '14px', width: '100%' }}>
-      {/* Avatar */}
-      <div style={{ position: 'relative', flexShrink: 0 }}>
-        {teacher.profiles?.avatar_url ? (
-          <img src={teacher.profiles.avatar_url} alt="" style={{ width: '56px', height: '56px', borderRadius: '50%', objectFit: 'cover', border: `3px solid ${teacher.is_verified ? '#6D28D9' : '#E2E8F0'}`, display: 'block' }} />
-        ) : (
-          <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: hovered ? GRADIENT_BLUE : '#6D28D9', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px', fontWeight: '800', color: '#fff', border: `3px solid ${teacher.is_verified ? '#6D28D9' : '#E2E8F0'}` }}>
-            {teacher.profiles?.full_name?.charAt(0)}
-          </div>
-        )}
-        {teacher.is_verified && (
-          <div style={{ position: 'absolute', bottom: 0, right: 0, background: '#6D28D9', borderRadius: '50%', width: '18px', height: '18px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF', border: '2px solid #fff' }}><Icon name="check" size={10} strokeWidth={3} /></div>
-        )}
-      </div>
-
-      {/* Info */}
-      <div style={{ flex: 1, minWidth: 0 }}>
-        {/* Name row */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', marginBottom: '4px' }}>
-          <span style={{ fontSize: '15px', fontWeight: '800', color: hovered ? BLUE : '#0B0B0B' }}>
-            {teacher.profiles?.full_name}
-          </span>
+      <div style={{ display: 'flex', gap: '13px', alignItems: 'flex-start' }}>
+        <div style={{ position: 'relative', flexShrink: 0 }}>
+          {teacher.profiles?.avatar_url ? (
+            <img src={teacher.profiles.avatar_url} alt="" style={{ width: '56px', height: '56px', borderRadius: '17px', objectFit: 'cover', display: 'block' }} />
+          ) : (
+            <div style={{ width: '56px', height: '56px', borderRadius: '17px', background: GRADIENT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: '800', fontSize: '20px' }}>{name.charAt(0)}</div>
+          )}
           {teacher.is_verified && (
-            <span style={{ fontSize: '10px', background: '#F5F5F5', color: '#0B0B0B', padding: '2px 8px', borderRadius: '50px', fontWeight: '800' }}><Icon name="check" size={10} strokeWidth={3} style={{marginRight:3,verticalAlign:"-1px"}} />Verified</span>
-          )}
-          {hasCerts && (
-            <span style={{ fontSize: '10px', background: '#F5F5F5', color: BLUE, padding: '2px 8px', borderRadius: '50px', fontWeight: '800' }}><Icon name="clipboard" size={10} style={{marginRight:3,verticalAlign:"-1px"}} />Certified</span>
+            <div style={{ position: 'absolute', bottom: '-3px', right: '-3px', width: '21px', height: '21px', borderRadius: '50%', background: '#6D28D9', border: '2.5px solid #fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon name="check" size={12} color="#fff" strokeWidth={3} /></div>
           )}
         </div>
-
-        {/* Location */}
-        <div style={{ fontSize: '12px', color: '#6B7280', marginBottom: '7px' }}>
-          <Icon name="pin" size={12} color={TEXT_MUTED} style={{marginRight:4,verticalAlign:'-1px'}} />{teacher.profiles?.city}, {teacher.profiles?.country}
-        </div>
-
-      </div>
-
-      {/* Right — price + rating */}
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '6px', flexShrink: 0 }}>
-        {hasRate ? (
-          <>
-            <div style={{ background: hovered ? '#6D28D9' : '#F5F5F5', color: hovered ? '#FFFFFF' : '#6D28D9', padding: '6px 14px', borderRadius: '50px', fontFamily: 'Inter, system-ui, sans-serif', fontSize: '16px', fontWeight: '700', boxShadow: hovered ? SHADOW_YELLOW : 'none', transition: TRANSITION }}>
-              GH₵ {teacher.hourly_rate}
-            </div>
-            {avg ? (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
-                {[1,2,3,4,5].map(s => <span key={s} style={{ fontSize: '12px', color: parseFloat(avg) >= s ? '#0B0B0B' : '#E2E8F0' }}>★</span>)}
-                <span style={{ fontSize: '11px', color: '#6B7280', fontWeight: '600', marginLeft: '3px' }}>{avg}</span>
-              </div>
-            ) : (
-              <span style={{ fontSize: '11px', color: '#9CA3AF' }}>No reviews yet</span>
-            )}
-            {hovered && (
-              <div style={{ fontSize: '12px', fontWeight: '800', color: '#fff', background: GRADIENT_BLUE, padding: '6px 14px', borderRadius: '50px', boxShadow: SHADOW_BLUE }}>
-                Select →
-              </div>
-            )}
-          </>
-        ) : (
-          <div style={{ fontSize: '11px', color: '#6D28D9', fontWeight: '700', background: '#F5F5F5', padding: '4px 12px', borderRadius: '20px' }}>
-            Rate not set
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ fontSize: '16.5px', fontWeight: '800', color: TEXT, letterSpacing: '-0.01em', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12.5px', color: TEXT_MUTED, fontWeight: '500', marginTop: '3px' }}>
+            <Icon name="pin" size={12} color={TEXT_MUTED} />{teacher.profiles?.city}
+            {avg && (<><span>&middot;</span><Icon name="star" size={12} color="#F59E0B" /><span style={{ color: TEXT, fontWeight: '700' }}>{avg}</span></>)}
           </div>
-        )}
-      </div>
-      </div>
-
-      {/* Subjects — full-width row */}
-      {teacher.subjects?.length > 0 && (
-        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', width: '100%' }}>
-          {teacher.subjects.slice(0, 6).map(s => (
-            <span key={s} style={{ fontSize: '11px', background: '#F5F5F5', color: '#6B7280', padding: '4px 11px', borderRadius: '50px', fontWeight: '600' }}>{s}</span>
-          ))}
-          {teacher.subjects.length > 6 && (
-            <span style={{ fontSize: '11px', color: '#6D28D9', background: PURPLE_TINT, padding: '4px 11px', borderRadius: '50px', fontWeight: '700' }}>+{teacher.subjects.length - 6} more</span>
+        </div>
+        <div style={{ textAlign: 'right', flexShrink: 0 }}>
+          {hasRate ? (
+            <><div style={{ fontSize: '17px', fontWeight: '800', color: '#6D28D9', letterSpacing: '-0.02em' }}>GH&#8373; {teacher.hourly_rate}</div><div style={{ fontSize: '11px', color: TEXT_MUTED, fontWeight: '500' }}>per hour</div></>
+          ) : (
+            <span style={{ fontSize: '11px', fontWeight: '800', color: '#9CA3AF', background: '#F3F2F7', padding: '4px 9px', borderRadius: '50px', whiteSpace: 'nowrap' }}>Rate not set</span>
           )}
+        </div>
+      </div>
+      {subs.length > 0 && (
+        <div style={{ display: 'flex', gap: '6px', marginTop: '12px', flexWrap: 'wrap' }}>
+          {subs.map(sub => <span key={sub} style={{ fontSize: '11.5px', fontWeight: '600', color: '#4A4458', background: '#fff', border: '1px solid #ECE6F6', padding: '5px 11px', borderRadius: '9px' }}>{sub}</span>)}
+          {more > 0 && <span style={{ fontSize: '11.5px', fontWeight: '600', color: TEXT_MUTED, background: '#fff', border: '1px solid #ECE6F6', padding: '5px 11px', borderRadius: '9px' }}>+{more}</span>}
         </div>
       )}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '13px', minHeight: '32px' }}>
+        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center' }}>
+          {teacher.is_verified && <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '10.5px', fontWeight: '800', color: '#6D28D9', background: '#F2ECFD', padding: '4px 9px', borderRadius: '50px' }}><Icon name="shield" size={11} color="#6D28D9" />Verified</span>}
+          {hasCerts && <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '10.5px', fontWeight: '800', color: '#B45309', background: '#FEF3E2', padding: '4px 9px', borderRadius: '50px' }}><Icon name="clipboard" size={10} color="#B45309" />Certified</span>}
+          {!avg && <span style={{ fontSize: '10.5px', fontWeight: '700', color: TEXT_MUTED }}>No reviews yet</span>}
+        </div>
+        {hasRate && (
+          <span style={{ fontSize: '13px', fontWeight: '800', color: '#fff', background: hovered ? GRADIENT_BLUE : '#6D28D9', padding: '9px 20px', borderRadius: '50px', boxShadow: '0 4px 12px rgba(109,40,217,0.3)', whiteSpace: 'nowrap', flexShrink: 0 }}>Select &rarr;</span>
+        )}
+      </div>
     </div>
   )
 }

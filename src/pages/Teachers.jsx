@@ -40,6 +40,8 @@ export default function Teachers() {
   const [teachers, setTeachers] = useState([])
   const [loading, setLoading] = useState(true)
   const [showMobileFilters, setShowMobileFilters] = useState(false)
+  const [focusFilter, setFocusFilter] = useState(null)
+  const [focusQ, setFocusQ] = useState('')
 
   // Read initial state from URL
   const [selectedSubjects, setSelectedSubjects] = useState((searchParams.get('subject') || '').split(',').filter(Boolean))
@@ -288,11 +290,11 @@ export default function Teachers() {
             </div>
           </div>
           <div className="hide-scroll" style={{ display: 'flex', gap: '8px', overflowX: 'auto', padding: '0 20px 12px' }}>
-            {nchip('All subjects', selectedSubjects.length > 0, () => setShowMobileFilters(true))}
-            {nchip('City', filters.city.length > 0, () => setShowMobileFilters(true))}
+            {nchip('All subjects', selectedSubjects.length > 0, () => setFocusFilter('subjects'))}
+            {nchip('City', filters.city.length > 0, () => setFocusFilter('city'))}
             {nchip('Top rated', !!filters.minRating, () => setFilter('minRating', filters.minRating ? '' : '4.5'))}
             {nchip('Verified', filters.hasCerts, () => setFilter('hasCerts', !filters.hasCerts))}
-            {nchip('Price', !!(filters.minPrice || filters.maxPrice), () => setShowMobileFilters(true))}
+            {nchip('Price', !!(filters.minPrice || filters.maxPrice), () => setFocusFilter('price'))}
           </div>
         </div>
 
@@ -336,6 +338,53 @@ export default function Teachers() {
             </div>
           </div>
         )}
+
+        {focusFilter && (() => {
+          const isSub = focusFilter === 'subjects', isCity = focusFilter === 'city', isPrice = focusFilter === 'price'
+          const title = isSub ? 'Subjects' : isCity ? 'City' : 'Price range'
+          const opts = isSub ? allSubjects : isCity ? cities : []
+          const sel = isSub ? selectedSubjects : isCity ? filters.city : []
+          const toggle = (o) => { const next = sel.includes(o) ? sel.filter(x => x !== o) : [...sel, o]; if (isSub) setSelectedSubjects(next); else setFilter('city', next) }
+          const list = opts.filter(o => o.toLowerCase().includes(focusQ.toLowerCase().trim()))
+          const close = () => { setFocusFilter(null); setFocusQ('') }
+          return (
+            <div style={{ position: 'fixed', inset: 0, zIndex: 300, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
+              <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.45)' }} onClick={close} />
+              <div style={{ position: 'relative', background: '#fff', borderRadius: '22px 22px 0 0', maxHeight: '80vh', overflowY: 'auto', padding: '8px 20px calc(env(safe-area-inset-bottom, 0px) + 20px)' }}>
+                <div style={{ width: '40px', height: '4px', borderRadius: '2px', background: '#D9D4E6', margin: '8px auto 14px' }} />
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+                  <span style={{ fontSize: '18px', fontWeight: '800', color: TEXT }}>{title}</span>
+                  <button onClick={close} style={{ fontSize: '15px', fontWeight: '700', color: BLUE, background: 'none', border: 'none', fontFamily: 'inherit' }}>Done</button>
+                </div>
+                {isPrice ? (
+                  <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-end' }}>
+                    <div style={{ flex: 1 }}><div style={sectionLabel}>Min (GH₵)</div><input type="number" inputMode="numeric" placeholder="0" value={filters.minPrice} onChange={e => setFilter('minPrice', e.target.value)} style={filterInput} /></div>
+                    <div style={{ flex: 1 }}><div style={sectionLabel}>Max (GH₵)</div><input type="number" inputMode="numeric" placeholder="Any" value={filters.maxPrice} onChange={e => setFilter('maxPrice', e.target.value)} style={filterInput} /></div>
+                  </div>
+                ) : (
+                  <>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 12px', marginBottom: '8px', border: `1px solid ${GREY_LIGHT}`, borderRadius: '12px' }}>
+                      <Icon name="search" size={15} color={TEXT_MUTED} />
+                      <input autoFocus value={focusQ} onChange={e => setFocusQ(e.target.value)} placeholder={`Search ${title.toLowerCase()}…`} style={{ flex: 1, border: 'none', outline: 'none', fontSize: '14px', fontFamily: 'inherit', background: 'transparent', color: TEXT, minWidth: 0 }} />
+                    </div>
+                    {sel.length > 0 && <button onClick={() => isSub ? setSelectedSubjects([]) : setFilter('city', [])} style={{ background: 'none', border: 'none', color: TEXT_MUTED, fontSize: '13px', fontWeight: '600', fontFamily: 'inherit', padding: '2px 2px 10px', cursor: 'pointer' }}>Clear selection</button>}
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                      {list.length === 0 ? <div style={{ padding: '14px 4px', fontSize: '14px', color: TEXT_MUTED }}>No matches</div> : list.map(o => {
+                        const on = sel.includes(o)
+                        return (
+                          <button key={o} onClick={() => toggle(o)} style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '13px 12px', background: on ? '#F2ECFD' : 'transparent', border: 'none', borderRadius: '12px', fontSize: '14.5px', fontWeight: on ? '700' : '500', color: on ? '#6D28D9' : TEXT, fontFamily: 'inherit', textAlign: 'left', cursor: 'pointer' }}>
+                            <span>{o}</span>{on && <Icon name="check" size={16} strokeWidth={3} color="#6D28D9" />}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </>
+                )}
+                <button onClick={close} style={{ width: '100%', marginTop: '18px', padding: '14px', background: '#6D28D9', color: '#fff', border: 'none', borderRadius: '13px', fontSize: '15px', fontWeight: '800', fontFamily: 'inherit' }}>Show {filtered.length} tutor{filtered.length !== 1 ? 's' : ''}</button>
+              </div>
+            </div>
+          )
+        })()}
       </div>
     )
   }

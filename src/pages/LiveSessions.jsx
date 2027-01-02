@@ -128,7 +128,10 @@ export default function LiveSessions() {
   const [tab, setTab] = useState('upcoming')
   const [search, setSearch] = useState('')
   const [filterSubject, setFilterSubject] = useState(searchParams.get('subject') || '')
-  const [filterPrice, setFilterPrice] = useState('all')
+  const [filterTeacher, setFilterTeacher] = useState('')
+  const [priceMin, setPriceMin] = useState('')
+  const [priceMax, setPriceMax] = useState('')
+  const [showPricePop, setShowPricePop] = useState(false)
   const [form, setForm] = useState({ title: '', subject: '', session_date: '', start_time: '', end_time: '', max_spots: 20, price: 0 })
 
   useEffect(() => { fetchSessions(); if (user) fetchMyEnrollments() }, [user])
@@ -277,14 +280,20 @@ export default function LiveSessions() {
   const completedSessions = sessions.filter(s => s.session_date < today).sort((a, b) => (b.session_date + b.start_time).localeCompare(a.session_date + a.start_time))
   const baseSessions = tab === 'upcoming' ? upcomingSessions : completedSessions
   const allSubjects = [...new Set(sessions.map(s => s.subject).filter(Boolean))].sort()
+  const allTeachers = [...new Set(sessions.map(s => s.teachers?.profiles?.full_name).filter(Boolean))].sort()
+  const hasPrice = priceMin !== '' || priceMax !== ''
+  const ctrlStyle = (active) => ({ padding: '11px 14px', background: active ? '#F2ECFD' : (isNativeApp() ? '#F3F2F7' : '#fff'), border: `1.5px solid ${active ? '#6D28D9' : '#ECEAF1'}`, borderRadius: '50px', fontSize: '13px', fontWeight: active ? '700' : '600', fontFamily: 'inherit', color: active ? '#6D28D9' : TEXT, cursor: 'pointer', outline: 'none', flexShrink: 0, boxShadow: isNativeApp() ? 'none' : '0 1px 6px rgba(0,0,0,0.05)' })
+  const priceInp = { width: '100%', padding: '10px 12px', border: '1px solid #E2E8F0', borderRadius: '10px', fontSize: '14px', fontFamily: 'inherit', outline: 'none', boxSizing: 'border-box', color: TEXT, background: '#fff' }
 
   const displayed = baseSessions.filter(s => {
     if (search && !s.title?.toLowerCase().includes(search.toLowerCase()) &&
       !s.subject?.toLowerCase().includes(search.toLowerCase()) &&
       !s.teachers?.profiles?.full_name?.toLowerCase().includes(search.toLowerCase())) return false
     if (filterSubject && s.subject !== filterSubject) return false
-    if (filterPrice === 'free' && s.price > 0) return false
-    if (filterPrice === 'paid' && (!s.price || s.price <= 0)) return false
+    if (filterTeacher && s.teachers?.profiles?.full_name !== filterTeacher) return false
+    const price = s.price || 0
+    if (priceMin !== '' && price < parseFloat(priceMin || '0')) return false
+    if (priceMax !== '' && price > parseFloat(priceMax || '0')) return false
     return true
   })
 
@@ -320,27 +329,36 @@ export default function LiveSessions() {
           </div>
 
           {!isTeacher && (
-            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-              <div style={{ flex: 1, minWidth: '220px', display: 'flex', alignItems: 'center', background: isNativeApp() ? '#F3F2F7' : '#fff', borderRadius: isNativeApp() ? '13px' : '50px', padding: '0 16px', boxShadow: isNativeApp() ? 'none' : SHADOW_XL }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', background: isNativeApp() ? '#F3F2F7' : '#fff', borderRadius: isNativeApp() ? '13px' : '50px', padding: '0 16px', boxShadow: isNativeApp() ? 'none' : SHADOW_XL }}>
                 <Icon name="search" size={16} color={TEXT_MUTED} style={{ marginRight: '8px' }} />
                 <input
-                  style={{ flex: 1, border: 'none', outline: 'none', fontSize: '14px', fontFamily: 'inherit', padding: '13px 0', color: TEXT, background: 'transparent' }}
-                  placeholder="Search sessions, subjects, teachers..."
+                  style={{ flex: 1, border: 'none', outline: 'none', fontSize: '14px', fontFamily: 'inherit', padding: '13px 0', color: TEXT, background: 'transparent', minWidth: 0 }}
+                  placeholder="Search sessions, subjects, teachers…"
                   value={search} onChange={e => setSearch(e.target.value)}
                 />
                 {search && <button onClick={() => setSearch('')} style={{ background: 'none', border: 'none', fontSize: '18px', color: TEXT_MUTED, cursor: 'pointer', padding: 0 }}>×</button>}
               </div>
-              <select value={filterSubject} onChange={e => setFilterSubject(e.target.value)}
-                style={{ padding: '12px 16px', background: isNativeApp() ? '#F3F2F7' : 'rgba(0,0,0,0.12)', border: isNativeApp() ? '1px solid #ECEAF1' : '1px solid rgba(0,0,0,0.25)', borderRadius: isNativeApp() ? '12px' : '50px', fontSize: '13px', fontWeight: isNativeApp() ? '600' : '400', fontFamily: 'inherit', color: '#0B0B0B', cursor: 'pointer', outline: 'none' }}>
-                <option value="" style={{ color: '#0B0B0B', background: '#fff' }}>All subjects</option>
-                {allSubjects.map(s => <option key={s} value={s} style={{ color: '#0B0B0B', background: '#fff' }}>{s}</option>)}
-              </select>
-              <select value={filterPrice} onChange={e => setFilterPrice(e.target.value)}
-                style={{ padding: '12px 16px', background: isNativeApp() ? '#F3F2F7' : 'rgba(0,0,0,0.12)', border: isNativeApp() ? '1px solid #ECEAF1' : '1px solid rgba(0,0,0,0.25)', borderRadius: isNativeApp() ? '12px' : '50px', fontSize: '13px', fontWeight: isNativeApp() ? '600' : '400', fontFamily: 'inherit', color: '#0B0B0B', cursor: 'pointer', outline: 'none' }}>
-                <option value="all" style={{ color: '#0B0B0B', background: '#fff' }}>All prices</option>
-                <option value="free" style={{ color: '#0B0B0B', background: '#fff' }}>Free only</option>
-                <option value="paid" style={{ color: '#0B0B0B', background: '#fff' }}>Paid only</option>
-              </select>
+              <div className="hide-scroll" style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '2px' }}>
+                <select value={filterSubject} onChange={e => setFilterSubject(e.target.value)} style={ctrlStyle(!!filterSubject)}>
+                  <option value="">All subjects</option>
+                  {allSubjects.map(s => <option key={s} value={s}>{s}</option>)}
+                </select>
+                <select value={filterTeacher} onChange={e => setFilterTeacher(e.target.value)} style={ctrlStyle(!!filterTeacher)}>
+                  <option value="">All teachers</option>
+                  {allTeachers.map(t => <option key={t} value={t}>{t}</option>)}
+                </select>
+                <button type="button" onClick={() => setShowPricePop(v => !v)} style={{ ...ctrlStyle(hasPrice), whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                  {hasPrice ? `GH₵ ${priceMin || '0'}–${priceMax || '∞'}` : 'Price'}<Icon name="chevronDown" size={13} color={hasPrice ? '#6D28D9' : TEXT_MUTED} style={{ transform: showPricePop ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
+                </button>
+              </div>
+              {showPricePop && (
+                <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-end', background: isNativeApp() ? '#F8F7FB' : '#fff', border: '1px solid #ECEAF1', borderRadius: '14px', padding: '12px 14px', boxShadow: isNativeApp() ? 'none' : '0 4px 16px rgba(0,0,0,0.06)' }}>
+                  <div style={{ flex: 1 }}><div style={{ fontSize: '11px', fontWeight: '700', color: TEXT_MUTED, marginBottom: '5px' }}>Min (GH₵)</div><input type="number" inputMode="numeric" placeholder="0" value={priceMin} onChange={e => setPriceMin(e.target.value)} style={priceInp} /></div>
+                  <div style={{ flex: 1 }}><div style={{ fontSize: '11px', fontWeight: '700', color: TEXT_MUTED, marginBottom: '5px' }}>Max (GH₵)</div><input type="number" inputMode="numeric" placeholder="Any" value={priceMax} onChange={e => setPriceMax(e.target.value)} style={priceInp} /></div>
+                  <button onClick={() => { setPriceMin(''); setPriceMax('') }} style={{ padding: '10px 12px', background: 'none', border: 'none', color: TEXT_MUTED, fontSize: '13px', fontWeight: '700', fontFamily: 'inherit', cursor: 'pointer' }}>Clear</button>
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -459,8 +477,8 @@ export default function LiveSessions() {
               {filterSubject && <span style={{ color: BLUE, fontWeight: '600' }}> · {filterSubject}</span>}
               {filterPrice !== 'all' && <span style={{ color: BLUE, fontWeight: '600' }}> · {filterPrice === 'free' ? 'Free' : 'Paid'}</span>}
             </p>
-            {(search || filterSubject || filterPrice !== 'all') && (
-              <button onClick={() => { setSearch(''); setFilterSubject(''); setFilterPrice('all') }}
+            {(search || filterSubject || filterTeacher || priceMin !== '' || priceMax !== '') && (
+              <button onClick={() => { setSearch(''); setFilterSubject(''); setFilterTeacher(''); setPriceMin(''); setPriceMax('') }}
                 style={{ fontSize: '12px', color: BLUE, background: LIGHT_BLUE, border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontWeight: '700', padding: '4px 12px', borderRadius: '50px' }}>
                 Clear filters ×
               </button>
