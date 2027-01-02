@@ -475,7 +475,7 @@ export default function LiveSessions() {
             <p style={{ fontSize: '14px', color: TEXT_MUTED, margin: 0 }}>
               <strong style={{ color: TEXT, fontWeight: '700' }}>{displayed.length}</strong> session{displayed.length !== 1 ? 's' : ''} found
               {filterSubject && <span style={{ color: BLUE, fontWeight: '600' }}> · {filterSubject}</span>}
-              {filterPrice !== 'all' && <span style={{ color: BLUE, fontWeight: '600' }}> · {filterPrice === 'free' ? 'Free' : 'Paid'}</span>}
+              {hasPrice && <span style={{ color: BLUE, fontWeight: '600' }}> · GH₵ {priceMin || '0'}–{priceMax || '∞'}</span>}
             </p>
             {(search || filterSubject || filterTeacher || priceMin !== '' || priceMax !== '') && (
               <button onClick={() => { setSearch(''); setFilterSubject(''); setFilterTeacher(''); setPriceMin(''); setPriceMax('') }}
