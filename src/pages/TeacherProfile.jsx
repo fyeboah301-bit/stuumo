@@ -172,11 +172,9 @@ export default function TeacherProfile() {
             ← Back to teachers
           </Link>
 
-          {(isVerifiedPro || isTopRated || isBackgroundChecked || isNewTeacher) && (
+          {(isTopRated || isNewTeacher) && (
             <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '1.25rem' }}>
-              {isVerifiedPro && <Badge label="Verified Pro" icon="shield" bg="#F5F5F5" color="#0B0B0B" />}
               {isTopRated && <Badge label="Top Rated" icon="star" bg="#F5F5F5" color="#0B0B0B" />}
-              {isBackgroundChecked && <Badge label="Background Checked" icon="shield" bg="#F5F5F5" color="#0B0B0B" />}
               {isNewTeacher && <Badge label="New Teacher" icon="" bg="#F5F5F5" color="#0B0B0B" />}
             </div>
           )}
@@ -214,17 +212,13 @@ export default function TeacherProfile() {
                   <span style={{ fontSize: '13px', color: 'rgba(0,0,0,0.6)' }}>({visibleReviews.length} review{visibleReviews.length !== 1 ? 's' : ''})</span>
                 </div>
               )}
-              {teacher.subjects?.length > 0 && (
-                <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap', marginBottom: '10px' }}>
-                  {teacher.subjects.map(s => (
-                    <span key={s} style={{ fontSize: '12px', background: YELLOW, color: '#FFFFFF', padding: '3px 12px', borderRadius: '50px', fontWeight: '700' }}>{s}</span>
+              {(teacher.subjects?.length > 0 || teacher.teaching_levels?.length > 0) && (
+                <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center' }}>
+                  {teacher.subjects?.map(s => (
+                    <span key={s} style={{ fontSize: '12px', background: YELLOW, color: '#FFFFFF', padding: '4px 11px', borderRadius: '50px', fontWeight: '700' }}>{s}</span>
                   ))}
-                </div>
-              )}
-              {teacher.teaching_levels?.length > 0 && (
-                <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap' }}>
-                  {teacher.teaching_levels.map(level => (
-                    <span key={level} style={{ fontSize: '12px', background: 'rgba(0,0,0,0.12)', color: 'rgba(0,0,0,0.85)', padding: '3px 12px', borderRadius: '50px', fontWeight: '500' }}>{level}</span>
+                  {teacher.teaching_levels?.map(level => (
+                    <span key={level} style={{ fontSize: '11.5px', background: 'rgba(0,0,0,0.07)', color: 'rgba(0,0,0,0.7)', padding: '4px 11px', borderRadius: '50px', fontWeight: '600' }}>{level}</span>
                   ))}
                 </div>
               )}
@@ -240,7 +234,6 @@ export default function TeacherProfile() {
 
           <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginTop: '1.25rem', paddingTop: '1.25rem', borderTop: '1px solid rgba(0,0,0,0.12)' }}>
             {teacher.is_verified && <TrustPill label="Verified teacher" icon="check" bg="rgba(109,40,217,0.15)" />}
-            {isBackgroundChecked && <TrustPill label="Background checked" icon="shield" />}
             {teacher.years_experience > 0 && <TrustPill label={`${teacher.years_experience} yrs experience`} icon="trophy" />}
             {teacher.languages?.length > 0 && <TrustPill label={teacher.languages.join(', ')} icon="chat" />}
             {memberSince && <TrustPill label={`Member since ${memberSince.getFullYear()}`} icon="calendar" />}
@@ -276,7 +269,7 @@ export default function TeacherProfile() {
                       <div style={{ fontSize: '9px', textTransform: 'uppercase', opacity: 0.8, marginTop: '2px' }}>{new Date(session.session_date).toLocaleString('default', { month: 'short' })}</div>
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontSize: '14px', fontWeight: '700', color: TEXT, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', marginBottom: '2px' }}>{session.title}</div>
+                      <div style={{ fontSize: '14px', fontWeight: '700', color: TEXT, lineHeight: 1.3, wordBreak: 'break-word', marginBottom: '3px' }}>{session.title}</div>
                       <div style={{ fontSize: '12px', color: TEXT_MUTED }}>{session.start_time} – {session.end_time} · {session.max_spots} spots</div>
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '4px', flexShrink: 0 }}>
