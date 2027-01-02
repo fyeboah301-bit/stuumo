@@ -31,9 +31,9 @@ function useIsMobile() {
 }
 
 const STATUS = {
-  pending:   { bg: '#F5F5F5', color: '#0B0B0B', label: '⏳ Pending',   border: '#E2E8F0' },
-  confirmed: { bg: '#F5F5F5', color: '#0B0B0B', label: 'Confirmed', border: '#E2E8F0' },
-  declined:  { bg: '#F5F5F5', color: '#6D28D9', label: 'Declined',  border: '#E2E8F0' },
+  pending:   { bg: '#F2ECFD', color: '#6D28D9', label: '⏳ Pending',   border: '#EADDFB' },
+  confirmed: { bg: '#E6F4EC', color: '#0B7A4B', label: 'Confirmed', border: '#CDEAD8' },
+  declined:  { bg: '#FEECEC', color: '#DC2626', label: 'Declined',  border: '#F7D4D4' },
   cancelled: { bg: '#F5F5F5', color: '#6B7280', label: '⊘ Cancelled', border: '#E2E8F0' },
 }
 
@@ -169,7 +169,7 @@ export default function BookingRequests() {
               ['checkCircle', confirmed.length, 'Confirmed'],
               ['x', declined.length, 'Declined'],
             ].map(([icon, count, label]) => (
-              <div key={label} style={{ background: isNativeApp() ? '#F7F6FA' : 'rgba(0,0,0,0.1)', backdropFilter: 'blur(4px)', borderRadius: '14px', padding: isNativeApp() ? '11px 8px' : (isMobile ? '1rem' : '1.25rem'), textAlign: 'center', border: isNativeApp() ? '1px solid #ECEAF1' : '1px solid rgba(0,0,0,0.15)' }}>
+              <div key={label} style={{ background: isNativeApp() ? '#F2ECFD' : 'rgba(0,0,0,0.1)', backdropFilter: 'blur(4px)', borderRadius: '14px', padding: isNativeApp() ? '11px 8px' : (isMobile ? '1rem' : '1.25rem'), textAlign: 'center', border: isNativeApp() ? '1px solid #E9D8FB' : '1px solid rgba(0,0,0,0.15)' }}>
                 <div style={{ marginBottom: '6px', color: '#fff', display: 'flex', justifyContent: 'center' }}><Icon name={icon} size={isMobile ? 20 : 24} color={isNativeApp() ? '#6D28D9' : '#fff'} /></div>
                 <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: isMobile ? '26px' : '34px', fontWeight: '700', color: YELLOW, lineHeight: 1 }}>{count}</div>
                 <div style={{ fontSize: '11px', color: 'rgba(0,0,0,0.65)', marginTop: '5px', textTransform: 'uppercase', letterSpacing: '0.07em', fontWeight: '600' }}>{label}</div>
@@ -212,7 +212,7 @@ export default function BookingRequests() {
         </div>)}
 
         {tab === 'pending' && pending.length > 0 && (
-          <div style={{ background: '#F5F5F5', borderRadius: '14px', padding: '12px 16px', marginBottom: '1.25rem', border: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div style={{ background: '#F2ECFD', borderRadius: '14px', padding: '12px 16px', marginBottom: '1.25rem', border: '1px solid #EADDFB', display: 'flex', alignItems: 'center', gap: '10px' }}>
             <Icon name="star" size={20} color="#6D28D9" style={{ flexShrink: 0 }} />
             <p style={{ fontSize: '13px', color: '#0B0B0B', margin: 0, fontWeight: '600', lineHeight: '1.6' }}>
               You have <strong>{pending.length}</strong> pending request{pending.length !== 1 ? 's' : ''}. Respond promptly — parents appreciate quick replies.
@@ -269,12 +269,12 @@ export default function BookingRequests() {
                   onMouseLeave={e => { e.currentTarget.style.boxShadow = isPending ? '0 4px 16px rgba(0,0,0,0.06)' : SHADOW_LG; e.currentTarget.style.transform = 'translateY(0)' }}
                 >
                   {isPending && (
-                    <div style={{ background: '#F5F5F5', padding: '6px 18px', fontSize: '12px', fontWeight: '800', color: '#0B0B0B', borderBottom: '1px solid #E2E8F0' }}>
+                    <div style={{ background: '#F2ECFD', padding: '7px 18px', fontSize: '12px', fontWeight: '800', color: '#6D28D9', borderBottom: '1px solid #EADDFB' }}>
                       ⏳ Awaiting your response
                     </div>
                   )}
                   {isConfirmed && (
-                    <div style={{ background: '#F5F5F5', padding: '6px 18px', fontSize: '12px', fontWeight: '800', color: '#0B0B0B', borderBottom: '1px solid #E2E8F0' }}>
+                    <div style={{ background: '#E6F4EC', padding: '7px 18px', fontSize: '12px', fontWeight: '800', color: '#0B7A4B', borderBottom: '1px solid #CDEAD8' }}>
                       {isPast ? 'Confirmed · Completed' : 'Confirmed · Upcoming'}
                     </div>
                   )}

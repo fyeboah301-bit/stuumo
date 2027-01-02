@@ -915,6 +915,8 @@ function Qualifications({ userId }) {
   const [teacherRow, setTeacherRow] = useState(null)
   const [eduLevel, setEduLevel] = useState('')
   const EDU_LEVELS = ['SHS Graduate', 'Bachelors Degree', 'Masters Degree', 'PhD']
+  const EDU_CERT = { 'SHS Graduate': 'your SHS / WASSCE certificate', 'Bachelors Degree': "your Bachelor's degree certificate", 'Masters Degree': "your Master's degree certificate", 'PhD': 'your PhD / doctorate certificate' }
+  const EDU_EXAMPLE = { 'SHS Graduate': 'e.g. WASSCE Certificate', 'Bachelors Degree': 'e.g. BSc. Mathematics', 'Masters Degree': 'e.g. MPhil English Language', 'PhD': 'e.g. PhD Psychology' }
 
   const TYPE_META = {
     academic: { icon: 'cap', label: 'Academic degree' },
@@ -968,8 +970,8 @@ function Qualifications({ userId }) {
           <div style={{ display: 'flex', gap: '8px' }}>
             {Object.entries(TYPE_META).map(([val, meta]) => (
               <button key={val} type="button" onClick={() => setCertType(val)}
-                style={{ flex: 1, padding: '10px', borderRadius: '10px', border: `1.5px solid ${certType === val ? BLUE : '#E2E8F0'}`, background: certType === val ? LIGHT_BLUE : '#fff', color: certType === val ? BLUE : '#6B7280', fontSize: '13px', fontWeight: certType === val ? '700' : '500', cursor: 'pointer', fontFamily: 'inherit' }}>
-                {meta.icon} {meta.label}
+                style={{ flex: 1, padding: '10px', borderRadius: '10px', border: `1.5px solid ${certType === val ? BLUE : '#E2E8F0'}`, background: certType === val ? LIGHT_BLUE : '#fff', color: certType === val ? BLUE : '#6B7280', fontSize: '13px', fontWeight: certType === val ? '700' : '500', cursor: 'pointer', fontFamily: 'inherit', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                <Icon name={meta.icon} size={15} color={certType === val ? BLUE : '#6B7280'} />{meta.label}
               </button>
             ))}
           </div>
@@ -981,12 +983,12 @@ function Qualifications({ userId }) {
               <option value="">Select level…</option>
               {EDU_LEVELS.map(l => <option key={l} value={l}>{l}</option>)}
             </select>
-            <div style={{ fontSize: '12px', color: TEXT_MUTED, marginTop: '4px' }}>Once an admin approves this, it sets or upgrades your teacher category.</div>
+            <div style={{ fontSize: '12px', color: eduLevel ? '#5B21B6' : TEXT_MUTED, marginTop: '4px', fontWeight: eduLevel ? '600' : '400' }}>{eduLevel ? `Upload ${EDU_CERT[eduLevel]}. Once an admin approves it, it sets or upgrades your teacher category.` : 'Once an admin approves this, it sets or upgrades your teacher category.'}</div>
           </div>
         )}
         <div>
           <label style={lbl}>{certType === 'academic' ? 'Degree name' : 'Certificate name'}</label>
-          <input style={inp} placeholder={certType === 'academic' ? 'e.g. BSc Mathematics — University of Ghana' : 'e.g. PGDE — University of Education, Winneba'} value={certName} onChange={e => setCertName(e.target.value)} />
+          <input style={inp} placeholder={certType === 'academic' ? (EDU_EXAMPLE[eduLevel] || 'e.g. BSc Mathematics — University of Ghana') : 'e.g. PGDE — University of Education, Winneba'} value={certName} onChange={e => setCertName(e.target.value)} />
         </div>
         <div>
           <label style={lbl}>Upload file (PDF, JPG, PNG)</label>
@@ -1002,7 +1004,7 @@ function Qualifications({ userId }) {
               const meta = TYPE_META[cert.certificate_type] || TYPE_META.teaching
               return (
                 <div key={cert.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 14px', background: GREY_BG, borderRadius: '10px', border: '1px solid #E2E8F0' }}>
-                  <span style={{ fontSize: '22px' }}>{meta.icon}</span>
+                  <div style={{ width: '34px', height: '34px', borderRadius: '9px', background: '#F2ECFD', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Icon name={meta.icon} size={17} color="#6D28D9" /></div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: '13px', fontWeight: '600', color: '#0B0B0B', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{cert.certificate_name}</div>
                     <div style={{ fontSize: '11px', color: TEXT_MUTED }}>{meta.label}</div>
