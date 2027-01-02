@@ -833,10 +833,13 @@ function TeacherBioSection({ userId }) {
 }
 
 function TeacherDocuments({ userId }) {
+  const DOC_TYPES = ['Ghana Card', 'Passport']
   const [docs, setDocs] = useState([])
   const [uploading, setUploading] = useState(false)
   const [message, setMessage] = useState('')
-  const [docType, setDocType] = useState('National ID')
+  const [docType, setDocType] = useState('Ghana Card')
+  const [cardNumber, setCardNumber] = useState('')
+  const [cardExpiry, setCardExpiry] = useState('')
 
   const fetchDocs = async () => {
     const { data } = await supabase.from('teacher_documents').select('*').eq('teacher_id', userId).order('uploaded_at', { ascending: false })
@@ -848,13 +851,16 @@ function TeacherDocuments({ userId }) {
   const uploadDoc = async (e) => {
     const file = e.target.files[0]
     if (!file) return
+    if (!cardNumber) { setMessage(`Please enter the ${docType} number first.`); e.target.value = ''; return }
+    if (!cardExpiry) { setMessage(`Please enter the ${docType} expiry date first.`); e.target.value = ''; return }
+    { const d = new Date(cardExpiry), y = d.getFullYear(); if (isNaN(d.getTime()) || y < 1900 || y > 2100) { setMessage('Please enter a valid expiry date.'); e.target.value = ''; return } }
     setUploading(true); setMessage('')
     try {
       const fileName = `${userId}/${Date.now()}.${file.name.split('.').pop()}`
       const { error: uploadError } = await supabase.storage.from('teacher-ids').upload(fileName, file)
       if (uploadError) throw uploadError
-      await supabase.from('teacher_documents').insert({ teacher_id: userId, document_type: docType, file_url: fileName, status: 'pending' })
-      setMessage('✅ Document uploaded! Our team will review within 24–48 hours.'); fetchDocs()
+      await supabase.from('teacher_documents').insert({ teacher_id: userId, document_type: docType, file_url: fileName, status: 'pending', document_number: cardNumber || null, expiry_date: cardExpiry || null })
+      setMessage('✅ ID uploaded! Our team will review within 24–48 hours.'); setCardNumber(''); setCardExpiry(''); fetchDocs()
     } catch (err) { setMessage('Error: ' + err.message) }
     finally { setUploading(false) }
   }
@@ -862,14 +868,23 @@ function TeacherDocuments({ userId }) {
   const statusStyle = (s) => ({ approved: { bg: '#F5F5F5', color: '#0B0B0B', label: '✓ Approved' }, declined: { bg: '#F5F5F5', color: '#6D28D9', label: '✗ Declined' }, pending: { bg: '#F5F5F5', color: '#0B0B0B', label: '⏳ Pending' } }[s] || { bg: GREY_BG, color: TEXT_MUTED, label: s })
 
   return (
-    <SectionCard title="ID & Background check" icon="id" color="linear-gradient(135deg, #4B5563 0%, #6B7280 100%)">
+    <SectionCard title="ID verification" icon="id" color="linear-gradient(135deg, #4B5563 0%, #6B7280 100%)">
+      <p style={{ fontSize: '13px', color: TEXT_MUTED, margin: '0 0 14px', lineHeight: 1.5 }}>Upload your National ID — a Ghana Card or Passport — for verification. Reviewed by Stuumo before your “Verified” badge shows on your profile.</p>
       <StatusMessage message={message} onClose={() => setMessage('')} />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
         <div>
-          <label style={lbl}>Document type</label>
-          <select style={{ ...inp, cursor: 'pointer' }} value={docType} onChange={e => setDocType(e.target.value)}>
-            {['National ID', 'Passport', 'Police Clearance', 'Background Check', 'Other'].map(t => <option key={t}>{t}</option>)}
+          <label style={lbl}>National ID type</label>
+          <select style={{ ...inp, cursor: 'pointer' }} value={docType} onChange={e => { setDocType(e.target.value); setCardNumber(''); setCardExpiry('') }}>
+            {DOC_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
           </select>
+        </div>
+        <div>
+          <label style={lbl}>{docType} number</label>
+          <input style={inp} placeholder={docType === 'Passport' ? 'e.g. G1234567' : 'GHA-XXXXXXXXX-X'} value={cardNumber} onChange={e => setCardNumber(e.target.value)} />
+        </div>
+        <div>
+          <label style={lbl}>{docType} expiry date</label>
+          <input type="date" style={{ ...inp, WebkitAppearance: 'none', appearance: 'none', minWidth: 0, maxWidth: '100%', display: 'block' }} value={cardExpiry} min={new Date().toISOString().split('T')[0]} max="2100-12-31" onChange={e => setCardExpiry(e.target.value)} />
         </div>
         <div>
           <label style={lbl}>Upload file (PDF, JPG, PNG)</label>
@@ -904,6 +919,7 @@ function TeacherDocuments({ userId }) {
     </SectionCard>
   )
 }
+
 
 function Qualifications({ userId }) {
   const [certType, setCertType] = useState('academic')
