@@ -66,6 +66,7 @@ function FieldTile({ label, value, icon }) {
 
 export default function ProfileEditor() {
   const { user, profile, refreshProfile } = useAuth()
+  const isTeacher = profile?.role === 'teacher'
   const [editing, setEditing] = useState(false)
   const [saving, setSaving] = useState(false)
   const [msg, setMsg] = useState(null)
@@ -190,14 +191,18 @@ export default function ProfileEditor() {
             <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '14px' }}>
               <div>
                 <label style={lbl}>Full name</label>
-                <input
-                  style={inp}
-                  value={form.full_name}
-                  onChange={e => setField('full_name', e.target.value)}
-                  placeholder="Your name"
-                  onFocus={e => (e.currentTarget.style.borderColor = BLUE)}
-                  onBlur={e => (e.currentTarget.style.borderColor = '#E2E8F0')}
-                />
+                {isTeacher ? (
+                  <input style={{ ...inp, background: GREY_BG, color: TEXT_MUTED, cursor: 'not-allowed' }} value={form.full_name} disabled title="Your name is verified — contact support to change it" />
+                ) : (
+                  <input
+                    style={inp}
+                    value={form.full_name}
+                    onChange={e => setField('full_name', e.target.value)}
+                    placeholder="Your name"
+                    onFocus={e => (e.currentTarget.style.borderColor = BLUE)}
+                    onBlur={e => (e.currentTarget.style.borderColor = '#E2E8F0')}
+                  />
+                )}
               </div>
 
               <div>
@@ -224,17 +229,23 @@ export default function ProfileEditor() {
 
               <div>
                 <label style={lbl}>Country</label>
-                <SearchableDropdown
-                  options={COUNTRIES}
-                  value={form.country}
-                  onChange={onCountryChange}
-                  placeholder="Select country"
-                />
+                {isTeacher ? (
+                  <input style={{ ...inp, background: GREY_BG, color: TEXT_MUTED, cursor: 'not-allowed' }} value={form.country} disabled />
+                ) : (
+                  <SearchableDropdown
+                    options={COUNTRIES}
+                    value={form.country}
+                    onChange={onCountryChange}
+                    placeholder="Select country"
+                  />
+                )}
               </div>
 
               <div>
                 <label style={lbl}>City</label>
-                {cityOptions ? (
+                {isTeacher ? (
+                  <input style={{ ...inp, background: GREY_BG, color: TEXT_MUTED, cursor: 'not-allowed' }} value={form.city} disabled />
+                ) : cityOptions ? (
                   <SearchableDropdown
                     options={cityOptions}
                     value={form.city}

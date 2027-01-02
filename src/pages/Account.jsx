@@ -131,14 +131,16 @@ export default function Account() {
 
       <div style={grpLabel}>PERSONAL DETAILS</div>
       <div style={groupStyle}>
-        <EditRow icon="user" label="Full name" fieldKey="name" value={profile?.full_name} placeholder="Add your name" />
+        {isTeacher
+          ? <ReadRow icon="user" label="Full name" value={profile?.full_name || 'Not set'} />
+          : <EditRow icon="user" label="Full name" fieldKey="name" value={profile?.full_name} placeholder="Add your name" />}
         <ReadRow icon="mail" label="Email" value={profile?.email || user?.email} />
         <EditRow icon="phone" label="Phone" fieldKey="phone" value={profile?.phone} placeholder="Add phone" />
         <ReadRow icon="pin" label="City" value={profile?.city || 'Not set'} />
         <ReadRow icon="globe" label="Country" value={profile?.country || 'Not set'} />
         <NavRow icon="pin" label={detecting ? 'Detecting your location…' : 'Update location automatically'} onClick={detecting ? undefined : detectLocation} />
       </div>
-      <div style={{ fontSize: '11.5px', color: TEXT_MUTED, margin: '7px 4px 0', lineHeight: '1.5' }}>Tap name or phone to edit. Your city and country are set from your device location. {isTeacher && 'Your profile photo is reviewed before going live.'}</div>
+      <div style={{ fontSize: '11.5px', color: TEXT_MUTED, margin: '7px 4px 0', lineHeight: '1.5' }}>{isTeacher ? 'Tap phone to update it. Your name, city and country are verified and managed by Stuumo. Your profile photo is reviewed before going live.' : 'Tap name or phone to edit. Your city and country are set from your device location.'}</div>
 
       <div style={grpLabel}>SETTINGS</div>
       <div style={groupStyle}>

@@ -763,19 +763,23 @@ function TeacherBioSection({ userId }) {
   const [yearsExperience, setYearsExperience] = useState('')
   const [languages, setLanguages] = useState('')
   const [teachingLevels, setTeachingLevels] = useState([])
+  const [eduLevelAbout, setEduLevelAbout] = useState('')
   const [rate, setRate] = useState('')
   const [saving, setSaving] = useState(false)
   const [message, setMessage] = useState('')
 
   useEffect(() => {
-    supabase.from('teachers').select('bio, years_experience, languages, teaching_levels, hourly_rate').eq('id', userId).single()
+    supabase.from('teachers').select('bio, years_experience, languages, teaching_levels, hourly_rate, education_level, pending_education_level').eq('id', userId).single()
       .then(({ data }) => {
-        if (data) { setBio(data.bio || ''); setYearsExperience(data.years_experience || ''); setLanguages((data.languages || []).join(', ')); setTeachingLevels(data.teaching_levels || []); setRate(data.hourly_rate?.toString() || '') }
+        if (data) { setBio(data.bio || ''); setYearsExperience(data.years_experience || ''); setLanguages((data.languages || []).join(', ')); setTeachingLevels(data.teaching_levels || []); setEduLevelAbout(data.education_level || data.pending_education_level || ''); setRate(data.hourly_rate?.toString() || '') }
       })
   }, [])
 
   const bioWords = bio.trim() ? bio.trim().split(/\s+/).length : 0
   const BIO_MAX = 60
+  const AB_LEVELS = ['Primary (1–6)', 'JHS (7–9)', 'SHS (10–12)', 'University', 'Professional']
+  const AB_EDU_CAP = { 'SHS Graduate': 2, 'Bachelors Degree': 3, 'Masters Degree': 4, 'PhD': 4 }
+  const abAllowed = eduLevelAbout ? AB_LEVELS.slice(0, (AB_EDU_CAP[eduLevelAbout] ?? 4) + 1) : AB_LEVELS
 
   const save = async () => {
     if (bioWords > BIO_MAX) return setMessage(`Your bio is ${bioWords} words. Please shorten it to ${BIO_MAX} words or fewer.`)
@@ -815,16 +819,20 @@ function TeacherBioSection({ userId }) {
         <div>
           <label style={lbl}>Teaching levels</label>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', padding: '12px', border: '1px solid #E2E8F0', borderRadius: '10px', background: GREY_BG }}>
-            {['Primary (1–6)', 'JHS (7–9)', 'SHS (10–12)', 'University', 'Professional'].map(level => {
+            {AB_LEVELS.map(level => {
               const selected = teachingLevels.includes(level)
+              const ok = abAllowed.includes(level)
               return (
-                <label key={level} style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '13px', cursor: 'pointer', padding: '7px 14px', borderRadius: '20px', background: selected ? '#6D28D9' : '#fff', color: selected ? '#fff' : '#0B0B0B', border: `1px solid ${selected ? '#6D28D9' : '#E2E8F0'}`, fontWeight: selected ? '700' : '400', transition: 'all 0.15s' }}>
-                  <input type="checkbox" checked={selected} onChange={e => setTeachingLevels(prev => e.target.checked ? [...prev, level] : prev.filter(l => l !== level))} style={{ display: 'none' }} />
+                <label key={level} title={ok ? undefined : 'Requires a higher level of education'} style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '13px', cursor: ok ? 'pointer' : 'not-allowed', padding: '7px 14px', borderRadius: '20px', background: selected ? '#6D28D9' : '#fff', color: selected ? '#fff' : '#0B0B0B', border: `1px solid ${selected ? '#6D28D9' : '#E2E8F0'}`, fontWeight: selected ? '700' : '400', transition: 'all 0.15s', opacity: ok ? 1 : 0.4 }}>
+                  <input type="checkbox" checked={selected} disabled={!ok} onChange={e => { if (!ok) return; setTeachingLevels(prev => e.target.checked ? [...prev, level] : prev.filter(l => l !== level)) }} style={{ display: 'none' }} />
                   {level}
                 </label>
               )
             })}
           </div>
+          {eduLevelAbout && abAllowed.length < AB_LEVELS.length && (
+            <div style={{ fontSize: '12px', color: TEXT_MUTED, marginTop: '6px' }}>Your category ({eduLevelAbout}) lets you teach up to <strong>{abAllowed[abAllowed.length - 1]}</strong>. Upload a higher qualification to unlock more.</div>
+          )}
         </div>
         <button onClick={save} disabled={saving || bioWords > BIO_MAX} style={{ ...btnPrimary, ...(bioWords > BIO_MAX ? { opacity: 0.5, cursor: 'not-allowed' } : {}) }}>{saving ? 'Saving...' : 'Save changes'}</button>
       </div>
@@ -1004,7 +1012,7 @@ function Qualifications({ userId }) {
         )}
         <div>
           <label style={lbl}>{certType === 'academic' ? 'Degree name' : 'Certificate name'}</label>
-          <input style={inp} placeholder={certType === 'academic' ? (EDU_EXAMPLE[eduLevel] || 'e.g. BSc Mathematics — University of Ghana') : 'e.g. PGDE — University of Education, Winneba'} value={certName} onChange={e => setCertName(e.target.value)} />
+          <input style={inp} placeholder={certType === 'academic' ? (EDU_EXAMPLE[eduLevel] || 'e.g. BSc Mathematics — University of Ghana') : "e.g. NTC Teacher's Professional License"} value={certName} onChange={e => setCertName(e.target.value)} />
         </div>
         <div>
           <label style={lbl}>Upload file (PDF, JPG, PNG)</label>

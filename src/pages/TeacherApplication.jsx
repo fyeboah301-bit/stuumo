@@ -11,6 +11,7 @@ const BLUE = '#0B0B0B'
 const YELLOW = '#6D28D9'
 
 const LEVELS = ['Primary (1–6)', 'JHS (7–9)', 'SHS (10–12)', 'University', 'Professional']
+const EDU_LEVEL_CAP = { 'SHS Graduate': 2, 'Bachelors Degree': 3, 'Masters Degree': 4, 'PhD': 4 }
 const EDU_LEVELS = ['SHS Graduate', 'Bachelors Degree', 'Masters Degree', 'PhD']
 const EDU_CERT = {
   'SHS Graduate': 'your SHS / WASSCE certificate',
@@ -522,7 +523,15 @@ export default function TeacherApplication() {
     setSubjects(prev => prev.filter(s => available.includes(s)))
   }, [levels, country])
 
-  const toggleLevel   = v => setLevels(p => p.includes(v) ? p.filter(x => x !== v) : [...p, v])
+  // A teacher can't teach above their education level — prune disallowed levels
+  useEffect(() => {
+    if (!educationLevel) return
+    const allowed = LEVELS.slice(0, (EDU_LEVEL_CAP[educationLevel] ?? 4) + 1)
+    setLevels(prev => prev.filter(l => allowed.includes(l)))
+  }, [educationLevel])
+
+  const allowedLevels = educationLevel ? LEVELS.slice(0, (EDU_LEVEL_CAP[educationLevel] ?? 4) + 1) : LEVELS
+  const toggleLevel   = v => { if (!allowedLevels.includes(v)) return; setLevels(p => p.includes(v) ? p.filter(x => x !== v) : [...p, v]) }
   const toggleSubject = v => setSubjects(p => p.includes(v) ? p.filter(x => x !== v) : [...p, v])
   const toggleLang    = v => setSelectedLangs(p => p.includes(v) ? p.filter(x => x !== v) : [...p, v])
 
@@ -882,24 +891,32 @@ export default function TeacherApplication() {
                 <div>
                   <label style={{ ...lbl, fontSize: '14px', marginBottom: '12px' }}>Teaching levels *</label>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-                    {LEVELS.map(l => (
-                      <button key={l} type="button" onClick={() => toggleLevel(l)}
+                    {LEVELS.map(l => {
+                      const ok = allowedLevels.includes(l)
+                      return (
+                      <button key={l} type="button" disabled={!ok} onClick={() => toggleLevel(l)}
+                        title={ok ? undefined : 'Requires a higher level of education'}
                         style={{
-                          padding: '10px 20px', borderRadius: '50px', fontSize: '14px', cursor: 'pointer',
+                          padding: '10px 20px', borderRadius: '50px', fontSize: '14px', cursor: ok ? 'pointer' : 'not-allowed',
                           fontFamily: 'inherit', fontWeight: levels.includes(l) ? '700' : '500',
                           background: levels.includes(l) ? '#0B0B0B' : '#fff',
                           color: levels.includes(l) ? '#fff' : '#0B0B0B',
                           border: `2px solid ${levels.includes(l) ? '#0B0B0B' : '#E2E8F0'}`,
                           transition: 'all 0.15s', boxShadow: levels.includes(l) ? '0 2px 8px rgba(0,0,0,0.3)' : 'none',
+                          opacity: ok ? 1 : 0.38,
                         }}>
                         {l}
                       </button>
-                    ))}
+                      )
+                    })}
                   </div>
                   {levels.length > 0 && (
                     <div style={{ fontSize: '12px', color: '#0B0B0B', marginTop: '10px', fontWeight: '600' }}>
                       {levels.length} level{levels.length !== 1 ? 's' : ''} selected ✓
                     </div>
+                  )}
+                  {educationLevel && allowedLevels.length < LEVELS.length && (
+                    <div style={{ fontSize: '12px', color: '#6B7280', marginTop: '8px' }}>With {educationLevel}, you can teach up to <strong>{allowedLevels[allowedLevels.length - 1]}</strong>. Higher levels need a higher qualification.</div>
                   )}
                 </div>
 
@@ -1103,7 +1120,7 @@ export default function TeacherApplication() {
                   ) : (
                     <>
                       <label style={lbl}>Licence name</label>
-                      <input style={inp} placeholder="e.g. NTC Teaching License" value={teachName} onChange={e => setTeachName(e.target.value)} />
+                      <input style={inp} placeholder="e.g. NTC Teacher's Professional License" value={teachName} onChange={e => setTeachName(e.target.value)} />
                       <div style={{ border: '2px dashed #E2E8F0', borderRadius: '8px', padding: '14px', background: '#fff', textAlign: 'center', marginTop: '10px' }}>
                         <input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={e => uploadCert(e.target.files[0], 'teaching', teachName)} style={{ fontSize: '13px', cursor: 'pointer' }} />
                       </div>
