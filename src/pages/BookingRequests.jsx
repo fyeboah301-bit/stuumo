@@ -376,10 +376,12 @@ export default function BookingRequests() {
                         <div style={{ padding: '1.25rem 1.5rem', background: GREY_BG }}>
                           <div style={{ fontSize: '11px', fontWeight: '800', color: TEXT_MUTED, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '12px' }}>Quick actions</div>
                           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                            {!isPast && (
                             <Link to={`/messages?booking=${booking.id}`}
-                              style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', padding: '11px 20px', background: '#fff', color: BLUE, border: BORDER, borderRadius: '50px', fontSize: '13px', textDecoration: 'none', fontWeight: '700', transition: TRANSITION }}>
-                              <Icon name="chat" size={15} style={{marginRight:6,verticalAlign:'-2px'}} />Message {booking.profiles?.full_name?.split(' ')[0]}
+                              style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', padding: '11px 20px', background: '#fff', color: '#6D28D9', border: BORDER, borderRadius: '50px', fontSize: '13px', textDecoration: 'none', fontWeight: '700', transition: TRANSITION }}>
+                              <Icon name="chat" size={15} color="#6D28D9" style={{marginRight:6,verticalAlign:'-2px'}} />Message {booking.profiles?.full_name?.split(' ')[0]}
                             </Link>
+                            )}
                             {booking.room_id && !isPast && (
                               <Link to={`/call/${booking.room_id}`}
                                 style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', padding: '11px 20px', background: 'linear-gradient(135deg, #6D28D9 0%, #6D28D9 100%)', color: '#fff', borderRadius: '50px', fontSize: '13px', fontWeight: '800', textDecoration: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.15)' }}>

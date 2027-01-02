@@ -107,16 +107,16 @@ const isBookingPast = (b) => {
 
 // Merge raw status + payment + timing into a single human-readable state
 const deriveBookingState = ({ status, isPaid, isFree, amount, past }) => {
-  if (status === 'cancelled') return { label: 'Cancelled', bg: '#F5F5F5', color: '#6B7280', muted: true }
-  if (status === 'declined')  return { label: 'Not accepted', bg: '#F5F5F5', color: '#6D28D9', muted: true, dead: true }
-  if (status === 'pending')   return { label: '⏳ Pending teacher review', bg: '#F5F5F5', color: '#0B0B0B' }
-  if (status === 'completed') return { label: '✓ Completed', bg: '#F5F5F5', color: '#6B7280', muted: true }
+  if (status === 'cancelled') return { label: 'Cancelled', bg: '#F3F2F7', color: '#6B7280', muted: true }
+  if (status === 'declined')  return { label: 'Not accepted', bg: '#FEECEC', color: '#DC2626', muted: true, dead: true }
+  if (status === 'pending')   return { label: '⏳ Pending teacher review', bg: '#F2ECFD', color: '#6D28D9' }
+  if (status === 'completed') return { label: '✓ Completed', bg: '#E6F4EC', color: '#0B7A4B', muted: true }
   if (status === 'confirmed') {
-    if (amount > 0 && !isPaid && !isFree) return { label: 'Action needed · Pay now', bg: '#F5F5F5', color: '#0B0B0B', urgent: true }
-    if (past) return { label: '✓ Completed', bg: '#F5F5F5', color: '#6B7280', muted: true }
-    return { label: '✓ Upcoming', bg: '#F5F5F5', color: '#0B0B0B' }
+    if (amount > 0 && !isPaid && !isFree) return { label: 'Action needed · Pay now', bg: '#FEF3E2', color: '#B45309', urgent: true }
+    if (past) return { label: '✓ Completed', bg: '#E6F4EC', color: '#0B7A4B', muted: true }
+    return { label: '✓ Upcoming', bg: '#F2ECFD', color: '#6D28D9' }
   }
-  return { label: status, bg: '#F5F5F5', color: '#6B7280' }
+  return { label: status, bg: '#F3F2F7', color: '#6B7280' }
 }
 
 function useIsMobile() {
@@ -437,6 +437,7 @@ export default function Booking() {
       if (isParent && !clientId) { setFormError('Please select which child this booking is for.'); window.scrollTo({ top: 0, behavior: 'smooth' }); setSubmitting(false); return }
       const clientName = isParent ? (selectedChild?.full_name || 'your child') : (profile?.full_name || '')
       if (form.session_date && form.start_time) {
+        if (new Date(`${form.session_date}T${form.start_time}`).getTime() <= Date.now()) { setFormError('That time has already passed — please pick a future time.'); window.scrollTo({ top: 0, behavior: 'smooth' }); setSubmitting(false); return }
         const slotStart = toMin(form.start_time), slotEnd = slotStart + 60
         const [{ data: clash }, { data: liveClash }] = await Promise.all([
           supabase.from('bookings').select('id')
@@ -544,7 +545,7 @@ export default function Booking() {
     const set = new Set()
     dayWindows.forEach(w => { for (let t = toMin(w.start_time); t + 60 <= toMin(w.end_time); t += 60) set.add(toHHMM(t)) })
     const dayBusy = teacherBusy.filter(b => b.date === form.session_date)
-    return [...set].filter(t => { const s = toMin(t); return !dayBusy.some(b => s < b.end && b.start < s + 60) }).sort()
+    return [...set].filter(t => { const s = toMin(t); if (new Date(`${form.session_date}T${t}`).getTime() <= Date.now()) return false; return !dayBusy.some(b => s < b.end && b.start < s + 60) }).sort()
   })()
   const bookingIncomplete = submitting || !form.subject || !form.message || (availableDays.length > 0 && (!form.session_date || !form.start_time)) || (profile?.role === 'parent' && !selectedChild)
   const estimatedTotal = selectedTeacher?.hourly_rate > 0 ? selectedTeacher.hourly_rate : null
@@ -568,9 +569,9 @@ export default function Booking() {
 
   const renderTeacherGroup = ({ teacher, bookings: tBookings }) => (
                 <div key={teacher?.id} style={{ background: '#fff', borderRadius: '20px', border: BORDER, overflow: 'hidden', boxShadow: SHADOW_LG }}>
-                  <div style={{ padding: '1rem 1.5rem', background: GREY_BG, borderBottom: BORDER, display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <div style={{ padding: '1rem 1.5rem', background: '#FAF8FE', borderBottom: '1px solid #EFE9F9', display: 'flex', alignItems: 'center', gap: '12px' }}>
                     {teacher?.profiles?.avatar_url ? (
-                      <img src={teacher.profiles.avatar_url} alt="" style={{ width: '44px', height: '44px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0, border: `2px solid ${BLUE}` }} />
+                      <img src={teacher.profiles.avatar_url} alt="" style={{ width: '44px', height: '44px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0, border: '2px solid #6D28D9' }} />
                     ) : (
                       <div style={{ width: '44px', height: '44px', borderRadius: '50%', background: GRADIENT_BLUE, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '17px', fontWeight: '800', color: '#fff', flexShrink: 0 }}>{teacher?.profiles?.full_name?.charAt(0)}</div>
                     )}
@@ -595,16 +596,16 @@ export default function Booking() {
                     const sessionWhen = booking.session_date ? `${new Date(booking.session_date + 'T00:00:00').toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })}${booking.start_time ? ` · ${booking.start_time.slice(0, 5)}` : ''}` : null
                     return (
                       <div key={booking.id} style={{ padding: '1.25rem 1.5rem', borderBottom: idx < tBookings.length - 1 ? BORDER : 'none', background: state.muted ? '#F5F5F5' : '#fff' }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '10px', gap: '12px' }}>
-                          <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start', minWidth: 0 }}>
-                            <SubjectTile subject={booking.subject} variant="tile" muted={state.muted} />
-                            <div style={{ minWidth: 0 }}>
-                            <div style={{ fontSize: '16px', fontWeight: '700', color: state.muted ? TEXT_MUTED : TEXT }}>{booking.subject}</div>
-                            {sessionWhen && <div style={{ fontSize: '13px', fontWeight: '700', color: state.muted ? TEXT_MUTED : BLUE, marginTop: '3px', display: 'flex', alignItems: 'center', gap: '5px' }}><Icon name="calendar" size={13} color={state.muted ? TEXT_MUTED : BLUE} />{sessionWhen}</div>}
-                            <div style={{ fontSize: '12px', color: TEXT_MUTED, marginTop: '3px' }}>Requested {new Date(booking.created_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</div>
+                        <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start', marginBottom: '12px' }}>
+                          <SubjectTile subject={booking.subject} variant="tile" muted={state.muted} />
+                          <div style={{ flex: 1, minWidth: 0 }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '4px' }}>
+                              <span style={{ fontSize: '16px', fontWeight: '800', color: state.muted ? TEXT_MUTED : TEXT }}>{booking.subject}</span>
+                              <span style={{ fontSize: '11px', background: state.bg, color: state.color, padding: '3px 11px', borderRadius: '50px', fontWeight: '800', whiteSpace: 'nowrap' }}>{state.label}</span>
                             </div>
+                            {sessionWhen && <div style={{ fontSize: '13px', fontWeight: '700', color: state.muted ? TEXT_MUTED : '#6D28D9', display: 'flex', alignItems: 'center', gap: '5px' }}><Icon name="calendar" size={13} color={state.muted ? TEXT_MUTED : '#6D28D9'} />{sessionWhen}</div>}
+                            <div style={{ fontSize: '12px', color: TEXT_MUTED, marginTop: '3px' }}>Requested {new Date(booking.created_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</div>
                           </div>
-                          <span style={{ fontSize: '12px', background: state.bg, color: state.color, padding: '4px 14px', borderRadius: '50px', fontWeight: '800', flexShrink: 0, whiteSpace: 'nowrap' }}>{state.label}</span>
                         </div>
                         {booking.message && (
                           <p style={{ fontSize: '13px', color: TEXT_MUTED, margin: '0 0 12px', lineHeight: '1.6', background: GREY_BG, borderRadius: '10px', padding: '10px 14px' }}>
@@ -612,7 +613,7 @@ export default function Booking() {
                           </p>
                         )}
                         {booking.amount > 0 && (
-                          <div style={{ fontSize: '15px', fontWeight: '700', color: BLUE, marginBottom: '12px', fontFamily: 'Inter, system-ui, sans-serif' }}>
+                          <div style={{ fontSize: '15px', fontWeight: '800', color: '#6D28D9', marginBottom: '12px', fontFamily: 'Inter, system-ui, sans-serif' }}>
                             GH₵ {booking.amount}
                             {isPaid && <span style={{ fontSize: '13px', color: '#16803D', marginLeft: '8px', fontFamily: 'inherit', fontWeight: '700' }}><Icon name="checkCircle" size={13} color="#16803D" style={{marginRight:3,verticalAlign:"-2px"}} />Paid</span>}
                           </div>
@@ -624,8 +625,8 @@ export default function Booking() {
                           {booking.status === 'confirmed' && unlocked && booking.room_id && !past && (
                             <Link to={`/call/${booking.room_id}`} style={{ fontSize: '13px', fontWeight: '700', color: '#FFFFFF', background: '#6D28D9', padding: '9px 18px', borderRadius: '50px', textDecoration: 'none' }}><Icon name="video" size={15} color="#fff" style={{marginRight:6,verticalAlign:'-2px'}} />Join session</Link>
                           )}
-                          {booking.status === 'confirmed' && unlocked && (
-                            <Link to={`/messages?booking=${booking.id}`} style={{ fontSize: '13px', color: BLUE, fontWeight: '700', padding: '9px 18px', border: BORDER, borderRadius: '50px', textDecoration: 'none', background: '#fff' }}><Icon name="chat" size={15} color={BLUE} style={{marginRight:6,verticalAlign:'-2px'}} />Message</Link>
+                          {booking.status === 'confirmed' && unlocked && !past && (
+                            <Link to={`/messages?booking=${booking.id}`} style={{ fontSize: '13px', color: '#6D28D9', fontWeight: '700', padding: '9px 18px', border: BORDER, borderRadius: '50px', textDecoration: 'none', background: '#fff' }}><Icon name="chat" size={15} color="#6D28D9" style={{marginRight:6,verticalAlign:'-2px'}} />Message</Link>
                           )}
                           {booking.status === 'confirmed' && !past && (
                             <button onClick={() => setCancelTarget(booking)} disabled={cancellingId === booking.id}
